@@ -43,6 +43,11 @@ msgstr "Descrizione della didascalia"
 msgid "Caption title"
 msgstr "Titolo della didascalia"
 
+#. Default: "Clear video URL"
+#: components/Widgets/VideoURLWidget
+msgid "Clear video URL"
+msgstr "Cancella l'URL del video"
+
 #. Default: "Display caption"
 #: components/Blocks/VideoBlock/schema
 msgid "Display caption"
@@ -52,6 +57,11 @@ msgstr "Mostra didascalia"
 #: components/Blocks/VideoPlayerBlock/Edit
 msgid "External Video"
 msgstr "Video esterno"
+
+#. Default: "Fetch video metadata"
+#: components/Widgets/VideoURLWidget
+msgid "Fetch video metadata"
+msgstr "Recupera i metadati del video"
 
 #. Default: "Link to"
 #: components/Blocks/VideoBlock/schema
@@ -68,6 +78,11 @@ msgstr "Blocco lettore video"
 #: components/Blocks/VideoPlayerBlock/Edit
 msgid "Please, inform the url of a video from Youtube, Vimeo."
 msgstr "Inserisci l'URL di un video da YouTube o Vimeo."
+
+#. Default: "Video URL"
+#: components/Widgets/VideoURLWidget
+msgid "Video URL"
+msgstr "URL del video"
 
 #. Default: "Video size"
 #: components/Blocks/VideoBlock/schema

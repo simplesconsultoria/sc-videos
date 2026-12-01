@@ -43,6 +43,11 @@ msgstr ""
 msgid "Caption title"
 msgstr ""
 
+#. Default: "Clear video URL"
+#: components/Widgets/VideoURLWidget
+msgid "Clear video URL"
+msgstr ""
+
 #. Default: "Display caption"
 #: components/Blocks/VideoBlock/schema
 msgid "Display caption"
@@ -51,6 +56,11 @@ msgstr ""
 #. Default: "External Video"
 #: components/Blocks/VideoPlayerBlock/Edit
 msgid "External Video"
+msgstr ""
+
+#. Default: "Fetch video metadata"
+#: components/Widgets/VideoURLWidget
+msgid "Fetch video metadata"
 msgstr ""
 
 #. Default: "Link to"
@@ -67,6 +77,11 @@ msgstr ""
 #. Default: "Please, inform the url of a video from Youtube, Vimeo."
 #: components/Blocks/VideoPlayerBlock/Edit
 msgid "Please, inform the url of a video from Youtube, Vimeo."
+msgstr ""
+
+#. Default: "Video URL"
+#: components/Widgets/VideoURLWidget
+msgid "Video URL"
 msgstr ""
 
 #. Default: "Video size"

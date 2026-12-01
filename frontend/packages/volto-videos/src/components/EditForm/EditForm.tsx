@@ -74,7 +74,7 @@ const EditForm: React.FC<EditFormProps> = ({
             color={formIconColor}
           />
         ) : null}
-        {formHeader ? <h3 className="formTitle">{formHeader}</h3> : null}
+        {formHeader ? <h2 className="formTitle">{formHeader}</h2> : null}
       </div>
       <div className="formWidget">
         <VideoURLWidget {...widgetProps} />

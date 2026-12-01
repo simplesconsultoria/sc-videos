@@ -60,7 +60,8 @@
     }
 
     &:focus-visible {
-      outline: 2px solid #fff;
+      box-shadow: 0 0 0 6px rgb(0 0 0 / 75%);
+      outline: 3px solid #fff;
       outline-offset: 3px;
     }
 
@@ -75,6 +76,20 @@
       height: 40%;
       margin-left: 4px; // optical centering — play triangles look off-center
       fill: #fff;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+
+    @media (forced-colors: active) {
+      border: 2px solid ButtonText;
+
+      &:focus-visible {
+        box-shadow: none;
+        outline: 3px solid Highlight;
+        outline-offset: 3px;
+      }
     }
   }
 }

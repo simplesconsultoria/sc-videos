@@ -70,6 +70,7 @@ export const UnconnectedVideoInput: React.FC<VideoInputProps> = ({
       onClick={onFocus}
       onKeyDown={onFocus}
       role="toolbar"
+      aria-label={intl.formatMessage(messages.pickAVideo)}
     >
       <Message>
         <Icon name={videoSVG} className="placeholder" size="60px" />

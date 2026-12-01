@@ -43,6 +43,11 @@ msgstr "Beschreibung der Bildunterschrift"
 msgid "Caption title"
 msgstr "Titel der Bildunterschrift"
 
+#. Default: "Clear video URL"
+#: components/Widgets/VideoURLWidget
+msgid "Clear video URL"
+msgstr "Video-URL löschen"
+
 #. Default: "Display caption"
 #: components/Blocks/VideoBlock/schema
 msgid "Display caption"
@@ -52,6 +57,11 @@ msgstr "Bildunterschrift anzeigen"
 #: components/Blocks/VideoPlayerBlock/Edit
 msgid "External Video"
 msgstr "Externes Video"
+
+#. Default: "Fetch video metadata"
+#: components/Widgets/VideoURLWidget
+msgid "Fetch video metadata"
+msgstr "Video-Metadaten abrufen"
 
 #. Default: "Link to"
 #: components/Blocks/VideoBlock/schema
@@ -68,6 +78,11 @@ msgstr "Video-Player-Block"
 #: components/Blocks/VideoPlayerBlock/Edit
 msgid "Please, inform the url of a video from Youtube, Vimeo."
 msgstr "Bitte geben Sie die URL eines YouTube- oder Vimeo-Videos ein."
+
+#. Default: "Video URL"
+#: components/Widgets/VideoURLWidget
+msgid "Video URL"
+msgstr "Video-URL"
 
 #. Default: "Video size"
 #: components/Blocks/VideoBlock/schema

@@ -6,6 +6,7 @@
  * @@video-metadata service.
  */
 import React, { useState, useCallback, useEffect } from 'react';
+import { defineMessages, useIntl } from 'react-intl';
 import { useLocation } from 'react-router-dom';
 import { Input, Button, Loader, Message } from 'semantic-ui-react';
 import FormFieldWrapper from '@plone/volto/components/manage/Widgets/FormFieldWrapper';
@@ -23,6 +24,21 @@ import {
 } from '@simplesconsultoria/volto-videos/helpers/videoMetadata';
 import { applyVideoMetadataToForm } from '@simplesconsultoria/volto-videos/helpers/applyMetadata';
 import MetadataPreview from '@simplesconsultoria/volto-videos/components/Sidebar/MetadataPreview';
+
+const messages = defineMessages({
+  clearVideoUrl: {
+    id: 'Clear video URL',
+    defaultMessage: 'Clear video URL',
+  },
+  fetchVideoMetadata: {
+    id: 'Fetch video metadata',
+    defaultMessage: 'Fetch video metadata',
+  },
+  videoUrl: {
+    id: 'Video URL',
+    defaultMessage: 'Video URL',
+  },
+});
 
 const FieldDescription: React.FC<{
   description?: string;
@@ -49,6 +65,7 @@ const VideoURLWidget: React.FC<VideoURLWidgetProps> = (props) => {
     isDisabled,
   } = props;
 
+  const intl = useIntl();
   const inputId = `field-${id}`;
   const location = useLocation();
   const contextUrl = getBaseUrl(location.pathname);
@@ -100,6 +117,9 @@ const VideoURLWidget: React.FC<VideoURLWidgetProps> = (props) => {
     setFetchError(null);
     onChange(id, undefined);
     onChange('_metadata', undefined);
+    if (typeof document !== 'undefined') {
+      document.getElementById(inputId)?.focus();
+    }
   };
 
   const onChangeValue = (newValue: string) => {
@@ -128,6 +148,10 @@ const VideoURLWidget: React.FC<VideoURLWidgetProps> = (props) => {
           type="url"
           value={value}
           disabled={isDisabled}
+          aria-label={
+            props.title ? undefined : intl.formatMessage(messages.videoUrl)
+          }
+          aria-invalid={fetchError ? true : undefined}
           placeholder={placeholder ?? 'https://www.youtube.com/watch?v=...'}
           onChange={({ target }: React.ChangeEvent<HTMLInputElement>) =>
             onChangeValue(target.value)
@@ -135,6 +159,18 @@ const VideoURLWidget: React.FC<VideoURLWidgetProps> = (props) => {
           onBlur={({ target }: React.FocusEvent<HTMLInputElement>) =>
             onBlur(id, target.value === '' ? undefined : target.value)
           }
+          onKeyDown={(e: React.KeyboardEvent<HTMLInputElement>) => {
+            if (
+              e.key === 'Enter' &&
+              !e.nativeEvent.isComposing &&
+              value.trim().length > 0 &&
+              !metadata &&
+              !isLoading
+            ) {
+              e.preventDefault();
+              void handleFetchMetadata(value);
+            }
+          }}
           onClick={() => onClick()}
           minLength={minLength ?? undefined}
           maxLength={maxLength ?? undefined}
@@ -145,7 +181,7 @@ const VideoURLWidget: React.FC<VideoURLWidgetProps> = (props) => {
               type="button"
               basic
               className="cancel"
-              aria-label="clearVideoUrl"
+              aria-label={intl.formatMessage(messages.clearVideoUrl)}
               onClick={(e: React.MouseEvent) => {
                 e.stopPropagation();
                 clear();
@@ -158,7 +194,8 @@ const VideoURLWidget: React.FC<VideoURLWidgetProps> = (props) => {
               basic
               primary
               disabled={value.length === 0 || isLoading}
-              aria-label="fetchVideoMetadata"
+              aria-busy={isLoading || undefined}
+              aria-label={intl.formatMessage(messages.fetchVideoMetadata)}
               onClick={(e: React.MouseEvent) => {
                 e.stopPropagation();
                 handleFetchMetadata(value);
@@ -174,7 +211,7 @@ const VideoURLWidget: React.FC<VideoURLWidgetProps> = (props) => {
               type="button"
               basic
               className="cancel"
-              aria-label="clearVideoUrl"
+              aria-label={intl.formatMessage(messages.clearVideoUrl)}
               onClick={(e: React.MouseEvent) => {
                 e.stopPropagation();
                 clear();
@@ -191,7 +228,7 @@ const VideoURLWidget: React.FC<VideoURLWidgetProps> = (props) => {
       )}
 
       {fetchError && (
-        <Message negative size="tiny">
+        <Message negative size="tiny" role="alert">
           <p>{fetchError}</p>
         </Message>
       )}

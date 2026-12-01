@@ -48,6 +48,11 @@ msgstr "Descrição da legenda"
 msgid "Caption title"
 msgstr "Título da legenda"
 
+#. Default: "Clear video URL"
+#: components/Widgets/VideoURLWidget
+msgid "Clear video URL"
+msgstr "Limpar a URL do vídeo"
+
 #. Default: "Display caption"
 #: components/Blocks/VideoBlock/schema
 msgid "Display caption"
@@ -57,6 +62,11 @@ msgstr "Exibir legenda"
 #: components/Blocks/VideoPlayerBlock/Edit
 msgid "External Video"
 msgstr "Vídeo externo"
+
+#. Default: "Fetch video metadata"
+#: components/Widgets/VideoURLWidget
+msgid "Fetch video metadata"
+msgstr "Buscar os metadados do vídeo"
 
 #. Default: "Link to"
 #: components/Blocks/VideoBlock/schema
@@ -73,6 +83,11 @@ msgstr "Bloco de Player de Vídeo"
 #: components/Blocks/VideoPlayerBlock/Edit
 msgid "Please, inform the url of a video from Youtube, Vimeo."
 msgstr "Informe a URL de um vídeo do YouTube ou Vimeo."
+
+#. Default: "Video URL"
+#: components/Widgets/VideoURLWidget
+msgid "Video URL"
+msgstr "URL do vídeo"
 
 #. Default: "Video size"
 #: components/Blocks/VideoBlock/schema

@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Plone\n"
-"POT-Creation-Date: 2026-04-24T18:38:54.378Z\n"
+"POT-Creation-Date: 2026-12-01T12:39:34.665Z\n"
 "Last-Translator: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Language-Team: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -45,6 +45,11 @@ msgstr ""
 msgid "Caption title"
 msgstr ""
 
+#. Default: "Clear video URL"
+#: components/Widgets/VideoURLWidget
+msgid "Clear video URL"
+msgstr ""
+
 #. Default: "Display caption"
 #: components/Blocks/VideoBlock/schema
 msgid "Display caption"
@@ -53,6 +58,11 @@ msgstr ""
 #. Default: "External Video"
 #: components/Blocks/VideoPlayerBlock/Edit
 msgid "External Video"
+msgstr ""
+
+#. Default: "Fetch video metadata"
+#: components/Widgets/VideoURLWidget
+msgid "Fetch video metadata"
 msgstr ""
 
 #. Default: "Link to"
@@ -69,6 +79,11 @@ msgstr ""
 #. Default: "Please, inform the url of a video from Youtube, Vimeo."
 #: components/Blocks/VideoPlayerBlock/Edit
 msgid "Please, inform the url of a video from Youtube, Vimeo."
+msgstr ""
+
+#. Default: "Video URL"
+#: components/Widgets/VideoURLWidget
+msgid "Video URL"
 msgstr ""
 
 #. Default: "Video size"
