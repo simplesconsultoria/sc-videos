@@ -1,0 +1,22 @@
+{
+  "videos": {
+    "play": "Reproducir vídeo",
+    "playNamed": "Reproducir {{title}}",
+    "embeddedVideo": "Vídeo incrustado",
+    "fetchMetadata": "Obtener metadatos",
+    "fetchingMetadata": "Obteniendo…",
+    "clearUrl": "Limpiar",
+    "urlCleared": "URL del vídeo borrada.",
+    "metadataLoaded": "Metadatos del vídeo cargados: {{title}}",
+    "externalVideo": "Vídeo externo",
+    "videoUrl": "URL del vídeo",
+    "urlPlaceholder": "Indique la URL de un vídeo de YouTube o Vimeo.",
+    "pickExisting": "Seleccionar vídeo",
+    "pickExistingDescription": "Busque un vídeo del sitio para insertar",
+    "loadingVideo": "Cargando vídeo…",
+    "loadVideoError": "No se pudo cargar el vídeo seleccionado.",
+    "noVideoUrlError": "El elemento seleccionado no tiene una URL de vídeo. Seleccione un Vídeo o Episodio.",
+    "editBlockSettings": "Editar configuración del bloque de vídeo",
+    "editPlayerSettings": "Editar configuración del reproductor de vídeo"
+  }
+}

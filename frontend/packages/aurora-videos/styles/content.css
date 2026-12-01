@@ -1,0 +1,125 @@
+@import '@simplesconsultoria/videos-core/styles.css';
+
+/*
+ * Video & Video Player blocks in Aurora.
+ * Loaded inside `@layer plone-content` in both Public UI and CMSUI.
+ * All selectors stay inside `:where()` so theme layers can override them.
+ */
+
+:where(.block-video__wrapper, .block-playerBlock__wrapper) {
+  width: 100%;
+  margin-inline: auto;
+}
+
+:where(.block-video__figure, .block-playerBlock__figure) {
+  width: min(100%, var(--block-size, 100%));
+  margin: 0 auto;
+}
+
+:where(
+    .block-video__wrapper[data-size='m'] > .block-video__figure,
+    .block-playerBlock__wrapper[data-size='m'] > .block-playerBlock__figure
+  ) {
+  width: min(100%, var(--block-size, var(--block-size-medium, 50%)));
+}
+
+:where(
+    .block-video__wrapper[data-size='s'] > .block-video__figure,
+    .block-playerBlock__wrapper[data-size='s'] > .block-playerBlock__figure
+  ) {
+  width: min(100%, var(--block-size, var(--block-size-small, 25%)));
+}
+
+/* Left / right alignment: match Volto's 50% (l/m) and 25% (s) widths while
+   staying contained inside the block flow so footers/headings never overlap. */
+:where(
+    .block-video__wrapper[data-align='left'] > .block-video__figure,
+    .block-playerBlock__wrapper[data-align='left'] > .block-playerBlock__figure,
+    [data-style-align='left'] .block-video__figure,
+    [data-style-align='left'] .block-playerBlock__figure
+  ) {
+  max-width: var(--block-float-max-size, 50%);
+  margin-inline: 0 auto;
+}
+
+:where(
+    .block-video__wrapper[data-align='right'] > .block-video__figure,
+    .block-playerBlock__wrapper[data-align='right']
+      > .block-playerBlock__figure,
+    [data-style-align='right'] .block-video__figure,
+    [data-style-align='right'] .block-playerBlock__figure
+  ) {
+  max-width: var(--block-float-max-size, 50%);
+  margin-inline: auto 0;
+}
+
+@media (max-width: 768px) {
+  :where(
+      .block-video__wrapper[data-align='left'] > .block-video__figure,
+      .block-video__wrapper[data-align='right'] > .block-video__figure,
+      .block-playerBlock__wrapper[data-align='left']
+        > .block-playerBlock__figure,
+      .block-playerBlock__wrapper[data-align='right']
+        > .block-playerBlock__figure,
+      [data-style-align='left'] .block-video__figure,
+      [data-style-align='right'] .block-video__figure,
+      [data-style-align='left'] .block-playerBlock__figure,
+      [data-style-align='right'] .block-playerBlock__figure
+    ) {
+    width: 100%;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+}
+
+/* Grey band for Video / Episode player blocks (migrated from Volto's theme: 'grey'). */
+:where(
+    .content-area .block-playerBlock[data-slate-theme='grey'],
+    .content-area .block-video[data-slate-theme='grey'],
+    .content-area
+      .block-playerBlock:has(> .block-inner-container > [data-theme='grey']),
+    .content-area
+      .block-video:has(> .block-inner-container > [data-theme='grey'])
+  ) {
+  --block-background: var(--muted, #ecebeb);
+
+  padding-top: var(--block-spacing, calc(var(--spacing, 0.25rem) * 8));
+  padding-bottom: var(--block-spacing, calc(var(--spacing, 0.25rem) * 8));
+}
+
+/* Harmonize player corners and caption with Agave content tokens. */
+:where(.content-area .video-player) {
+  border-radius: var(--radius-lg, 0);
+}
+
+:where(.content-area .block-video__caption) {
+  margin-top: var(--space-xs, 0.5rem);
+  color: var(--muted-foreground, inherit);
+  font-size: var(--font-size-xs, 0.875rem);
+  line-height: var(--line-height, 1.5);
+}
+
+:where(.content-area .block-video__caption-title) {
+  display: block;
+  color: var(--foreground, inherit);
+  font-weight: 600;
+}
+
+:where(.content-area .block-video__caption-description) {
+  margin: 0.25rem 0 0;
+}
+
+:where(.sc-video-view__player) {
+  margin-block: var(--space-m, 1.5rem);
+}
+
+:where(.sc-video-view__meta) {
+  margin-top: var(--space-xs, 0.75rem);
+  color: var(--muted-foreground, inherit);
+  font-size: var(--font-size-sm, 0.9rem);
+}
+
+:where(.sc-video-series-view__list) {
+  padding-left: 1.25rem;
+  margin-top: var(--space-m, 1.5rem);
+}

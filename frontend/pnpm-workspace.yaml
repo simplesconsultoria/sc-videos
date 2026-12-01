@@ -3,3 +3,5 @@ packages:
   - 'core/packages/*'
   - 'packages/*'
   - 'packages/**/packages/*'
+  # Aurora add-on uses React 19 and Aurora packages; developed in an Aurora checkout
+  - '!packages/aurora-videos'
