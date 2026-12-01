@@ -1,0 +1,119 @@
+.video-player {
+  --video-player-fallback-bg: #1a1a1a;
+  --video-player-icon-size: 80px;
+  --video-player-play-bg: rgb(0 0 0 / 45%);
+  --video-player-play-bg-hover: rgb(0 0 0 / 65%);
+
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  background: var(--video-player-fallback-bg);
+}
+
+.video-player.aspect-16-9 {
+  aspect-ratio: 16 / 9;
+}
+
+.video-player.aspect-4-3 {
+  aspect-ratio: 4 / 3;
+}
+
+.video-player iframe {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  inset: 0;
+}
+
+.video-player iframe:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -3px;
+}
+
+.video-player img.video-player__placeholder {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-player .video-player__placeholder--fallback {
+  width: 100%;
+  height: 100%;
+  background: var(--video-player-fallback-bg);
+}
+
+.video-player .video-player__play-button {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  width: var(--video-player-icon-size);
+  height: var(--video-player-icon-size);
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: var(--video-player-play-bg);
+  color: #fff;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: background 0.2s ease;
+}
+
+.video-player .video-player__play-button:hover,
+.video-player .video-player__play-button:focus-visible {
+  background: var(--video-player-play-bg-hover);
+}
+
+.video-player .video-player__play-button:focus-visible {
+  box-shadow: 0 0 0 6px rgb(0 0 0 / 75%);
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.video-player .video-player__play-button--preview {
+  cursor: default;
+  pointer-events: none;
+}
+
+.video-player .video-player__play-button svg {
+  width: 72%;
+  height: 72%;
+  margin-left: 3px;
+  fill: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video-player .video-player__play-button {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .video-player .video-player__play-button {
+    border: 2px solid ButtonText;
+  }
+
+  .video-player .video-player__play-button:focus-visible {
+    box-shadow: none;
+    outline: 3px solid Highlight;
+    outline-offset: 3px;
+  }
+}
+
+.video-metadata-preview .video-thumbnail {
+  display: block;
+  max-width: 320px;
+  height: auto;
+  border-radius: 4px;
+  margin-top: 0.5em;
+}
+
+.video-metadata-preview .video-metadata-info {
+  margin-top: 0.5em;
+}

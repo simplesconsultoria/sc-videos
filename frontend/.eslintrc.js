@@ -29,6 +29,10 @@ module.exports = {
           ['@plone/volto-slate', `${coreLocation}/packages/volto-slate/src`],
           ['@plone/registry', `${coreLocation}/packages/registry/src`],
           [
+            '@simplesconsultoria/videos-core',
+            './packages/videos-core/src',
+          ],
+          [
             '@simplesconsultoria/volto-videos',
             './packages/volto-videos/src',
           ],
