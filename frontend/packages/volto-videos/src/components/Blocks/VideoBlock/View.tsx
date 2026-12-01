@@ -14,6 +14,7 @@ interface VideoBlockViewProps {
 export const VideoBlockView: React.FC<VideoBlockViewProps> = ({
   data,
   className,
+  isEditMode,
   style,
 }) => {
   const theme = data.styles?.theme || 'default';
@@ -34,6 +35,7 @@ export const VideoBlockView: React.FC<VideoBlockViewProps> = ({
       theme={theme}
       size={data.size}
       align={data.align}
+      isEditMode={isEditMode}
       className={className}
       style={style}
     >

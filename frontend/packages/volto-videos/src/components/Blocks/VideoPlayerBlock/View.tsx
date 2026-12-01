@@ -15,6 +15,7 @@ interface VideoPlayerBlockViewProps {
 export const VideoPlayerBlockView: React.FC<VideoPlayerBlockViewProps> = ({
   data,
   className,
+  isEditMode,
   content,
   style,
 }) => {
@@ -29,6 +30,7 @@ export const VideoPlayerBlockView: React.FC<VideoPlayerBlockViewProps> = ({
       theme={theme}
       size={data.size}
       align={data.align}
+      isEditMode={isEditMode}
       className={className}
       style={style}
     />

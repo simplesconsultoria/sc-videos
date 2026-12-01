@@ -5,9 +5,14 @@
  * so third-party add-ons can register new providers without patching this module.
  */
 import config from '@plone/registry';
+import {
+  getDefaultThumbnail as coreGetDefaultThumbnail,
+  getEmbedUrl as coreGetEmbedUrl,
+  resolveVideo as coreResolveVideo,
+} from '@simplesconsultoria/videos-core';
 import type {
-  VideoProvider,
   VideoInfo,
+  VideoProvider,
 } from '@simplesconsultoria/volto-videos/types/videoPlayer';
 
 /**
@@ -23,29 +28,19 @@ export function getVideoProviders(): VideoProvider[] {
  * Returns null if the URL doesn't match any registered provider.
  */
 export function resolveVideo(url: string): VideoInfo | null {
-  for (const provider of getVideoProviders()) {
-    const match = url.match(provider.urlPattern);
-    if (match) {
-      return { source: provider.id, videoId: match[1] };
-    }
-  }
-  return null;
+  return coreResolveVideo(url, getVideoProviders());
 }
 
 /**
  * Return the default thumbnail URL for a video.
  */
 export function getDefaultThumbnail(info: VideoInfo): string | null {
-  const provider = getVideoProviders().find((p) => p.id === info.source);
-  if (!provider) return null;
-  return provider.getDefaultThumbnail(info.videoId);
+  return coreGetDefaultThumbnail(info, getVideoProviders());
 }
 
 /**
  * Build the embed iframe URL for a video.
  */
 export function getEmbedUrl(info: VideoInfo, autoplay: boolean): string | null {
-  const provider = getVideoProviders().find((p) => p.id === info.source);
-  if (!provider) return null;
-  return provider.getEmbedUrl(info.videoId, autoplay);
+  return coreGetEmbedUrl(info, autoplay, getVideoProviders());
 }

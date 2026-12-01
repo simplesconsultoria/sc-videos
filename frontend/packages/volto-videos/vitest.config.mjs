@@ -18,6 +18,10 @@ const voltoLightThemeSrc = path.join(
 );
 
 const addonAlias = {
+  '@simplesconsultoria/videos-core': path.resolve(
+    packageDir,
+    '../videos-core/src',
+  ),
   '@simplesconsultoria/volto-videos': path.resolve(packageDir, 'src'),
   '@kitconcept/volto-light-theme': voltoLightThemeSrc,
 };

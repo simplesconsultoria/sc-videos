@@ -43,6 +43,7 @@ export interface VideoPlayerProps {
   title?: string;
   previewImage?: string | null;
   autoplay?: boolean;
+  isEditMode?: boolean;
   aspectRatio?: string;
   className?: string;
 }

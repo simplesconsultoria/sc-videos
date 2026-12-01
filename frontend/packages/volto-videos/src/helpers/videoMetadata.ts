@@ -2,12 +2,12 @@
  * Fetch video metadata from the @@video-metadata service.
  */
 import Api from '@plone/volto/helpers/Api/Api';
+import { isVideoMetadataPopulated } from '@simplesconsultoria/videos-core';
+import type { FetchVideoMetadataResult } from '@simplesconsultoria/videos-core';
 import type { VideoMetadata } from '@simplesconsultoria/volto-videos/types/widgets';
 
-export interface FetchVideoMetadataResult {
-  data: VideoMetadata | null;
-  error: string | null;
-}
+export { isVideoMetadataPopulated };
+export type { FetchVideoMetadataResult };
 
 /**
  * Volto's `Api` attaches its HTTP methods at runtime, so TypeScript cannot
@@ -15,21 +15,6 @@ export interface FetchVideoMetadataResult {
  */
 interface ApiClient {
   post: <T>(path: string, options: { data: unknown }) => Promise<T>;
-}
-
-/**
- * Whether `_metadata` represents a real fetched payload or just the empty
- * default ({}) the backend uses for unset content. The widget and EditForm
- * gate UI affordances on this rather than truthiness.
- */
-export function isVideoMetadataPopulated(
-  metadata: unknown,
-): metadata is VideoMetadata {
-  if (typeof metadata !== 'object' || metadata === null) return false;
-  const candidate = metadata as Partial<VideoMetadata>;
-  return (
-    typeof candidate.video_id === 'string' && candidate.video_id.length > 0
-  );
 }
 
 /**

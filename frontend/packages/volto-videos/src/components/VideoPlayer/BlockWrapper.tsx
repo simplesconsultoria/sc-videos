@@ -20,6 +20,7 @@ const VideoPlayerBlock: React.FC<VideoPlayerBlockProps> = ({
   videoUrl,
   title,
   className,
+  isEditMode = false,
   style,
   size,
   align,
@@ -59,6 +60,7 @@ const VideoPlayerBlock: React.FC<VideoPlayerBlockProps> = ({
             url={videoUrl}
             title={title}
             previewImage={previewImage}
+            isEditMode={isEditMode}
           />
           {children}
         </figure>

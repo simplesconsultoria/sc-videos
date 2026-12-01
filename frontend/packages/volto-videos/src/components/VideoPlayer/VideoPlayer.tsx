@@ -1,88 +1,27 @@
 /**
- * VideoPlayer component.
+ * VideoPlayer component (Volto adapter).
  *
- * A modular video player that supports multiple sources (YouTube, Vimeo)
- * with preview image handling and click-to-play behavior.
+ * Delegates playback to `@simplesconsultoria/videos-core`, passing Volto's
+ * registered providers, `Image`, and `Icon` components.
  */
-import React, { useState, useCallback } from 'react';
-import cx from 'classnames';
+import React from 'react';
 import Icon from '@plone/volto/components/theme/Icon/Icon';
 import Image from '@plone/volto/components/theme/Image/Image';
 import PlayIcon from '@plone/volto/icons/play.svg';
+import { VideoPlayer as CoreVideoPlayer } from '@simplesconsultoria/videos-core';
 import type { VideoPlayerProps } from '@simplesconsultoria/volto-videos/types/videoPlayer';
-import {
-  resolveVideo,
-  getDefaultThumbnail,
-  getEmbedUrl,
-} from '@simplesconsultoria/volto-videos/helpers/video';
+import { getVideoProviders } from '@simplesconsultoria/volto-videos/helpers/video';
 
-const VideoPlayer: React.FC<VideoPlayerProps> = ({
-  url,
-  title,
-  previewImage,
-  autoplay = false,
-  aspectRatio = 'aspect-16-9',
-  className,
-}) => {
-  const [isActive, setIsActive] = useState(false);
-
-  const play = useCallback(() => {
-    setIsActive(true);
-  }, []);
-
-  const videoInfo = url ? resolveVideo(url) : null;
-
-  if (!videoInfo) {
-    return null;
-  }
-
-  const placeholder = previewImage || getDefaultThumbnail(videoInfo) || '';
-  const embedUrl = getEmbedUrl(videoInfo, isActive || autoplay);
-
-  if (!embedUrl) {
-    return null;
-  }
-
+const VideoPlayer: React.FC<VideoPlayerProps> = (props) => {
   return (
-    <div
-      className={cx(
-        'video-player',
-        `video-player--${videoInfo.source}`,
-        aspectRatio,
-        className,
+    <CoreVideoPlayer
+      {...props}
+      providers={getVideoProviders()}
+      renderImage={({ src, alt, className }) => (
+        <Image className={className} src={src} alt={alt} />
       )}
-    >
-      {isActive || autoplay ? (
-        <iframe
-          allowFullScreen
-          height="100%"
-          width="100%"
-          src={embedUrl}
-          style={{ border: 0 }}
-          title={title ? `${title}` : `Video from ${videoInfo.source}`}
-          allow="autoplay; encrypted-media; fullscreen"
-        />
-      ) : (
-        <>
-          {placeholder ? (
-            <Image
-              className="video-player__placeholder"
-              src={placeholder}
-              alt={title || ''}
-            />
-          ) : (
-            <div className="video-player__placeholder video-player__placeholder--fallback" />
-          )}
-          <button
-            className="video-player__play-button"
-            onClick={play}
-            aria-label={title ? `Play ${title}` : 'Play video'}
-          >
-            <Icon name={PlayIcon} color="white" size="100%" />
-          </button>
-        </>
-      )}
-    </div>
+      playIcon={<Icon name={PlayIcon} color="white" size="100%" />}
+    />
   );
 };
 

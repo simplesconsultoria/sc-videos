@@ -64,6 +64,11 @@
       outline-offset: 3px;
     }
 
+    &--preview {
+      cursor: default;
+      pointer-events: none;
+    }
+
     // Icon sizing inside the button
     svg {
       width: 40%;

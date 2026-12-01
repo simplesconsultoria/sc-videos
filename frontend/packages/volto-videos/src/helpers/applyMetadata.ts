@@ -5,18 +5,8 @@
  * are never overwritten.
  */
 import config from '@plone/registry';
+import { applyVideoMetadata } from '@simplesconsultoria/videos-core';
 import type { VideoMetadata } from '@simplesconsultoria/volto-videos/types/widgets';
-
-function buildDescription(text: string): string {
-  // Remove line breaks and truncate long descriptions for better display in the UI
-  const { maxLength, ellipsis } = config.settings.voltoVideos.description;
-  const collapsed = text.replace(/\s+/g, ' ').trim();
-  if (collapsed.length <= maxLength) {
-    return collapsed;
-  }
-  const cut = maxLength - ellipsis.length;
-  return collapsed.substring(0, cut) + ellipsis;
-}
 
 interface ApplyMetadataOptions {
   metadata: VideoMetadata;
@@ -24,33 +14,15 @@ interface ApplyMetadataOptions {
   onChange: (id: string, value: unknown) => void;
 }
 
-// Maps each form field to the metadata key that populates it,
-// plus an optional transform applied before writing.
-const FIELD_MAPPINGS: ReadonlyArray<{
-  field: string;
-  source: keyof VideoMetadata;
-  transform?: (value: string) => unknown;
-}> = [
-  { field: 'title', source: 'title' },
-  { field: 'description', source: 'text', transform: buildDescription },
-  { field: 'duration', source: 'duration' },
-  { field: 'channel', source: 'channel' },
-  { field: 'subjects', source: 'subjects' },
-  { field: 'video_id', source: 'video_id' },
-  { field: 'service', source: 'service' },
-];
-
 export function applyVideoMetadataToForm({
   metadata,
   formData,
   onChange,
 }: ApplyMetadataOptions): void {
-  onChange('_metadata', metadata);
-
-  for (const { field, source, transform } of FIELD_MAPPINGS) {
-    const raw = metadata[source];
-    if (!formData?.[field] && raw) {
-      onChange(field, transform ? transform(raw as string) : raw);
-    }
-  }
+  applyVideoMetadata({
+    metadata,
+    formData,
+    onChange,
+    descriptionSettings: config.settings.voltoVideos.description,
+  });
 }

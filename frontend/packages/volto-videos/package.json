@@ -32,6 +32,9 @@
     "release-major-alpha": "release-it major --preRelease=alpha",
     "release-alpha": "release-it --preRelease=alpha"
   },
+  "dependencies": {
+    "@simplesconsultoria/videos-core": "workspace:*"
+  },
   "peerDependencies": {
     "classnames": "2.5.1",
     "lodash": "catalog:",
