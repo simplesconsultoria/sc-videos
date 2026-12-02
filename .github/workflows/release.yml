@@ -1,12 +1,13 @@
 name: Release
 
-# Publishes sc.videos to PyPI and @simplesconsultoria/volto-videos to npm
+# Publishes sc.videos to PyPI, and @simplesconsultoria/videos-core,
+# @simplesconsultoria/volto-videos and @simplesconsultoria/aurora-videos to npm,
 # when a GitHub release is published. `repoplone release` bumps the versions,
 # builds the changelogs, tags and creates that release; with `publish = false`
 # in repository.toml it no longer uploads anything itself.
 #
 # Both registries use trusted publishing (OIDC), so no token is stored here.
-# Each needs a trusted publisher for this repository, this workflow file
+# Each package needs a trusted publisher for this repository, this workflow file
 # (release.yml) and the "release" environment.
 #
 # To retry a release whose publishing failed, run this workflow by hand with
@@ -89,7 +90,7 @@ jobs:
           skip-existing: true
 
   frontend-build:
-    name: "Frontend: pack @simplesconsultoria/volto-videos"
+    name: "Frontend: pack the npm packages"
     runs-on: ubuntu-latest
     timeout-minutes: 20
     defaults:
@@ -121,20 +122,24 @@ jobs:
           pnpm dlx mrs-developer missdev --no-config --fetch-https
           pnpm install --frozen-lockfile
 
+      # The release gives the three packages the same version. The Aurora
+      # add-on is not in this workspace: pnpm packs it on its own.
       - name: Pack
         id: pack
-        working-directory: frontend/packages/volto-videos
         run: |
-          cp ../../../README.md ./
+          pnpm --filter @simplesconsultoria/videos-core build
+          cp ../README.md packages/volto-videos/
           mkdir -p dist
-          pnpm pack --pack-destination dist
-          echo "version=$(node -p 'require("./package.json").version')" >> "$GITHUB_OUTPUT"
+          for package in videos-core volto-videos aurora-videos; do
+            (cd "packages/$package" && pnpm pack --pack-destination ../../dist)
+          done
+          echo "version=$(node -p 'require("./packages/volto-videos/package.json").version')" >> "$GITHUB_OUTPUT"
 
-      - name: Upload tarball
+      - name: Upload tarballs
         uses: actions/upload-artifact@v7
         with:
           name: frontend-dist
-          path: frontend/packages/volto-videos/dist/
+          path: frontend/dist/
 
   frontend-publish:
     name: "Frontend: publish to npm"
@@ -146,7 +151,7 @@ jobs:
     permissions:
       id-token: write
     steps:
-      - name: Download tarball
+      - name: Download tarballs
         uses: actions/download-artifact@v8
         with:
           name: frontend-dist
@@ -163,24 +168,31 @@ jobs:
 
       # Pre-releases go to the dist-tag named after the pre-release id
       # (1.0.0-alpha.6 -> alpha), as release-it did; final versions go to latest.
+      # The core goes first, as the add-ons depend on it.
       - name: Publish
         run: |
-          # The leading ./ matters: npm reads a bare "dist/<file>.tgz" as the
-          # GitHub shorthand <user>/<repo> and refuses it (EALLOWGIT).
-          TARBALL=$(ls ./dist/*.tgz)
-          VERSION=$(tar -xOzf "$TARBALL" package/package.json | node -p 'JSON.parse(require("fs").readFileSync(0)).version')
-          case "$VERSION" in
-            *-*) DIST_TAG=${VERSION#*-}; DIST_TAG=${DIST_TAG%%.*} ;;
-            *) DIST_TAG=latest ;;
-          esac
-          # Lets a manual retry pass over a version already on npm.
-          NAME=$(tar -xOzf "$TARBALL" package/package.json | node -p 'JSON.parse(require("fs").readFileSync(0)).name')
-          if [ -n "$(npm view "$NAME@$VERSION" version 2>/dev/null || true)" ]; then
-            echo "$NAME@$VERSION is already on npm, skipping"
-            exit 0
-          fi
-          echo "Publishing $VERSION with dist-tag $DIST_TAG"
-          npm publish "$TARBALL" --access public --tag "$DIST_TAG"
+          publish() {
+            # The leading ./ matters: npm reads a bare "dist/<file>.tgz" as the
+            # GitHub shorthand <user>/<repo> and refuses it (EALLOWGIT).
+            TARBALL=$1
+            MANIFEST=$(tar -xOzf "$TARBALL" package/package.json)
+            NAME=$(echo "$MANIFEST" | node -p 'JSON.parse(require("fs").readFileSync(0)).name')
+            VERSION=$(echo "$MANIFEST" | node -p 'JSON.parse(require("fs").readFileSync(0)).version')
+            case "$VERSION" in
+              *-*) DIST_TAG=${VERSION#*-}; DIST_TAG=${DIST_TAG%%.*} ;;
+              *) DIST_TAG=latest ;;
+            esac
+            # Lets a manual retry pass over a version already on npm.
+            if [ -n "$(npm view "$NAME@$VERSION" version 2>/dev/null || true)" ]; then
+              echo "$NAME@$VERSION is already on npm, skipping"
+              return 0
+            fi
+            echo "Publishing $NAME@$VERSION with dist-tag $DIST_TAG"
+            npm publish "$TARBALL" --access public --tag "$DIST_TAG"
+          }
+          for package in videos-core volto-videos aurora-videos; do
+            publish "$(ls ./dist/simplesconsultoria-$package-*.tgz)"
+          done
 
   report:
     name: "Final report"
@@ -206,13 +218,16 @@ jobs:
           }
           BACKEND=$(link "sc.videos" "$BACKEND_RESULT" \
             "https://pypi.org/project/sc.videos/$BACKEND_VERSION/")
-          FRONTEND=$(link "@simplesconsultoria/volto-videos" "$FRONTEND_RESULT" \
-            "https://www.npmjs.com/package/@simplesconsultoria/volto-videos/v/$FRONTEND_VERSION")
           {
             echo "# Release $RELEASE_TAG"
             echo
             echo "| Package | Registry | Version | Publish |"
             echo "| --- | --- | --- | --- |"
             echo "| $BACKEND | PyPI | $BACKEND_VERSION | $BACKEND_RESULT |"
-            echo "| $FRONTEND | npm | $FRONTEND_VERSION | $FRONTEND_RESULT |"
+            for package in videos-core volto-videos aurora-videos; do
+              NAME="@simplesconsultoria/$package"
+              ROW=$(link "$NAME" "$FRONTEND_RESULT" \
+                "https://www.npmjs.com/package/$NAME/v/$FRONTEND_VERSION")
+              echo "| $ROW | npm | $FRONTEND_VERSION | $FRONTEND_RESULT |"
+            done
           } >> "$GITHUB_STEP_SUMMARY"

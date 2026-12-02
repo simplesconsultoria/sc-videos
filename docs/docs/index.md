@@ -113,6 +113,8 @@ Technical details: behavior fields, REST API, block schemas, widget props, CSS v
 - <a href="https://simplesconsultoria.github.io/sc-videos/">Storybook (component demos)</a>
 - [PyPI: sc.videos](https://pypi.org/project/sc.videos/)
 - [npm: `@simplesconsultoria/volto-videos`](https://www.npmjs.com/package/@simplesconsultoria/volto-videos)
+- [npm: `@simplesconsultoria/aurora-videos`](https://www.npmjs.com/package/@simplesconsultoria/aurora-videos)
+- [npm: `@simplesconsultoria/videos-core`](https://www.npmjs.com/package/@simplesconsultoria/videos-core)
 
 
 ## 🙏 Credits

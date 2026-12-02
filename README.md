@@ -7,12 +7,15 @@
 
 **sc-videos** is a monorepo Plone add-on that brings first-class video support to your Plone 6.1+ site.
 
-It ships two packages that are always released and installed together:
+It ships four packages, released together in the same version.
+A site installs the backend and the add-on of its frontend, Volto or Plone Aurora, which brings the shared core with it.
 
 | Package | Registry | Description |
 |---|---|---|
 | [`sc.videos`](./backend) | [PyPI](https://pypi.org/project/sc.videos/) | Backend: content type, behavior, REST API, provider integrations |
-| [`@simplesconsultoria/volto-videos`](./frontend) | [npm](https://www.npmjs.com/package/@simplesconsultoria/volto-videos) | Frontend: Volto blocks, widgets, player component |
+| [`@simplesconsultoria/volto-videos`](./frontend/packages/volto-videos) | [npm](https://www.npmjs.com/package/@simplesconsultoria/volto-videos) | Volto frontend: blocks, widgets, player component |
+| [`@simplesconsultoria/aurora-videos`](./frontend/packages/aurora-videos) | [npm](https://www.npmjs.com/package/@simplesconsultoria/aurora-videos) | Plone Aurora frontend: blocks, widgets, views |
+| [`@simplesconsultoria/videos-core`](./frontend/packages/videos-core) | [npm](https://www.npmjs.com/package/@simplesconsultoria/videos-core) | Player, providers and helpers shared by both frontends |
 
 ## ✨ Features
 

@@ -10,14 +10,17 @@ myst:
 # 🏗️ Architecture overview
 
 sc-videos is a **monorepo add-on** for Plone 6.1+.
-It consists of two packages that are developed, versioned, and released together:
+It consists of four packages that are developed, versioned, and released together:
 
 | Package | Registry | Language | Path |
 |---|---|---|---|
 | `sc.videos` | PyPI | Python | `backend/` |
 | `@simplesconsultoria/volto-videos` | npm | TypeScript/React | `frontend/packages/volto-videos/` |
+| `@simplesconsultoria/aurora-videos` | npm | TypeScript/React | `frontend/packages/aurora-videos/` |
+| `@simplesconsultoria/videos-core` | npm | TypeScript/React | `frontend/packages/videos-core/` |
 
-Both packages must be installed in a Plone project for the add-on to work.
+A Plone project installs the backend and the add-on of its frontend, Volto or Plone Aurora.
+Both add-ons depend on the core, which holds the player, the providers and the helpers they share.
 
 ## 📁 Repository layout
 
