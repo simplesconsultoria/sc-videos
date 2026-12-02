@@ -16,7 +16,6 @@ context('Example Acceptance Tests', () => {
       cy.visit('/document');
       cy.navigate('/document/edit');
       cy.wait('@content');
-      // The edit form is a lazy chunk: saving before it is loaded fails.
       cy.get('form.ui.form').should('exist');
       cy.get('#toolbar-save').click();
       cy.url().should('match', /\/document$/);
