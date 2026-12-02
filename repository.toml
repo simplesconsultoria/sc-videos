@@ -10,6 +10,32 @@ compose = ["docker-compose.yml"]
 section = "Project"
 settings = "towncrier.toml"
 
+# repoplone releases the backend and the Volto add-on. The shared core and the
+# Aurora add-on get the same version, and their changelogs, from a local step.
+[repository.release]
+steps = [
+  "changelog",
+  "version",
+  "repository",
+  "release_backend",
+  "release_frontend",
+  "release_npm_packages",
+  "git",
+  "gh_release",
+  "bye",
+]
+
+[repository.release.registry.release_npm_packages]
+function = "local_step"
+title = "Release the core and the Aurora add-on"
+
+[repository.release.registry.release_npm_packages.args]
+entrypoint = "scripts.repoplone_hooks:release_npm_packages"
+packages = [
+  "frontend/packages/videos-core",
+  "frontend/packages/aurora-videos",
+]
+
 [backend.package]
 name = "sc.videos"
 path = "backend"
