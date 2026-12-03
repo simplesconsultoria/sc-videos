@@ -1,0 +1,96 @@
+{
+  "@id": "/series/mao-na-massa",
+  "@type": "VideoSeries",
+  "UID": "6f1a1db4ac81462e8e45f8e64032c8d0",
+  "allow_discussion": null,
+  "blocks": {
+    "main": {
+      "@type": "plate",
+      "value": [
+        {
+          "blockWidth": "default",
+          "children": [
+            {
+              "text": "Plone M\u00e3o na Massa"
+            }
+          ],
+          "type": "title"
+        },
+        {
+          "@type": "listing",
+          "blockWidth": "default",
+          "children": [
+            {
+              "text": ""
+            }
+          ],
+          "headlineTag": "h2",
+          "querystring": {
+            "query": [
+              {
+                "i": "portal_type",
+                "o": "plone.app.querystring.operation.selection.any",
+                "v": [
+                  "Episode"
+                ]
+              },
+              {
+                "i": "path",
+                "o": "plone.app.querystring.operation.string.relativePath",
+                "v": "./"
+              }
+            ],
+            "sort_on": "start",
+            "sort_order": "descending",
+            "sort_order_boolean": true
+          },
+          "styles": {},
+          "theme": "grey",
+          "type": "ploneBlock",
+          "variation": "grid"
+        }
+      ]
+    }
+  },
+  "blocks_layout": {
+    "items": []
+  },
+  "created": "2026-04-18T01:02:57+00:00",
+  "description": "S\u00e9rie de lives da comunidade PloneGov-BR que ensina como tirar o m\u00e1ximo do Plone",
+  "exclude_from_nav": false,
+  "exportimport.constrains": {},
+  "exportimport.conversation": [],
+  "id": "plone-m\u00e3o-na-massa",
+  "is_folderish": true,
+  "language": "##DEFAULT##",
+  "layout": "view",
+  "lock": {},
+  "modified": "2026-04-18T01:03:02+00:00",
+  "preview_caption": null,
+  "preview_image": null,
+  "review_state": "published",
+  "subjects": [],
+  "title": "Plone M\u00e3o na Massa",
+  "type_title": "Series",
+  "version": "current",
+  "workflow_history": {
+    "simple_publication_workflow": [
+      {
+        "action": null,
+        "actor": null,
+        "comments": "",
+        "review_state": "private",
+        "time": "2026-04-18T01:02:57+00:00"
+      },
+      {
+        "action": "publish",
+        "actor": null,
+        "comments": "",
+        "review_state": "published",
+        "time": "2026-04-18T01:02:57+00:00"
+      }
+    ]
+  },
+  "working_copy": null,
+  "working_copy_of": null
+}

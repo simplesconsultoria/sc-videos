@@ -58,7 +58,7 @@ Documentation = "https://simplesconsultoria.github.io/sc-videos"
 package = false
 
 [tool.uv.sources]
-sc-videos = { path = "../backend", editable = true }
+sc-videos = { path = "../packages/sc-videos", editable = true }
 
 [build-system]
 requires = ["hatchling"]

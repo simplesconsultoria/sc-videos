@@ -1,3 +1,3 @@
 # Contributors
 
-- Simples Consultoria [comercial@simplesconsultoria.com.br]
+- Érico Andrei [ericof@plone.org]

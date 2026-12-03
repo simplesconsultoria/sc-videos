@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-ARG PLONE_VERSION=6.2.0rc1
+ARG PLONE_VERSION=6.2.3
 FROM plone/server-builder:${PLONE_VERSION} AS builder
 
 WORKDIR /app
@@ -24,10 +24,10 @@ EOT
 
 FROM plone/server-prod-config:${PLONE_VERSION}
 
-LABEL maintainer="Simples Consultoria <comercial@simplesconsultoria.com.br>" \
+LABEL maintainer="Érico Andrei <ericof@plone.org>" \
       org.label-schema.name="sc-videos-backend" \
-      org.label-schema.description="Video Support for Plone backend image." \
-      org.label-schema.vendor="Simples Consultoria"
+      org.label-schema.description="Videos Demo backend image." \
+      org.label-schema.vendor="Érico Andrei"
 
 # Copy /app from builder
 COPY --from=builder /app /app

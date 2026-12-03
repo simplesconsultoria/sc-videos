@@ -1,4 +1,4 @@
-sc.videos Copyright 2026, Simples Consultoria
+demo Copyright 2026, Érico Andrei
 
 This program is free software; you can redistribute it and/or
 modify it under the terms of the GNU General Public License version 2

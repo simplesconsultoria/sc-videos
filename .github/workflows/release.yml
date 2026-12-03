@@ -37,7 +37,7 @@ jobs:
     timeout-minutes: 10
     defaults:
       run:
-        working-directory: backend
+        working-directory: packages/sc-videos
     outputs:
       version: ${{ steps.version.outputs.version }}
     steps:
@@ -65,7 +65,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: backend-dist
-          path: backend/dist/
+          path: packages/sc-videos/dist/
 
   backend-publish:
     name: "Backend: publish to PyPI"
@@ -89,13 +89,17 @@ jobs:
           # Lets a manual retry pass over files already on PyPI.
           skip-existing: true
 
-  frontend-build:
-    name: "Frontend: pack the npm packages"
+  # The packages are packed in the workspace of an app that installs them:
+  # videos-core and volto-videos in the Volto app, aurora-videos in the Aurora
+  # app. Each workspace pins its own pnpm. The release gives all of them the
+  # same version.
+  volto-build:
+    name: "Volto: pack videos-core and volto-videos"
     runs-on: ubuntu-latest
     timeout-minutes: 20
     defaults:
       run:
-        working-directory: frontend
+        working-directory: volto
     outputs:
       version: ${{ steps.pack.outputs.version }}
     steps:
@@ -107,7 +111,7 @@ jobs:
       - name: Set up pnpm
         uses: pnpm/action-setup@v6
         with:
-          package_json_file: frontend/package.json
+          package_json_file: volto/package.json
 
       - name: Set up Node
         uses: actions/setup-node@v7
@@ -122,39 +126,83 @@ jobs:
           pnpm dlx mrs-developer missdev --no-config --fetch-https
           pnpm install --frozen-lockfile
 
-      # The release gives the three packages the same version. The Aurora
-      # add-on is not in this workspace: pnpm packs it on its own.
       - name: Pack
         id: pack
         run: |
           pnpm --filter @simplesconsultoria/videos-core build
-          cp ../README.md packages/volto-videos/
+          cp ../README.md ../packages/volto-videos/
           mkdir -p dist
-          for package in videos-core volto-videos aurora-videos; do
-            (cd "packages/$package" && pnpm pack --pack-destination ../../dist)
+          for package in videos-core volto-videos; do
+            (cd "../packages/$package" && pnpm pack --pack-destination ../../volto/dist)
           done
-          echo "version=$(node -p 'require("./packages/volto-videos/package.json").version')" >> "$GITHUB_OUTPUT"
+          echo "version=$(node -p 'require("../packages/volto-videos/package.json").version')" >> "$GITHUB_OUTPUT"
 
       - name: Upload tarballs
         uses: actions/upload-artifact@v7
         with:
-          name: frontend-dist
-          path: frontend/dist/
+          name: volto-dist
+          path: volto/dist/
+
+  aurora-build:
+    name: "Aurora: pack aurora-videos"
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: aurora
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ env.RELEASE_TAG }}
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          package_json_file: aurora/package.json
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24.x"
+
+      # The catalog: and workspace: versions resolve against Plone Aurora's
+      # catalog and the installed workspace.
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Pack
+        run: |
+          mkdir -p dist
+          (cd ../packages/aurora-videos && pnpm pack --pack-destination ../../aurora/dist)
+
+      - name: Upload tarballs
+        uses: actions/upload-artifact@v7
+        with:
+          name: aurora-dist
+          path: aurora/dist/
 
   frontend-publish:
     name: "Frontend: publish to npm"
     needs:
-      - frontend-build
+      - volto-build
+      - aurora-build
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: release
     permissions:
       id-token: write
     steps:
-      - name: Download tarballs
+      - name: Download the Volto tarballs
         uses: actions/download-artifact@v8
         with:
-          name: frontend-dist
+          name: volto-dist
+          path: dist/
+
+      - name: Download the Aurora tarball
+        uses: actions/download-artifact@v8
+        with:
+          name: aurora-dist
           path: dist/
 
       - name: Set up Node
@@ -200,7 +248,8 @@ jobs:
     needs:
       - backend-build
       - backend-publish
-      - frontend-build
+      - volto-build
+      - aurora-build
       - frontend-publish
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -209,7 +258,7 @@ jobs:
         env:
           BACKEND_VERSION: ${{ needs.backend-build.outputs.version }}
           BACKEND_RESULT: ${{ needs.backend-publish.result }}
-          FRONTEND_VERSION: ${{ needs.frontend-build.outputs.version }}
+          FRONTEND_VERSION: ${{ needs.volto-build.outputs.version }}
           FRONTEND_RESULT: ${{ needs.frontend-publish.result }}
         run: |
           link() {

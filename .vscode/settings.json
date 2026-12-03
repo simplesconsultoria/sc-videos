@@ -1,5 +1,9 @@
 {
-  "eslint.workingDirectories": ["./frontend"],
+  "eslint.workingDirectories": [
+    "./packages/aurora-videos",
+    "./packages/volto-videos",
+    "./packages/videos-core"
+  ],
   "stylelint.enable": true,
   "css.validate": false,
   "less.validate": false,
@@ -14,11 +18,14 @@
   },
   "ruff.organizeImports": true,
   "python.terminal.activateEnvironment": true,
-  "python.testing.pytestArgs": [
-    "backend/tests"
+  "python-envs.workspaceSearchPaths": [
+    ".venv",
   ],
   "python.testing.unittestEnabled": false,
   "python.testing.pytestEnabled": true,
+  "python.testing.pytestArgs": [
+    "packages/sc-videos/tests"
+  ],
   "[markdown]": {
     "editor.formatOnSave": false
   }

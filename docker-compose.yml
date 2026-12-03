@@ -28,26 +28,52 @@ services:
       - --log
       - --api
 
-  frontend:
+  # The frontends. Start one or both with their profile:
+  #   docker compose --profile volto --profile aurora up
+  # `make stack-start` reads the versions from repository.toml and passes them.
+  volto:
+    profiles: ["volto"]
     build:
-      context: ./frontend
+      context: ./volto
       args:
         - VOLTO_VERSION=${VOLTO_VERSION}
     environment:
-      RAZZLE_INTERNAL_API_PATH: http://backend:8080/Plone
+      RAZZLE_INTERNAL_API_PATH: http://backend:8080/volto
     depends_on:
       - backend
     labels:
       - traefik.enable=true
       - traefik.constraint-label=public
       # Service
-      - traefik.http.services.svc-frontend.loadbalancer.server.port=3000
+      - traefik.http.services.svc-volto.loadbalancer.server.port=3000
       # Routers
       ## /
-      - traefik.http.routers.rt-frontend.rule=Host(`sc-videos.localhost`)
-      - traefik.http.routers.rt-frontend.entrypoints=http
-      - traefik.http.routers.rt-frontend.service=svc-frontend
-      - traefik.http.routers.rt-frontend.middlewares=gzip
+      - traefik.http.routers.rt-volto.rule=Host(`volto.sc-videos.localhost`)
+      - traefik.http.routers.rt-volto.entrypoints=http
+      - traefik.http.routers.rt-volto.service=svc-volto
+      - traefik.http.routers.rt-volto.middlewares=gzip
+
+  aurora:
+    profiles: ["aurora"]
+    build:
+      context: ./aurora
+      args:
+        - AURORA_VERSION=${AURORA_VERSION}
+    environment:
+      PLONE_API_PATH: http://backend:8080/aurora
+    depends_on:
+      - backend
+    labels:
+      - traefik.enable=true
+      - traefik.constraint-label=public
+      # Service
+      - traefik.http.services.svc-aurora.loadbalancer.server.port=3000
+      # Routers
+      ## /
+      - traefik.http.routers.rt-aurora.rule=Host(`aurora.sc-videos.localhost`)
+      - traefik.http.routers.rt-aurora.entrypoints=http
+      - traefik.http.routers.rt-aurora.service=svc-aurora
+      - traefik.http.routers.rt-aurora.middlewares=gzip
 
   backend:
     build:
@@ -67,11 +93,11 @@ services:
       # Middlewares
       ## VHM rewrite /++api++/
       - "traefik.http.middlewares.mw-backend-vhm-api.replacepathregex.regex=^/\\+\\+api\\+\\+($$|/.*)"
-      - "traefik.http.middlewares.mw-backend-vhm-api.replacepathregex.replacement=/VirtualHostBase/http/sc-videos.localhost/Plone/++api++/VirtualHostRoot$$1"
+      - "traefik.http.middlewares.mw-backend-vhm-api.replacepathregex.replacement=/VirtualHostBase/http/volto.sc-videos.localhost/volto/++api++/VirtualHostRoot$$1"
 
       ## VHM rewrite /ClassicUI/
       - "traefik.http.middlewares.mw-backend-vhm-classic.replacepathregex.regex=^/ClassicUI($$|/.*)"
-      - "traefik.http.middlewares.mw-backend-vhm-classic.replacepathregex.replacement=/VirtualHostBase/http/sc-videos.localhost/Plone/VirtualHostRoot/_vh_ClassicUI$$1"
+      - "traefik.http.middlewares.mw-backend-vhm-classic.replacepathregex.replacement=/VirtualHostBase/http/volto.sc-videos.localhost/volto/VirtualHostRoot/_vh_ClassicUI$$1"
 
       ## Basic Authentication
       ### Note: all dollar signs in the hash need to be doubled for escaping.
@@ -81,12 +107,12 @@ services:
       - traefik.http.middlewares.mw-backend-auth.basicauth.headerField=X-Auth-ClassicUI
       - traefik.http.middlewares.mw-backend-auth.basicauth.users=admin:$$apr1$$uZPT5Fgu$$AmlIdamxT5ipBvPlsdfD70
       # Routers
-      - traefik.http.routers.rt-backend-api.rule=Host(`sc-videos.localhost`) && (PathPrefix(`/++api++`))
+      - traefik.http.routers.rt-backend-api.rule=Host(`volto.sc-videos.localhost`) && (PathPrefix(`/++api++`))
       - traefik.http.routers.rt-backend-api.entrypoints=http
       - traefik.http.routers.rt-backend-api.service=svc-backend
       - traefik.http.routers.rt-backend-api.middlewares=gzip,mw-backend-vhm-api
       ## /ClassicUI
-      - traefik.http.routers.rt-backend-classic.rule=Host(`sc-videos.localhost`) && PathPrefix(`/ClassicUI`)
+      - traefik.http.routers.rt-backend-classic.rule=Host(`volto.sc-videos.localhost`) && PathPrefix(`/ClassicUI`)
       - traefik.http.routers.rt-backend-classic.entrypoints=http
       - traefik.http.routers.rt-backend-classic.service=svc-backend
       - traefik.http.routers.rt-backend-classic.middlewares=gzip,mw-backend-auth,mw-backend-vhm-classic

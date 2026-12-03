@@ -1,12 +1,12 @@
 [project]
-name = "sc.videos"
+name = "demo"
 dynamic = ["version"]
-description = "A Plone add-on providing a Video content type that supports external video sources"
+description = "A new add-on for Plone that includes both backend and Volto frontend"
 readme = "README.md"
 license = "GPL-2.0-only"
 requires-python = ">=3.11"
 authors = [
-    { name = "Simples Consultoria", email = "comercial@simplesconsultoria.com.br" },
+    { name = "Érico Andrei", email = "ericof@plone.org" },
 ]
 keywords = [
     "CMS",
@@ -25,13 +25,12 @@ classifiers = [
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
 ]
 dependencies = [
     "Products.CMFPlone",
-    "httpx",
-    "plone.api",
-    "plone.restapi",
-    "plone.volto",
+    "plone.volto>=6.2.1",
+    "sc.videos"
 ]
 
 [project.optional-dependencies]
@@ -41,12 +40,12 @@ test = [
     "plone.restapi[test]",
     "pytest",
     "pytest-cov",
-    "pytest-plone>=1.0.0a2",
+    "pytest-plone>=1.1.0",
 ]
 
 [project.urls]
 Homepage = "https://github.com/simplesconsultoria/sc-videos"
-PyPI = "https://pypi.org/project/sc.videos"
+PyPI = "https://pypi.org/project/demo"
 Source = "https://github.com/simplesconsultoria/sc-videos"
 Tracker = "https://github.com/simplesconsultoria/sc-videos/issues"
 
@@ -58,7 +57,7 @@ target = "plone"
 managed = false
 
 [tool.hatch.version]
-path = "src/sc/videos/__init__.py"
+path = "src/demo/__init__.py"
 
 [build-system]
 requires = ["hatchling"]
@@ -73,7 +72,7 @@ exclude = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/sc"]
+packages = ["src/demo"]
 
 [tool.towncrier]
 directory = "news/"
@@ -86,27 +85,27 @@ underlines = ["", "", ""]
 
 [[tool.towncrier.type]]
 directory = "breaking"
-name = "Breaking changes:"
+name = "Breaking"
 showcontent = true
 
 [[tool.towncrier.type]]
 directory = "feature"
-name = "New features:"
+name = "Feature"
 showcontent = true
 
 [[tool.towncrier.type]]
 directory = "bugfix"
-name = "Bug fixes:"
+name = "Bugfix"
 showcontent = true
 
 [[tool.towncrier.type]]
 directory = "internal"
-name = "Internal:"
+name = "Internal"
 showcontent = true
 
 [[tool.towncrier.type]]
 directory = "documentation"
-name = "Documentation:"
+name = "Documentation"
 showcontent = true
 
 [[tool.towncrier.type]]
@@ -178,9 +177,9 @@ ignore = [
 testpaths = ["tests"]
 
 [tool.coverage.run]
-source_pkgs = ["sc.videos", "tests"]
+source_pkgs = ["demo", "tests"]
 branch = true
 parallel = true
 omit = [
-  "src/sc/videos/locales/*.py",
+  "src/demo/locales/*.py",
 ]
