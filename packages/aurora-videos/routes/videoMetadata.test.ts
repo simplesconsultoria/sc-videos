@@ -1,7 +1,15 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { RouterContextProvider } from 'react-router';
+import {
+  RouterContextProvider,
+  type ActionFunctionArgs,
+  type RouterContext,
+} from 'react-router';
 import { ploneClientContext } from '@plone/aurora/app/middleware.server';
 import { action } from './videoMetadata';
+
+/** The PloneClient that `ploneClientContext` holds. */
+type PloneClient =
+  typeof ploneClientContext extends RouterContext<infer T> ? T : never;
 
 vi.mock('@plone/aurora/app/middleware.server', async () => {
   const { createContext } = await import('react-router');
@@ -14,7 +22,7 @@ afterEach(() => {
 
 function makeContext(fetchVideoMetadata: ReturnType<typeof vi.fn>) {
   const ctx = new RouterContextProvider();
-  ctx.set(ploneClientContext, { fetchVideoMetadata } as any);
+  ctx.set(ploneClientContext, { fetchVideoMetadata } as unknown as PloneClient);
   return ctx;
 }
 
@@ -26,7 +34,7 @@ describe('POST /@video-metadata/*', () => {
         method: 'GET',
       }),
       context: makeContext(vi.fn()),
-    } as any);
+    } as unknown as ActionFunctionArgs<RouterContextProvider>);
     expect(res.status).toBe(405);
   });
 
@@ -39,7 +47,7 @@ describe('POST /@video-metadata/*', () => {
         headers: { 'Content-Type': 'application/json' },
       }),
       context: makeContext(vi.fn()),
-    } as any);
+    } as unknown as ActionFunctionArgs<RouterContextProvider>);
     expect(res.status).toBe(400);
   });
 
@@ -65,7 +73,7 @@ describe('POST /@video-metadata/*', () => {
         headers: { 'Content-Type': 'application/json' },
       }),
       context: makeContext(fetchVideoMetadata),
-    } as any);
+    } as unknown as ActionFunctionArgs<RouterContextProvider>);
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual(payload);
     expect(fetchVideoMetadata).toHaveBeenCalledWith({
@@ -87,7 +95,7 @@ describe('POST /@video-metadata/*', () => {
         headers: { 'Content-Type': 'application/json' },
       }),
       context: makeContext(fetchVideoMetadata),
-    } as any);
+    } as unknown as ActionFunctionArgs<RouterContextProvider>);
     expect(res.status).toBe(400);
     expect(await res.json()).toEqual({ error: 'Unsupported video URL' });
   });

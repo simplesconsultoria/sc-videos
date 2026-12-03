@@ -25,6 +25,16 @@ const VIDEO_WIDGET_OPTIONS = {
   },
 };
 
+/** The props this block passes to Aurora's `object_browser` widget. */
+interface ObjectBrowserWidgetProps {
+  label: string;
+  mode: 'single' | 'multiple';
+  value: VideoHref[];
+  widgetOptions: typeof VIDEO_WIDGET_OPTIONS;
+  onChange: (selectedItems: VideoHref[]) => void;
+  selectedItemAttrs: string[];
+}
+
 export default function VideoBlockEdit(props: BlockEditProps) {
   const { data, setBlock } = props;
   const { t } = useTranslation();
@@ -43,7 +53,7 @@ export default function VideoBlockEdit(props: BlockEditProps) {
   const attemptedIdRef = useRef<string | null>(null);
 
   const ObjectBrowserWidget = config.getWidget('object_browser') as
-    ComponentType<any> | undefined;
+    ComponentType<ObjectBrowserWidgetProps> | undefined;
 
   // Aurora's ObjectBrowserWidget only requests `is_folderish` from Plone's
   // catalog search, so newly selected Video / Episode brains arrive without
@@ -112,7 +122,7 @@ export default function VideoBlockEdit(props: BlockEditProps) {
   }, [hrefId, href?.videoUrl, t]);
 
   const onTargetChange = useCallback(
-    (selectedItems: Array<Record<string, any>>) => {
+    (selectedItems: VideoHref[]) => {
       const item = selectedItems?.[0];
       attemptedIdRef.current = null;
       setHydrationError(null);

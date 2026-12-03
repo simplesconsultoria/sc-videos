@@ -24,6 +24,10 @@ STACK_NAME=${PROJECT_NAME}
 # The frontends the local stack starts, as docker-compose.yml profiles
 STACK_PROFILES ?= volto aurora
 COMPOSE := docker compose -f docker-compose.yml $(foreach profile,$(STACK_PROFILES),--profile $(profile))
+# The hostnames of the local stack, as docker-compose.yml reads them
+export STACK_BASE_HOSTNAME ?= $(PROJECT_NAME).localhost
+export STACK_VOLTO_HOSTNAME ?= volto.$(STACK_BASE_HOSTNAME)
+export STACK_AURORA_HOSTNAME ?= aurora.$(STACK_BASE_HOSTNAME)
 
 IMAGE_NAME_PREFIX := $(call setting,.container_images_prefix)
 BACKEND_IMAGE_NAME := $(call component,backend,image_name)
@@ -202,13 +206,23 @@ build-images:  ## Build container images
 stack-create-site:  ## Local Stack: Create a new site
 	@echo "Create a new site in the local Docker stack"
 	@echo "(Stack must not be running already.)"
-	@$(COMPOSE) run --build backend ./docker-entrypoint.sh create-site
+	@$(COMPOSE) run backend ./docker-entrypoint.sh create-site
+
+.PHONY: stack-build
+stack-build:  ## Local Stack: Build the images from this checkout
+	@echo "Build the images of the local Docker stack"
+	@$(COMPOSE) build
 
 .PHONY: stack-start
-stack-start:  ## Local Stack: Start Services
+stack-start:  ## Local Stack: Start Services, with the released images (built if missing)
 	@echo "Start local Docker stack"
-	@$(COMPOSE) up -d --build
-	@for profile in $(STACK_PROFILES); do echo "Now visit: http://$${profile}.$(PROJECT_NAME).localhost"; done
+	@$(COMPOSE) up -d
+ifneq (,$(filter volto,$(STACK_PROFILES)))
+	@echo "Now visit: http://$(STACK_VOLTO_HOSTNAME)"
+endif
+ifneq (,$(filter aurora,$(STACK_PROFILES)))
+	@echo "Now visit: http://$(STACK_AURORA_HOSTNAME)"
+endif
 
 .PHONY: stack-status
 stack-status:  ## Local Stack: Check Status
@@ -261,12 +275,12 @@ acceptance-aurora-test: ## Start the Aurora acceptance tests (Playwright) in int
 .PHONY: acceptance-frontend-image-build
 acceptance-frontend-image-build:
 	@echo "Build acceptance frontend image"
-	@docker build volto -t $(VOLTO_IMAGE_NAME):acceptance -f volto/Dockerfile --build-arg VOLTO_VERSION=$(VOLTO_VERSION)
+	@docker build . -t $(VOLTO_IMAGE_NAME):acceptance -f volto/Dockerfile --build-arg VOLTO_VERSION=$(VOLTO_VERSION)
 
 .PHONY: acceptance-backend-image-build
 acceptance-backend-image-build:
 	@echo "Build acceptance backend image"
-	@docker build backend -t $(BACKEND_IMAGE_NAME):acceptance -f backend/Dockerfile.acceptance --build-arg PLONE_VERSION=$(PLONE_VERSION)
+	@docker build . -t $(BACKEND_IMAGE_NAME):acceptance -f backend/Dockerfile.acceptance --build-arg PLONE_VERSION=$(PLONE_VERSION)
 
 .PHONY: acceptance-images-build
 acceptance-images-build: ## Build Acceptance frontend/backend images

@@ -17,55 +17,53 @@
 }
 
 :where(
-    .block-video__wrapper[data-size='m'] > .block-video__figure,
-    .block-playerBlock__wrapper[data-size='m'] > .block-playerBlock__figure
-  ) {
+  .block-video__wrapper[data-size='m'] > .block-video__figure,
+  .block-playerBlock__wrapper[data-size='m'] > .block-playerBlock__figure
+) {
   width: min(100%, var(--block-size, var(--block-size-medium, 50%)));
 }
 
 :where(
-    .block-video__wrapper[data-size='s'] > .block-video__figure,
-    .block-playerBlock__wrapper[data-size='s'] > .block-playerBlock__figure
-  ) {
+  .block-video__wrapper[data-size='s'] > .block-video__figure,
+  .block-playerBlock__wrapper[data-size='s'] > .block-playerBlock__figure
+) {
   width: min(100%, var(--block-size, var(--block-size-small, 25%)));
 }
 
 /* Left / right alignment: match Volto's 50% (l/m) and 25% (s) widths while
    staying contained inside the block flow so footers/headings never overlap. */
 :where(
-    .block-video__wrapper[data-align='left'] > .block-video__figure,
-    .block-playerBlock__wrapper[data-align='left'] > .block-playerBlock__figure,
-    [data-style-align='left'] .block-video__figure,
-    [data-style-align='left'] .block-playerBlock__figure
-  ) {
+  .block-video__wrapper[data-align='left'] > .block-video__figure,
+  .block-playerBlock__wrapper[data-align='left'] > .block-playerBlock__figure,
+  [data-style-align='left'] .block-video__figure,
+  [data-style-align='left'] .block-playerBlock__figure
+) {
   max-width: var(--block-float-max-size, 50%);
   margin-inline: 0 auto;
 }
 
 :where(
-    .block-video__wrapper[data-align='right'] > .block-video__figure,
-    .block-playerBlock__wrapper[data-align='right']
-      > .block-playerBlock__figure,
-    [data-style-align='right'] .block-video__figure,
-    [data-style-align='right'] .block-playerBlock__figure
-  ) {
+  .block-video__wrapper[data-align='right'] > .block-video__figure,
+  .block-playerBlock__wrapper[data-align='right'] > .block-playerBlock__figure,
+  [data-style-align='right'] .block-video__figure,
+  [data-style-align='right'] .block-playerBlock__figure
+) {
   max-width: var(--block-float-max-size, 50%);
   margin-inline: auto 0;
 }
 
 @media (max-width: 768px) {
   :where(
-      .block-video__wrapper[data-align='left'] > .block-video__figure,
-      .block-video__wrapper[data-align='right'] > .block-video__figure,
-      .block-playerBlock__wrapper[data-align='left']
-        > .block-playerBlock__figure,
-      .block-playerBlock__wrapper[data-align='right']
-        > .block-playerBlock__figure,
-      [data-style-align='left'] .block-video__figure,
-      [data-style-align='right'] .block-video__figure,
-      [data-style-align='left'] .block-playerBlock__figure,
-      [data-style-align='right'] .block-playerBlock__figure
-    ) {
+    .block-video__wrapper[data-align='left'] > .block-video__figure,
+    .block-video__wrapper[data-align='right'] > .block-video__figure,
+    .block-playerBlock__wrapper[data-align='left'] > .block-playerBlock__figure,
+    .block-playerBlock__wrapper[data-align='right']
+      > .block-playerBlock__figure,
+    [data-style-align='left'] .block-video__figure,
+    [data-style-align='right'] .block-video__figure,
+    [data-style-align='left'] .block-playerBlock__figure,
+    [data-style-align='right'] .block-playerBlock__figure
+  ) {
     width: 100%;
     max-width: 100%;
     margin-inline: auto;
@@ -74,13 +72,12 @@
 
 /* Grey band for Video / Episode player blocks (migrated from Volto's theme: 'grey'). */
 :where(
-    .content-area .block-playerBlock[data-slate-theme='grey'],
-    .content-area .block-video[data-slate-theme='grey'],
-    .content-area
-      .block-playerBlock:has(> .block-inner-container > [data-theme='grey']),
-    .content-area
-      .block-video:has(> .block-inner-container > [data-theme='grey'])
-  ) {
+  .content-area .block-playerBlock[data-slate-theme='grey'],
+  .content-area .block-video[data-slate-theme='grey'],
+  .content-area
+    .block-playerBlock:has(> .block-inner-container > [data-theme='grey']),
+  .content-area .block-video:has(> .block-inner-container > [data-theme='grey'])
+) {
   --block-background: var(--muted, #ecebeb);
 
   padding-top: var(--block-spacing, calc(var(--spacing, 0.25rem) * 8));

@@ -1,7 +1,15 @@
 import { describe, expect, it, vi } from 'vitest';
-import { RouterContextProvider } from 'react-router';
+import {
+  RouterContextProvider,
+  type LoaderFunctionArgs,
+  type RouterContext,
+} from 'react-router';
 import { ploneClientContext } from '@plone/aurora/app/middleware.server';
 import { loader } from './videoItem';
+
+/** The PloneClient that `ploneClientContext` holds. */
+type PloneClient =
+  typeof ploneClientContext extends RouterContext<infer T> ? T : never;
 
 vi.mock('@plone/aurora/app/middleware.server', async () => {
   const { createContext } = await import('react-router');
@@ -10,7 +18,7 @@ vi.mock('@plone/aurora/app/middleware.server', async () => {
 
 function makeContext(getContent: ReturnType<typeof vi.fn>) {
   const ctx = new RouterContextProvider();
-  ctx.set(ploneClientContext, { getContent } as any);
+  ctx.set(ploneClientContext, { getContent } as unknown as PloneClient);
   return ctx;
 }
 
@@ -20,7 +28,7 @@ describe('/@video-item route loader', () => {
       params: { '*': '' },
       request: new Request('http://localhost/@video-item/'),
       context: makeContext(vi.fn()),
-    } as any);
+    } as unknown as LoaderFunctionArgs<RouterContextProvider>);
     expect(res.status).toBe(400);
   });
 
@@ -50,7 +58,7 @@ describe('/@video-item route loader', () => {
       params: { '*': 'videos/talk' },
       request: new Request('http://localhost/@video-item/videos/talk'),
       context: makeContext(getContent),
-    } as any);
+    } as unknown as LoaderFunctionArgs<RouterContextProvider>);
 
     expect(res.status).toBe(200);
     expect(getContent).toHaveBeenCalledWith({ path: '/videos/talk' });

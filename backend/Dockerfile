@@ -5,9 +5,12 @@ FROM plone/server-builder:${PLONE_VERSION} AS builder
 WORKDIR /app
 
 
-# Add local code
-COPY scripts/ scripts/
-COPY . src
+# Built from the repository root: `docker build . -f backend/<Dockerfile>`.
+# The demo project goes to `src`, and the add-on to `packages/sc-videos`,
+# where `../packages` in `mx.ini` finds it.
+COPY backend/scripts/ scripts/
+COPY backend src
+COPY packages/sc-videos packages/sc-videos
 
 # Install local requirements and pre-compile mo files
 RUN <<EOT

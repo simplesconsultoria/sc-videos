@@ -1,6 +1,21 @@
 import { RouterContextProvider, type LoaderFunctionArgs } from 'react-router';
 import { ploneClientContext } from '@plone/aurora/app/middleware.server';
 import { flattenToAppURL } from '@plone/helpers';
+import { backendErrorResponse } from '../helpers/backendError';
+
+/** The fields of a Plone content item this route reads. */
+interface VideoItemContent {
+  '@id'?: string;
+  '@type'?: string;
+  title?: string;
+  Title?: string;
+  description?: string;
+  Description?: string;
+  preview_image?: unknown;
+  image_scales?: Record<string, unknown[]> | null;
+  hasPreviewImage?: boolean;
+  videoUrl?: unknown;
+}
 
 /**
  * `GET /@video-item/<content path>`:
@@ -24,7 +39,7 @@ export async function loader({
   const cli = context.get(ploneClientContext);
   try {
     const { data } = await cli.getContent({ path: `/${rawPath}` });
-    const content = flattenToAppURL(data) as Record<string, any>;
+    const content = flattenToAppURL(data) as VideoItemContent;
     const previewImage = content?.preview_image ?? null;
     const imageScales =
       content?.image_scales ??
@@ -45,16 +60,7 @@ export async function loader({
       image_scales: imageScales,
       videoUrl: typeof content?.videoUrl === 'string' ? content.videoUrl : '',
     });
-  } catch (error: any) {
-    const status = Number(error?.status);
-    return Response.json(
-      {
-        error:
-          error?.data?.error ||
-          error?.data?.message ||
-          'Failed to load video item',
-      },
-      { status: status >= 400 && status < 600 ? status : 502 },
-    );
+  } catch (error) {
+    return backendErrorResponse(error, 'Failed to load video item');
   }
 }

@@ -1,0 +1,1 @@
+Typed the video block editor, the video view and the `@video-item` and `@video-metadata` routes instead of using `any`, and shared the routes' handling of backend errors. @ericof

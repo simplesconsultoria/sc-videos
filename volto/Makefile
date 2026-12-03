@@ -168,4 +168,4 @@ ci-acceptance-test: ## Run cypress tests in headless mode for CI
 
 .PHONY: build-image
 build-image:  ## Build Docker Image
-	@DOCKER_BUILDKIT=1 docker build . -t $(IMAGE_NAME) -f Dockerfile --build-arg VOLTO_VERSION=$(VOLTO_VERSION)
+	@DOCKER_BUILDKIT=1 docker build .. -t $(IMAGE_NAME) -f Dockerfile --build-arg VOLTO_VERSION=$(VOLTO_VERSION)

@@ -66,7 +66,10 @@ jobs:
       base-tag: ${{ inputs.base-tag }}
       image-name-prefix: ${{ inputs.image-name-prefix }}
       image-name-suffix: ${{ inputs.image-name-suffix }}
-      working-directory: ${{ inputs.working-directory }}
+      # The image builds from the repository root, to copy the add-ons in
+      # packages/ next to the app.
+      working-directory: "."
+      dockerfile: ${{ inputs.working-directory }}/Dockerfile
       build-args: ${{ inputs.build-args }}
       push: ${{ github.event_name != 'pull_request' }}
     secrets:

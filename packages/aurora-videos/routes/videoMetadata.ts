@@ -1,5 +1,6 @@
 import { RouterContextProvider, type ActionFunctionArgs } from 'react-router';
 import { ploneClientContext } from '@plone/aurora/app/middleware.server';
+import { backendErrorResponse } from '../helpers/backendError';
 
 /**
  * `POST /@video-metadata/<content path>` with `{"videoUrl": "<url>"}`:
@@ -34,16 +35,7 @@ export async function action({
       videoUrl: body.videoUrl,
     });
     return Response.json(data);
-  } catch (error: any) {
-    const status = Number(error?.status);
-    return Response.json(
-      {
-        error:
-          error?.data?.error ||
-          error?.data?.message ||
-          'Failed to fetch video metadata',
-      },
-      { status: status >= 400 && status < 600 ? status : 502 },
-    );
+  } catch (error) {
+    return backendErrorResponse(error, 'Failed to fetch video metadata');
   }
 }

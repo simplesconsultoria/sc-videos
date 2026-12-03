@@ -61,6 +61,15 @@ debug-settings:  ## Debug settings
 install: ## Installs the add-on in a development environment
 	@echo "$(GREEN)Install$(RESET)"
 	pnpm install
+	$(MAKE) build-deps
+
+# The add-on imports the shared core from its build, which a fresh checkout
+# does not have.
+../packages/videos-core/dist: $(shell find ../packages/videos-core/src -type f)
+	pnpm --filter @simplesconsultoria/videos-core build
+
+.PHONY: build-deps
+build-deps: ../packages/videos-core/dist ## Build dependencies
 
 # Plone Aurora core overlay
 
@@ -97,13 +106,15 @@ build: ## Build a production bundle for distribution of the project with the add
 typecheck: ## Check the types of the app and the add-on
 	pnpm typecheck
 
+# Plone Aurora has no message extraction: the add-on keeps its catalogs in
+# `locales/<language>/common.json` by hand. Check they are in sync.
 .PHONY: i18n
-i18n: ## Sync i18n
-	pnpm --filter $(ADDON_NAME) i18n
+i18n: ## Check the translations of the add-on
+	pnpm i18n
 
 .PHONY: ci-i18n
-ci-i18n: ## Check if i18n is not synced
-	pnpm --filter $(ADDON_NAME) i18n && git diff -G'^[^\"POT]' --exit-code
+ci-i18n: ## Check the translations of the add-on in CI
+	pnpm i18n
 
 .PHONY: format
 format: ## Format codebase
@@ -182,4 +193,4 @@ ci-acceptance-test: ## Run the acceptance tests in headless mode for CI
 
 .PHONY: build-image
 build-image:  ## Build Docker Image
-	@DOCKER_BUILDKIT=1 docker build . -t $(IMAGE_NAME) -f Dockerfile --build-arg AURORA_VERSION=$(AURORA_VERSION)
+	@DOCKER_BUILDKIT=1 docker build .. -t $(IMAGE_NAME) -f Dockerfile --build-arg AURORA_VERSION=$(AURORA_VERSION)

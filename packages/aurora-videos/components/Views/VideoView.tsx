@@ -18,17 +18,31 @@ interface VideoContent {
     download?: string;
     scales?: Record<string, { download?: string }>;
   };
-  blocks?: Record<string, any>;
+  blocks?: Record<string, BlockData | undefined>;
 }
+
+/**
+ * A legacy block, or a region (`main`, or `__somersault__` before it) whose
+ * `value` holds the editor nodes, embedded blocks included.
+ */
+interface BlockData {
+  '@type'?: string;
+  value?: unknown;
+}
+
+const isPlayerBlock = (node: unknown): boolean =>
+  typeof node === 'object' &&
+  node !== null &&
+  (node as BlockData)['@type'] === 'playerBlock';
 
 function hasPlayerBlock(content: VideoContent): boolean {
   const blocks = content.blocks;
   if (!blocks || typeof blocks !== 'object') return false;
   const nodes = blocks.main?.value ?? blocks.__somersault__?.value;
   if (Array.isArray(nodes)) {
-    return nodes.some((node: any) => node?.['@type'] === 'playerBlock');
+    return nodes.some(isPlayerBlock);
   }
-  return Object.values(blocks).some((b: any) => b?.['@type'] === 'playerBlock');
+  return Object.values(blocks).some(isPlayerBlock);
 }
 
 export default function VideoView() {
