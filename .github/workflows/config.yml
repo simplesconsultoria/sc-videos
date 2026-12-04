@@ -115,7 +115,9 @@ jobs:
               - '.github/workflows/docs.yml'
               - '.github/workflows/tmp-docs-*'
               - 'volto/**'
+              - 'aurora/**'
               - 'packages/volto-videos/**'
+              - 'packages/aurora-videos/**'
               - 'packages/videos-core/**'
               - '.github/workflows/tmp-frontend-*'
 

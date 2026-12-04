@@ -71,17 +71,17 @@ jobs:
       contents: read
       packages: write
 
+  # Builds and tests the stories of both apps whenever either changes, and
+  # uploads them for the published site from main.
   storybook:
     name: "Storybook"
     uses: ./.github/workflows/tmp-frontend-storybook.yml
-    if: ${{ needs.config.outputs.deploy-docs == 'true' &&always() && github.ref == 'refs/heads/main' && !contains(needs.*.result, 'failure') }}
+    if: ${{ needs.config.outputs.volto == 'true' || needs.config.outputs.aurora == 'true' || needs.config.outputs.deploy-docs == 'true' }}
     needs:
       - config
-      - volto
     with:
       node-version: ${{ needs.config.outputs.node-version }}
-      working-directory: "volto"
-      artifacts-store: true
+      artifacts-store: ${{ github.ref == 'refs/heads/main' }}
 
   docs:
     uses: ./.github/workflows/docs.yml
@@ -99,6 +99,8 @@ jobs:
     uses: ./.github/workflows/tmp-docs-publish.yml
     needs:
         - config
+        - volto
+        - aurora
         - docs
         - storybook
     if: ${{ needs.config.outputs.deploy-docs == 'true' &&always() && github.ref == 'refs/heads/main' && !contains(needs.*.result, 'failure') }}
