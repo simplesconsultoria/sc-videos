@@ -41,7 +41,7 @@ services:
 
   volto:
     profiles: ["volto"]
-    image: ${STACK_IMAGE_PREFIX:-ghcr.io/simplesconsultoria/sc-videos}-volto:${STACK_VERSION:-1.0.0a6}
+    image: ${STACK_IMAGE_PREFIX:-ghcr.io/simplesconsultoria/sc-videos}-volto:${STACK_VERSION:-1.0.0b1}
     build:
       context: .
       dockerfile: volto/Dockerfile
@@ -65,7 +65,7 @@ services:
 
   aurora:
     profiles: ["aurora"]
-    image: ${STACK_IMAGE_PREFIX:-ghcr.io/simplesconsultoria/sc-videos}-aurora:${STACK_VERSION:-1.0.0a6}
+    image: ${STACK_IMAGE_PREFIX:-ghcr.io/simplesconsultoria/sc-videos}-aurora:${STACK_VERSION:-1.0.0b1}
     build:
       context: .
       dockerfile: aurora/Dockerfile
@@ -88,7 +88,7 @@ services:
       - traefik.http.routers.rt-aurora.middlewares=gzip
 
   backend:
-    image: ${STACK_IMAGE_PREFIX:-ghcr.io/simplesconsultoria/sc-videos}-backend:${STACK_VERSION:-1.0.0a6}
+    image: ${STACK_IMAGE_PREFIX:-ghcr.io/simplesconsultoria/sc-videos}-backend:${STACK_VERSION:-1.0.0b1}
     build:
       context: .
       dockerfile: backend/Dockerfile

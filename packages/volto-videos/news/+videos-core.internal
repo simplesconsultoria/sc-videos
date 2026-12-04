@@ -1,1 +1,0 @@
-Moved the video player, the metadata preview, the providers and the video helpers to @simplesconsultoria/videos-core, and kept the player non-interactive in the block editor. @Humanaice

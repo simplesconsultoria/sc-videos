@@ -8,6 +8,22 @@
 
 <!-- towncrier release notes start -->
 
+## 1.0.0-beta.1 (2026-12-04)
+
+
+### Bugfix
+
+- Fixed the layout of the video blocks: the preview image fills the player instead of showing bars, and a block aligned left or right keeps a gap to the text that wraps around it. @Humanaice 
+- Improved the accessibility of the video widgets and player: translated names for the URL field and its buttons, Enter fetches the metadata, errors are announced, the focus returns to the field when it is cleared, the editor form's title is a level 2 heading, and the play button has a stronger focus ring, a high contrast style and no animation when reduced motion is preferred. @Humanaice 
+
+
+### Internal
+
+- Fixed the example acceptance test, which saved the page before the lazy edit form was loaded. @Humanaice 
+- Moved the video player, the metadata preview, the providers and the video helpers to @simplesconsultoria/videos-core, and kept the player non-interactive in the block editor. @Humanaice 
+- Showed the stories of the Volto add-on in the repository's Storybook, with the text around floated blocks and the values the widget stories start with. @Humanaice 
+- Tested the accessibility of the video block, the video URL widget and the metadata preview with axe. @Humanaice 
+
 ## 1.0.0-alpha.6 (2026-11-23)
 
 ### Internal

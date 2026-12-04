@@ -1,6 +1,6 @@
 {
   "name": "@simplesconsultoria/aurora-videos",
-  "version": "1.0.0-alpha.0",
+  "version": "1.0.0-beta.1",
   "description": "Video content views, blocks, widgets, and providers for Plone Aurora (sc.videos).",
   "license": "MIT",
   "type": "module",

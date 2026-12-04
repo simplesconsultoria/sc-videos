@@ -9,6 +9,13 @@
 
 <!-- towncrier release notes start -->
 
+## 1.0.0b1 (2026-12-04)
+
+
+### Internal:
+
+- Moved the add-on to `packages/sc-videos`, out of the demo project in `backend`. @ericof 
+
 ## 1.0.0a6 (2026-11-23)
 
 No significant changes.

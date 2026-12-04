@@ -1,1 +1,0 @@
-Reorganized the repository: the four published packages live in `packages/`, next to a demo backend with one Plone site per frontend, a Volto app in `volto` and an Aurora app in `aurora`, which run side by side. The Makefiles, the Docker Compose stack and the CI read their settings from `repository.toml` with repoplone. @ericof

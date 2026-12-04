@@ -7,6 +7,87 @@
 -->
 
 <!-- towncrier release notes start -->
+## 1.0.0b1 (2026-12-04)
+
+### sc.videos
+
+
+#### Internal:
+
+- Moved the add-on to `packages/sc-videos`, out of the demo project in `backend`. @ericof 
+
+
+
+### @simplesconsultoria/volto-videos
+
+
+#### Bugfix
+
+- Fixed the layout of the video blocks: the preview image fills the player instead of showing bars, and a block aligned left or right keeps a gap to the text that wraps around it. @Humanaice 
+- Improved the accessibility of the video widgets and player: translated names for the URL field and its buttons, Enter fetches the metadata, errors are announced, the focus returns to the field when it is cleared, the editor form's title is a level 2 heading, and the play button has a stronger focus ring, a high contrast style and no animation when reduced motion is preferred. @Humanaice 
+
+
+#### Internal
+
+- Fixed the example acceptance test, which saved the page before the lazy edit form was loaded. @Humanaice 
+- Moved the video player, the metadata preview, the providers and the video helpers to @simplesconsultoria/videos-core, and kept the player non-interactive in the block editor. @Humanaice 
+- Showed the stories of the Volto add-on in the repository's Storybook, with the text around floated blocks and the values the widget stories start with. @Humanaice 
+- Tested the accessibility of the video block, the video URL widget and the metadata preview with axe. @Humanaice 
+
+
+
+### @simplesconsultoria/aurora-videos
+
+
+#### Feature
+
+- Added the Plone Aurora add-on of sc.videos, with the video widgets, blocks and views, on top of @simplesconsultoria/videos-core. @Humanaice 
+- Made the video blocks follow Agave and Aurora's block stack: the player's corners use Agave's `--card-radius`, as its images do, and the `grey` theme paints a band with `--block-background`, with room above and after it, and gives way to a block theme. @Humanaice 
+
+
+#### Bugfix
+
+- Raised the contrast of the video URL field's errors and of the empty video blocks. @Humanaice 
+
+
+#### Internal
+
+- Added stories of the add-on's player, blocks, edit form and video URL field to the Aurora app's Storybook, with a Theme menu to see them with Agave, its Nieve skin, or the token contract only, and a Mode menu for its light or dark colors. @Humanaice 
+- Listed the development dependencies with their versions instead of Aurora's catalog, so the package can be packed outside an Aurora workspace. @Humanaice 
+- Typed the video block editor, the video view and the `@video-item` and `@video-metadata` routes instead of using `any`, and shared the routes' handling of backend errors. @ericof 
+- Upgraded Plone Aurora to 1.0.0-alpha.32. @ericof 
+
+
+
+### @simplesconsultoria/videos-core
+
+
+#### Feature
+
+- A theme can set the player's custom properties on any element around it, such as :root, instead of on the player itself. @Humanaice 
+- Added the host-neutral video player, metadata preview, providers and helpers shared by the Volto and Aurora add-ons. @Humanaice 
+
+
+#### Documentation
+
+- Added stories of the player and the metadata preview, and guides to style and customize the add-ons, add a video provider, and write stories that survive a Storybook upgrade, in the repository's Storybook. @Humanaice 
+
+
+
+### Repository
+
+
+#### Internal
+
+- Built the backend, Volto and Aurora container images from the repository root, so they include the add-ons in `packages/`. The Docker Compose stack runs Traefik 3, takes its hostnames from `STACK_BASE_HOSTNAME`, `STACK_VOLTO_HOSTNAME` and `STACK_AURORA_HOSTNAME`, and uses the released images, building them only when they are missing. The Aurora app now builds the shared video core on install, and checks that its translations are in sync. @ericof 
+- Checked the news fragments of the shared video core and of the Aurora add-on in their own packages, instead of asking every frontend change for a fragment in the Volto add-on. @Humanaice 
+- Fixed the release workflow's npm publish, which npm refused because it read the tarball path as a GitHub shorthand, and let the workflow be run by hand with a release tag to retry publishing, skipping versions already on PyPI or npm. @ericof 
+- Made the Aurora app's Storybook the repository's: it has the guides and the stories of the core and the Aurora add-on, and shows the Volto app's Storybook as a reference. `make storybook-start`, `make storybook-build` and `make storybook-test` run both, and the tests check that every story renders, that its play function passes, and that axe finds no violation. An ESLint rule in each app keeps the play functions independent of the Storybook version. The CI builds and tests both Storybooks when either app changes. @Humanaice 
+- Published @simplesconsultoria/videos-core and @simplesconsultoria/aurora-videos to npm with each release, next to sc.videos and @simplesconsultoria/volto-videos, and documented the four packages. @Humanaice 
+- Reorganized the repository: the four published packages live in `packages/`, next to a demo backend with one Plone site per frontend, a Volto app in `volto` and an Aurora app in `aurora`, which run side by side. The Makefiles, the Docker Compose stack and the CI read their settings from `repository.toml` with repoplone. @ericof 
+
+
+
 ## 1.0.0a6 (2026-11-23)
 
 ### sc.videos

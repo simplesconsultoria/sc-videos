@@ -1,6 +1,6 @@
 {
   "name": "@simplesconsultoria/videos-core",
-  "version": "1.0.0-alpha.0",
+  "version": "1.0.0-beta.1",
   "description": "Host-neutral video player, providers, and metadata helpers shared by Volto and Aurora video add-ons.",
   "license": "MIT",
   "type": "module",

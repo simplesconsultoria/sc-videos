@@ -1,1 +1,0 @@
-Fixed the example acceptance test, which saved the page before the lazy edit form was loaded. @Humanaice
