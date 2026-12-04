@@ -109,11 +109,11 @@ jobs:
             docs:
               - 'docs/**'
               - '.github/workflows/docs.yml'
-              - '.github/workflows/tmp-docs-build.yml'
+              - '.github/workflows/docs-build.yml'
             deploy-docs:
               - 'docs/**'
               - '.github/workflows/docs.yml'
-              - '.github/workflows/tmp-docs-*'
+              - '.github/workflows/docs-*'
               - 'volto/**'
               - 'aurora/**'
               - 'packages/volto-videos/**'

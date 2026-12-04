@@ -75,7 +75,7 @@ jobs:
   # uploads them for the published site from main.
   storybook:
     name: "Storybook"
-    uses: ./.github/workflows/tmp-frontend-storybook.yml
+    uses: ./.github/workflows/storybook.yml
     if: ${{ needs.config.outputs.volto == 'true' || needs.config.outputs.aurora == 'true' || needs.config.outputs.deploy-docs == 'true' }}
     needs:
       - config
@@ -96,7 +96,7 @@ jobs:
 
   deploy-docs:
     name: "Deploy documentation and Storybook"
-    uses: ./.github/workflows/tmp-docs-publish.yml
+    uses: ./.github/workflows/docs-publish.yml
     needs:
         - config
         - volto
