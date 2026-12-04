@@ -130,7 +130,6 @@ jobs:
         id: pack
         run: |
           pnpm --filter @simplesconsultoria/videos-core build
-          cp ../README.md ../packages/volto-videos/
           mkdir -p dist
           # Pack from the workspace with --filter: in the package's own
           # directory, outside volto/, pnpm cannot resolve the catalog:
