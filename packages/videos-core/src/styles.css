@@ -1,13 +1,13 @@
+/*
+ * The player's custom properties have their defaults in each `var()`, not on
+ * `.video-player`: a theme sets them on any ancestor, such as `:root` or the
+ * element where it sets its tokens.
+ */
 .video-player {
-  --video-player-fallback-bg: #1a1a1a;
-  --video-player-icon-size: 80px;
-  --video-player-play-bg: rgb(0 0 0 / 45%);
-  --video-player-play-bg-hover: rgb(0 0 0 / 65%);
-
   position: relative;
   overflow: hidden;
   width: 100%;
-  background: var(--video-player-fallback-bg);
+  background: var(--video-player-fallback-bg, #1a1a1a);
 }
 
 .video-player.aspect-16-9 {
@@ -42,7 +42,7 @@
 .video-player .video-player__placeholder--fallback {
   width: 100%;
   height: 100%;
-  background: var(--video-player-fallback-bg);
+  background: var(--video-player-fallback-bg, #1a1a1a);
 }
 
 .video-player .video-player__play-button {
@@ -51,14 +51,14 @@
   top: 50%;
   left: 50%;
   display: flex;
-  width: var(--video-player-icon-size);
-  height: var(--video-player-icon-size);
+  width: var(--video-player-icon-size, 80px);
+  height: var(--video-player-icon-size, 80px);
   align-items: center;
   justify-content: center;
   padding: 0;
   border: 3px solid #fff;
   border-radius: 50%;
-  background: var(--video-player-play-bg);
+  background: var(--video-player-play-bg, rgb(0 0 0 / 45%));
   color: #fff;
   cursor: pointer;
   transform: translate(-50%, -50%);
@@ -67,7 +67,7 @@
 
 .video-player .video-player__play-button:hover,
 .video-player .video-player__play-button:focus-visible {
-  background: var(--video-player-play-bg-hover);
+  background: var(--video-player-play-bg-hover, rgb(0 0 0 / 65%));
 }
 
 .video-player .video-player__play-button:focus-visible {
