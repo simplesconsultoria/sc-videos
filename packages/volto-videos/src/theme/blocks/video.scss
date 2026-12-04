@@ -1,0 +1,104 @@
+.block.video {
+  &.align.left,
+  &.align.right {
+    // This is to equal the heading margin in case of the
+    // floating image + heading use case
+    // It matches the mocks for standalone images anyways
+    margin-top: $spacing-large;
+    margin-bottom: 0 !important;
+  }
+
+  &.has--block-width--default,
+  &.has--block-width--narrow,
+  &.has--block-width--full {
+    figure:not(.left, .right) {
+      margin-top: $spacing-large;
+      margin-bottom: $spacing-large;
+    }
+  }
+  figure {
+    // The player keeps its aspect ratio: the placeholder fills it, cropped.
+    img.video-player__placeholder {
+      display: block;
+      max-width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    &.right {
+      width: 50%;
+      height: auto;
+      margin-bottom: 1em;
+      margin-left: 1em;
+      float: right;
+    }
+    &.left {
+      width: 50%;
+      height: auto;
+      margin-right: 1em;
+      margin-bottom: 1em;
+      float: left;
+    }
+    // Volto gives a floated block's images a margin, for the image block.
+    // Here, the gap belongs to the figure: the player clips its image.
+    &.left,
+    &.right {
+      img.video-player__placeholder {
+        margin: 0 !important;
+      }
+      // Full width on small screens: no gap to keep beside the text.
+      @media only screen and (max-width: 768px) {
+        margin-right: 0;
+        margin-left: 0;
+      }
+    }
+    &.left,
+    &.right {
+      &.large {
+        width: 50%;
+        height: auto;
+
+        @media only screen and (max-width: 768px) {
+          width: 100%;
+        }
+      }
+
+      &.medium {
+        width: 50%;
+        height: auto;
+        @media only screen and (max-width: 768px) {
+          width: 100%;
+        }
+      }
+
+      &.small {
+        width: 25%;
+        height: auto;
+        @media only screen and (max-width: 768px) {
+          width: 100%;
+        }
+      }
+    }
+    &.wide,
+    &.full {
+      margin-top: $spacing-large;
+      margin-bottom: $spacing-large;
+    }
+
+    &.center {
+      width: 100% !important;
+      margin-right: auto !important;
+      margin-bottom: $spacing-large;
+      margin-left: auto !important;
+      object-fit: cover;
+      img.video-player__placeholder {
+        margin-right: initial;
+        margin-left: initial;
+      }
+      &.large,
+      &.medium,
+      &.small {
+        width: 100% !important;
+      }
+    }
+  }
+}

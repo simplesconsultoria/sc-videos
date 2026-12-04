@@ -1,0 +1,22 @@
+{
+  "videos": {
+    "play": "Play video",
+    "playNamed": "Play {{title}}",
+    "embeddedVideo": "Embedded video",
+    "fetchMetadata": "Fetch metadata",
+    "fetchingMetadata": "Fetching…",
+    "clearUrl": "Clear",
+    "urlCleared": "Video URL cleared.",
+    "metadataLoaded": "Video metadata loaded: {{title}}",
+    "externalVideo": "External Video",
+    "videoUrl": "Video URL",
+    "urlPlaceholder": "Please, inform the url of a video from YouTube, Vimeo.",
+    "pickExisting": "Select video",
+    "pickExistingDescription": "Browse the site for a video to embed",
+    "loadingVideo": "Loading video…",
+    "loadVideoError": "Could not load the selected video.",
+    "noVideoUrlError": "The selected item does not have a video URL. Pick a Video or Episode item.",
+    "editBlockSettings": "Edit video block settings",
+    "editPlayerSettings": "Edit video player settings"
+  }
+}

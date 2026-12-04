@@ -1,5 +1,9 @@
 name: "Compute Config variables"
 
+# The components (backend, volto, aurora), their versions, image names and
+# watched paths come from repository.toml, through `repoplone settings
+# github-outputs`.
+
 on:
   workflow_call:
     inputs:
@@ -12,12 +16,15 @@ on:
         type: string
         default: "3.13"
     outputs:
-      acceptance:
-        description: "Flag reporting if we should run the acceptance jobs"
-        value: ${{ jobs.config.outputs.acceptance }}
       backend:
         description: "Flag reporting if we should run the backend jobs"
         value: ${{ jobs.config.outputs.backend }}
+      volto:
+        description: "Flag reporting if we should run the Volto jobs"
+        value: ${{ jobs.config.outputs.volto }}
+      aurora:
+        description: "Flag reporting if we should run the Aurora jobs"
+        value: ${{ jobs.config.outputs.aurora }}
       devops:
         description: "Flag reporting if we should run the devops jobs"
         value: ${{ jobs.config.outputs.devops }}
@@ -27,9 +34,6 @@ on:
       deploy-docs:
         description: "Flag reporting if we should deploy the docs"
         value: ${{ jobs.config.outputs.deploy-docs }}
-      frontend:
-        description: "Flag reporting if we should run the frontend jobs"
-        value: ${{ jobs.config.outputs.frontend }}
       base-tag:
         description: "Base tag to be used when creating container images"
         value: ${{ jobs.config.outputs.base-tag }}
@@ -43,26 +47,30 @@ on:
         description: "Python version to be used"
         value: ${{ inputs.python-version }}
       plone-version:
-        description: "Plone version to be used"
+        description: "Plone version of the backend component"
         value: ${{ jobs.config.outputs.plone-version }}
       volto-version:
-        description: "Volto version to be used"
+        description: "Volto version of the volto component"
         value: ${{ jobs.config.outputs.volto-version }}
+      aurora-version:
+        description: "Plone Aurora version of the aurora component"
+        value: ${{ jobs.config.outputs.aurora-version }}
 
 jobs:
   config:
     runs-on: ubuntu-latest
     outputs:
-      acceptance: ${{ steps.filter.outputs.acceptance }}
-      backend: ${{ steps.filter.outputs.backend }}
+      backend: ${{ steps.filter.outputs.backend == 'true' || steps.filter.outputs.ci == 'true' }}
+      volto: ${{ steps.filter.outputs.volto == 'true' || steps.filter.outputs.ci == 'true' }}
+      aurora: ${{ steps.filter.outputs.aurora == 'true' || steps.filter.outputs.ci == 'true' }}
       devops: ${{ steps.filter.outputs.devops }}
       docs: ${{ steps.filter.outputs.docs }}
       deploy-docs: ${{ steps.filter.outputs.deploy-docs }}
-      frontend: ${{ steps.filter.outputs.frontend }}
       base-tag: ${{ steps.vars.outputs.base-tag }}
-      plone-version: ${{ steps.vars.outputs.plone-version }}
-      volto-version: ${{ steps.vars.outputs.volto-version }}
-      image-name-prefix: ${{ steps.vars.outputs.image-name-prefix }}
+      image-name-prefix: ${{ steps.repoplone.outputs.image-name-prefix }}
+      plone-version: ${{ steps.repoplone.outputs.backend-version }}
+      volto-version: ${{ steps.repoplone.outputs.volto-volto-version }}
+      aurora-version: ${{ steps.repoplone.outputs.aurora-version }}
 
     steps:
       - name: Checkout
@@ -74,54 +82,56 @@ jobs:
           python-version: ${{ inputs.python-version }}
           working-directory: '.'
 
+      - name: Read the repository settings
+        id: repoplone
+        shell: bash
+        run: |
+          uvx --prerelease=allow repoplone settings github-outputs >> "$GITHUB_OUTPUT"
+
       - name: Compute several vars needed for the CI
         id: vars
         shell: bash
         run: |
-          REPOSITORY_SETTINGS="$(uvx repoplone settings dump)"
-          echo "image-name-prefix=$(jq -r '.container_images_prefix' <<< "$REPOSITORY_SETTINGS")" >> "$GITHUB_OUTPUT"
-          echo "plone-version=$(jq -r '.backend.base_package_version' <<< "$REPOSITORY_SETTINGS")" >> "$GITHUB_OUTPUT"
-          echo "volto-version=$(jq -r '.frontend.volto_version' <<< "$REPOSITORY_SETTINGS")" >> "$GITHUB_OUTPUT"
           echo "base-tag=sha-$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
 
+      # One filter per component, from repoplone (its folder and the folders
+      # of its packages), plus the folders no component owns.
       - uses: dorny/paths-filter@v4.0.1
         id: filter
         with:
           filters: |
-            acceptance:
+            ${{ steps.repoplone.outputs.paths-filter }}
+            ci:
               - '.github/workflows/*'
-              - 'backend/**'
-              - 'frontend/**'
-            backend:
-              - 'backend/**'
-              - '.github/workflows/backend*'
+              - 'repository.toml'
             devops:
               - 'devops/**'
             docs:
               - 'docs/**'
               - '.github/workflows/docs.yml'
-              - '.github/workflows/tmp-docs-build.yml'
+              - '.github/workflows/docs-build.yml'
             deploy-docs:
               - 'docs/**'
               - '.github/workflows/docs.yml'
-              - '.github/workflows/tmp-docs-*'
-              - 'frontend/**'
-              - '.github/workflows/frontend.yml'
-              - '.github/workflows/tmp-frontend-*'
-            frontend:
-              - 'frontend/**'
-              - '.github/workflows/frontend*'
+              - '.github/workflows/docs-*'
+              - 'volto/**'
+              - 'aurora/**'
+              - 'packages/volto-videos/**'
+              - 'packages/aurora-videos/**'
+              - 'packages/videos-core/**'
               - '.github/workflows/tmp-frontend-*'
 
       - name: Test vars
         run: |
           echo "base-tag: ${{ steps.vars.outputs.base-tag }}"
-          echo 'image-name-prefix: ${{ steps.vars.outputs.image-name-prefix }}'
-          echo 'plone-version: ${{ steps.vars.outputs.plone-version }}'
-          echo 'volto-version: ${{ steps.vars.outputs.volto-version }}'
+          echo 'image-name-prefix: ${{ steps.repoplone.outputs.image-name-prefix }}'
+          echo 'plone-version: ${{ steps.repoplone.outputs.backend-version }}'
+          echo 'volto-version: ${{ steps.repoplone.outputs.volto-volto-version }}'
+          echo 'aurora-version: ${{ steps.repoplone.outputs.aurora-version }}'
           echo 'event-name: ${{ github.event_name }}'
-          echo 'Paths - acceptance: ${{ steps.filter.outputs.acceptance }}'
           echo 'Paths - backend: ${{ steps.filter.outputs.backend }}'
+          echo 'Paths - volto: ${{ steps.filter.outputs.volto }}'
+          echo 'Paths - aurora: ${{ steps.filter.outputs.aurora }}'
+          echo 'Paths - ci: ${{ steps.filter.outputs.ci }}'
           echo 'Paths - devops: ${{ steps.filter.outputs.devops }}'
           echo 'Paths - docs: ${{ steps.filter.outputs.docs }}'
-          echo 'Paths - frontend: ${{ steps.filter.outputs.frontend }}'

@@ -1,13 +1,16 @@
 # syntax=docker/dockerfile:1
-ARG PLONE_VERSION=6.2.0rc1
+ARG PLONE_VERSION=6.2.3
 FROM plone/server-builder:${PLONE_VERSION} AS builder
 
 WORKDIR /app
 
 
-# Add local code
-COPY scripts/ scripts/
-COPY . src
+# Built from the repository root: `docker build . -f backend/<Dockerfile>`.
+# The demo project goes to `src`, and the add-on to `packages/sc-videos`,
+# where `../packages` in `mx.ini` finds it.
+COPY backend/scripts/ scripts/
+COPY backend src
+COPY packages/sc-videos packages/sc-videos
 
 # Install local requirements and pre-compile mo files
 RUN <<EOT
@@ -24,13 +27,13 @@ EOT
 
 FROM plone/server-acceptance:${PLONE_VERSION}
 
-LABEL maintainer="Simples Consultoria <comercial@simplesconsultoria.com.br>" \
+LABEL maintainer="Érico Andrei <ericof@plone.org>" \
       org.label-schema.name="sc-videos-acceptance" \
-      org.label-schema.description="Video Support for Plone backend acceptance image." \
-      org.label-schema.vendor="Simples Consultoria"
+      org.label-schema.description="Videos Demo backend acceptance image." \
+      org.label-schema.vendor="Érico Andrei"
 
-ENV CONFIGURE_PACKAGES="plone.restapi,plone.volto,plone.volto.cors,sc.videos"
-ENV APPLY_PROFILES="sc.videos:default"
+ENV CONFIGURE_PACKAGES="plone.restapi,plone.volto,plone.volto.cors,demo"
+ENV APPLY_PROFILES="demo:default"
 
 # Copy /app from builder
 COPY --from=builder /app /app

@@ -7,12 +7,15 @@
 
 **sc-videos** is a monorepo Plone add-on that brings first-class video support to your Plone 6.1+ site.
 
-It ships two packages that are always released and installed together:
+It ships four packages, released together in the same version.
+A site installs the backend and the add-on of its frontend, Volto or Plone Aurora, which brings the shared core with it.
 
 | Package | Registry | Description |
 |---|---|---|
-| [`sc.videos`](./backend) | [PyPI](https://pypi.org/project/sc.videos/) | Backend: content type, behavior, REST API, provider integrations |
-| [`@simplesconsultoria/volto-videos`](./frontend) | [npm](https://www.npmjs.com/package/@simplesconsultoria/volto-videos) | Frontend: Volto blocks, widgets, player component |
+| [`sc.videos`](https://github.com/simplesconsultoria/sc-videos/tree/main/packages/sc-videos) | [PyPI](https://pypi.org/project/sc.videos/) | Backend: content type, behavior, REST API, provider integrations |
+| [`@simplesconsultoria/volto-videos`](https://github.com/simplesconsultoria/sc-videos/tree/main/packages/volto-videos) | [npm](https://www.npmjs.com/package/@simplesconsultoria/volto-videos) | Volto frontend: blocks, widgets, player component |
+| [`@simplesconsultoria/aurora-videos`](https://github.com/simplesconsultoria/sc-videos/tree/main/packages/aurora-videos) | [npm](https://www.npmjs.com/package/@simplesconsultoria/aurora-videos) | Plone Aurora frontend: blocks, widgets, views |
+| [`@simplesconsultoria/videos-core`](https://github.com/simplesconsultoria/sc-videos/tree/main/packages/videos-core) | [npm](https://www.npmjs.com/package/@simplesconsultoria/videos-core) | Player, providers and helpers shared by both frontends |
 
 ## ✨ Features
 
@@ -67,6 +70,15 @@ make frontend-start
 ```
 
 Your Plone site is live at http://localhost:3000/ 🎉
+
+### Storybook 📖
+
+```shell
+make storybook-start
+```
+
+It starts the Storybooks of both apps, and opens the Aurora app's at http://localhost:6106, which shows the Volto app's too: the guides, the core, and both add-ons.
+`make storybook-build` builds them in `.storybook-build`, and `make storybook-test` tests every story of that build.
 
 ## 🏗️ Project structure
 

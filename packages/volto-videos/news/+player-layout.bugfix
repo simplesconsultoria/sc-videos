@@ -1,0 +1,1 @@
+Fixed the layout of the video blocks: the preview image fills the player instead of showing bars, and a block aligned left or right keeps a gap to the text that wraps around it. @Humanaice

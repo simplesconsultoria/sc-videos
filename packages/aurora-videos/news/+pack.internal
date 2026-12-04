@@ -1,0 +1,1 @@
+Listed the development dependencies with their versions instead of Aurora's catalog, so the package can be packed outside an Aurora workspace. @Humanaice

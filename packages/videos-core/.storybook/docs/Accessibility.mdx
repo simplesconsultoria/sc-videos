@@ -1,0 +1,53 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as PlayerStories from '../../src/components/VideoPlayer.stories';
+
+<Meta title="Guides/Accessibility" />
+
+# Accessibility
+
+The player aims at WCAG 2.2, level AA.
+When you restyle it, replace a block, or write a provider, keep what this page describes.
+Every story of the core and the Aurora add-on runs the axe checks of the **Accessibility** panel, and fails on any violation: add a story for your change, and check it there.
+The stories' tests run the same checks on the Volto add-on's stories: see [Test the stories](?path=/docs/guides-working-on-this-storybook--docs#test-the-stories).
+
+## Click to play
+
+Until someone plays it, the player is an image and a button: it loads nothing from the video service.
+This keeps the page fast, sends no data to the service before the visitor chooses to, and leaves no iframe for keyboard and screen reader users to cross.
+
+- The play button is a real `<button>`, named "Play" and the video's title, so a list of buttons tells the videos apart.
+- Playing replaces the button with the service's player and moves the focus into it.
+  Keyboard users go on with the service's own controls, and screen readers announce the player by the video's title.
+- The image's alt text is the video's title.
+  Without a title, the image is decorative, and the button is named "Play video".
+
+<Canvas of={PlayerStories.PlayOnClick} />
+
+Each add-on translates these names: pass `playLabel` and `iframeTitle` to set them.
+
+## Autoplay
+
+With `autoplay`, the service's player loads at once, muted.
+Use it with care: moving content can distract, and a visitor must find the player's own pause control.
+
+## Edit mode
+
+In the editor, the player shows its preview with a play icon that does nothing: it is hidden from assistive technologies, and takes no focus.
+Editors move through the blocks with the keyboard without stepping into a video, and no video plays while they edit.
+
+<Canvas of={PlayerStories.EditMode} />
+
+## Visible focus, motion, and contrast
+
+- The play button has a white outline and a dark ring when it has keyboard focus, visible on light and dark thumbnails.
+- The player has a white outline inside its edge when it has the focus.
+- The button's hover transition stops when the visitor asks the system for reduced motion.
+- In forced colors mode, as Windows High Contrast, the button and its focus use the system's colors.
+
+## In the add-ons
+
+The add-ons add what depends on their frontend:
+
+- The **Video URL** field has a label and a description, and announces to screen readers when the metadata request fails.
+  In Aurora, it also announces the video's title when the metadata loads.
+- The blocks in edit mode keep the preview of the core, so a block of the editor never traps the focus.

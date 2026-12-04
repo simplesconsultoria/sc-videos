@@ -1,0 +1,96 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language: de\n"
+"Language-Team: \n"
+"Content-Type: \n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. Default: "Alignment"
+#: components/Blocks/VideoBlock/schema
+#: components/Blocks/VideoPlayerBlock/schema
+msgid "Alignment"
+msgstr "Ausrichtung"
+
+#. Default: "Video Auto Play"
+#: components/Blocks/VideoBlock/schema
+#: components/Blocks/VideoPlayerBlock/schema
+msgid "Auto Play"
+msgstr "Video-Autoplay"
+
+#. Default: "Browse the site for a video to embed"
+#: components/Widgets/VideoInput
+msgid "Browse the site for a video to embed"
+msgstr "Durchsuchen Sie die Website nach einem einzubettenden Video"
+
+#. Default: "Caption"
+#: components/Blocks/VideoBlock/schema
+msgid "Caption"
+msgstr "Bildunterschrift"
+
+#. Default: "Caption description"
+#: components/Blocks/VideoBlock/schema
+msgid "Caption description"
+msgstr "Beschreibung der Bildunterschrift"
+
+#. Default: "Caption title"
+#: components/Blocks/VideoBlock/schema
+msgid "Caption title"
+msgstr "Titel der Bildunterschrift"
+
+#. Default: "Clear video URL"
+#: components/Widgets/VideoURLWidget
+msgid "Clear video URL"
+msgstr "Video-URL löschen"
+
+#. Default: "Display caption"
+#: components/Blocks/VideoBlock/schema
+msgid "Display caption"
+msgstr "Bildunterschrift anzeigen"
+
+#. Default: "External Video"
+#: components/Blocks/VideoPlayerBlock/Edit
+msgid "External Video"
+msgstr "Externes Video"
+
+#. Default: "Fetch video metadata"
+#: components/Widgets/VideoURLWidget
+msgid "Fetch video metadata"
+msgstr "Video-Metadaten abrufen"
+
+#. Default: "Link to"
+#: components/Blocks/VideoBlock/schema
+msgid "Link to"
+msgstr "Verknüpfen mit"
+
+#. Default: "Video Player Block"
+#: components/Blocks/VideoBlock/schema
+#: components/Blocks/VideoPlayerBlock/schema
+msgid "Player Block"
+msgstr "Video-Player-Block"
+
+#. Default: "Please, inform the url of a video from Youtube, Vimeo."
+#: components/Blocks/VideoPlayerBlock/Edit
+msgid "Please, inform the url of a video from Youtube, Vimeo."
+msgstr "Bitte geben Sie die URL eines YouTube- oder Vimeo-Videos ein."
+
+#. Default: "Video URL"
+#: components/Widgets/VideoURLWidget
+msgid "Video URL"
+msgstr "Video-URL"
+
+#. Default: "Video size"
+#: components/Blocks/VideoBlock/schema
+#: components/Blocks/VideoPlayerBlock/schema
+msgid "Video size"
+msgstr "Videogröße"
+
+#. Default: "Pick an existing video"
+#: components/Widgets/VideoInput
+msgid "pickAVideo"
+msgstr "Vorhandenes Video auswählen"

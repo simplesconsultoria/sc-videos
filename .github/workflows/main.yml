@@ -5,7 +5,9 @@ on:
     paths:
       - "backend/**"
       - "devops/**"
-      - "frontend/**"
+      - "volto/**"
+      - "aurora/**"
+      - "packages/**"
       - ".github/workflows/*.yml"
       - "*.md"
       - "*.toml"
@@ -33,32 +35,53 @@ jobs:
       contents: read
       packages: write
 
-  frontend:
+  volto:
     uses: ./.github/workflows/frontend.yml
     needs:
         - config
     with:
+        name: Volto
         base-tag: ${{ needs.config.outputs.base-tag }}
         image-name-prefix: ${{ needs.config.outputs.image-name-prefix }}
-        image-name-suffix: frontend
+        image-name-suffix: volto
         node-version: ${{ needs.config.outputs.node-version }}
-        volto-version: ${{ needs.config.outputs.volto-version }}
-    if: ${{ needs.config.outputs.frontend == 'true' }}
+        build-args: |
+          VOLTO_VERSION=${{ needs.config.outputs.volto-version }}
+        working-directory: volto
+    if: ${{ needs.config.outputs.volto == 'true' }}
     permissions:
       contents: read
       packages: write
 
+  aurora:
+    uses: ./.github/workflows/frontend.yml
+    needs:
+        - config
+    with:
+        name: Aurora
+        base-tag: ${{ needs.config.outputs.base-tag }}
+        image-name-prefix: ${{ needs.config.outputs.image-name-prefix }}
+        image-name-suffix: aurora
+        node-version: ${{ needs.config.outputs.node-version }}
+        build-args: |
+          AURORA_VERSION=${{ needs.config.outputs.aurora-version }}
+        working-directory: aurora
+    if: ${{ needs.config.outputs.aurora == 'true' }}
+    permissions:
+      contents: read
+      packages: write
+
+  # Builds and tests the stories of both apps whenever either changes, and
+  # uploads them for the published site from main.
   storybook:
     name: "Storybook"
-    uses: ./.github/workflows/tmp-frontend-storybook.yml
-    if: ${{ needs.config.outputs.deploy-docs == 'true' &&always() && github.ref == 'refs/heads/main' && !contains(needs.*.result, 'failure') }}
+    uses: ./.github/workflows/storybook.yml
+    if: ${{ needs.config.outputs.volto == 'true' || needs.config.outputs.aurora == 'true' || needs.config.outputs.deploy-docs == 'true' }}
     needs:
       - config
-      - frontend
     with:
       node-version: ${{ needs.config.outputs.node-version }}
-      working-directory: "frontend"
-      artifacts-store: true
+      artifacts-store: ${{ github.ref == 'refs/heads/main' }}
 
   docs:
     uses: ./.github/workflows/docs.yml
@@ -73,9 +96,11 @@ jobs:
 
   deploy-docs:
     name: "Deploy documentation and Storybook"
-    uses: ./.github/workflows/tmp-docs-publish.yml
+    uses: ./.github/workflows/docs-publish.yml
     needs:
         - config
+        - volto
+        - aurora
         - docs
         - storybook
     if: ${{ needs.config.outputs.deploy-docs == 'true' &&always() && github.ref == 'refs/heads/main' && !contains(needs.*.result, 'failure') }}
@@ -98,7 +123,8 @@ jobs:
     needs:
       - config
       - backend
-      - frontend
+      - volto
+      - aurora
       - docs
       - storybook
       - deploy-docs
@@ -110,7 +136,8 @@ jobs:
           echo '| --- | --- |' >> $GITHUB_STEP_SUMMARY
           echo '| config | ${{ needs.config.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| backend | ${{ needs.backend.result }} |' >> $GITHUB_STEP_SUMMARY
-          echo '| frontend | ${{ needs.frontend.result }} |' >> $GITHUB_STEP_SUMMARY
+          echo '| volto | ${{ needs.volto.result }} |' >> $GITHUB_STEP_SUMMARY
+          echo '| aurora | ${{ needs.aurora.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| storybook | ${{ needs.storybook.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| docs | ${{ needs.docs.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| deploy-docs | ${{ needs.deploy-docs.result }} |' >> $GITHUB_STEP_SUMMARY

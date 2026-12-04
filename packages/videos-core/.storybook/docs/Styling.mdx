@@ -1,0 +1,149 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Styling" />
+
+# Styling
+
+Restyle sc-videos from a site's theme, without changing the add-ons.
+The player is the same in both frontends and has custom properties; the blocks and widgets have stable class names in each frontend.
+
+## The player
+
+### Custom properties
+
+The player reads these custom properties, with the defaults in its styles.
+Set them on any element around the player: `:root` for the whole site, or the element where a theme sets its tokens.
+
+| Property | Default | What it sets |
+| --- | --- | --- |
+| `--video-player-fallback-bg` | `#1a1a1a` | The background shown when there is no thumbnail, and behind the player. |
+| `--video-player-icon-size` | `80px` | The size of the play button. |
+| `--video-player-play-bg` | `rgb(0 0 0 / 45%)` | The background of the play button. |
+| `--video-player-play-bg-hover` | `rgb(0 0 0 / 65%)` | The background of the play button, on hover and focus. |
+
+```css
+:root {
+  --video-player-icon-size: 64px;
+  --video-player-play-bg: rgb(0 47 108 / 70%);
+  --video-player-play-bg-hover: rgb(0 47 108 / 90%);
+}
+```
+
+Keep a contrast of 3:1 between the play button's white border and the colors around it, so people with low vision can find it.
+
+### Class names
+
+| Class | Element |
+| --- | --- |
+| `video-player` | The player. It fills the width of its container, and sets its height from the aspect ratio. |
+| `video-player--youtube`, `video-player--vimeo` | The player, by provider: `video-player--` and the provider's id. |
+| `aspect-16-9`, `aspect-4-3` | The player, by aspect ratio. |
+| `video-player__placeholder` | The image before the video plays, cropped to fill the player. |
+| `video-player__placeholder--fallback` | The plain placeholder, when there is no thumbnail. |
+| `video-player__play-button` | The play button. |
+| `video-player__play-button--preview` | The play icon of the editor's preview, which does nothing. |
+
+The metadata preview, under the **Video URL** field, has `video-metadata-preview`, `video-thumbnail`, `video-metadata-info`, `video-title`, `video-channel`, and `video-duration`.
+
+## In Volto
+
+The add-on's styles are Sass, in its `src/theme/`, and Volto loads them with the site's theme.
+They set the player's custom properties on `:root`: override them in the theme.
+
+The blocks render this markup:
+
+```html
+<div class="block video align left contentPlayer player-theme-default">
+  <figure class="figure left medium">
+    <div class="video-player video-player--youtube aspect-16-9">…</div>
+    <figcaption>…</figcaption>
+  </figure>
+</div>
+```
+
+| Class | Set by |
+| --- | --- |
+| `left`, `right`, `center`, `wide`, `full` | The block's alignment, on the block and on the `figure`. |
+| `large`, `medium`, `small` | The block's size, on the `figure`: 50% and 25% of the column, for a block aligned left or right. |
+| `player-theme-…` | The block's theme. |
+
+A block aligned left or right floats: the text of the next blocks wraps around it, with a gap of `1em`.
+Its top margin matches a heading's, so a heading next to it starts on the same line.
+Compare the cases in the Volto add-on's `Public/Blocks` stories.
+
+## In Aurora
+
+Aurora loads two stylesheets of the add-on, each in its cascade layer:
+
+| File | Layer | What it styles |
+| --- | --- | --- |
+| `styles/content.css` | `plone-content` | The blocks and the views, in the Public UI and in the editor. |
+| `styles/cmsui.css` | Not layered | The editor's parts: the **Video URL** field and the empty blocks. |
+
+Every selector of `content.css` is inside `:where()`, so it has no specificity: a theme's rule for the same element wins, whatever its order.
+
+The blocks render this markup:
+
+```html
+<div class="block-video__wrapper" data-align="left" data-size="m" data-theme="grey">
+  <figure class="block-video__figure">
+    <div class="video-player video-player--youtube aspect-16-9">…</div>
+    <figcaption class="block-video__caption">
+      <strong class="block-video__caption-title">…</strong>
+      <p class="block-video__caption-description">…</p>
+    </figcaption>
+  </figure>
+</div>
+```
+
+The **Video Player** block has the same markup, with `block-playerBlock__wrapper` and `block-playerBlock__figure`.
+
+| Attribute | Values |
+| --- | --- |
+| `data-align` | `left`, `right`, `center` |
+| `data-size` | `l`, `m`, `s` |
+| `data-theme` | The block's theme, such as `grey`. |
+
+A block aligned left or right does **not** float in Aurora: it sits on its side of the column, and the next blocks start below it.
+These custom properties set the sizes:
+
+| Property | Default | What it sets |
+| --- | --- | --- |
+| `--block-size` | Not set | The width of the figure, whatever its size. Unset, a large figure fills the column. |
+| `--block-size-medium` | `50%` | The width of a medium figure. |
+| `--block-size-small` | `25%` | The width of a small figure. |
+| `--block-float-max-size` | `50%` | The widest a figure aligned left or right can be. |
+
+### Themes
+
+Aurora's default theme is Agave, and a site's theme builds on it or replaces it.
+The add-on follows the theme through the tokens of `@plone/theming`, which every theme sets, and through a few of Agave's own tokens, with plain values when a theme has none of them:
+
+| Token | Where the add-on uses it |
+| --- | --- |
+| `--foreground`, `--muted-foreground` | The caption's title and text. |
+| `--muted` | The band of a block with the `grey` theme. |
+| `--background`, `--foreground`, `--border` | The empty blocks in the editor. |
+| `--card-radius` | The player's corners, as Agave's images. Without it, the corners are square. |
+| `--font-size-xs`, `--font-size-sm`, `--line-height`, `--space-xs`, `--space-m` | The caption and the video's page, as Agave's image caption. |
+
+The editor's parts use Quanta's colors, as the rest of Aurora's editor: their errors use `--color-quanta-candy`.
+
+A theme sets its token values, and the player's custom properties, in its own `styles/tokens.css`, on `.app-slot` and `.content-area`.
+To style the blocks further, it targets their classes in its `styles/content.css`.
+
+### Block themes
+
+The `grey` theme comes from content made in Volto.
+In Aurora, it paints a band in the page's `--muted` color: `@plone/layout` paints the block's `--block-background`, with the block's gap, and the add-on adds the same room at the top of the band and after it.
+
+A block theme of the site (`data-surface="block"`, with `--theme-color` and `--theme-foreground-color`) paints the block instead, and the caption takes the theme's colors.
+Compare the `GreyTheme` and `InABlockTheme` stories of the Aurora add-on.
+
+### Preview a theme in the Aurora add-on's Storybook
+
+The Aurora add-on's stories render where Aurora renders the page's content: inside `.app-slot` and `.content-area`, where a theme sets its tokens, with the token contract and the block stack of `@plone/layout`.
+The **Theme** menu of the toolbar shows them with Agave, with Agave's Nieve skin, or with the token contract only, and the **Mode** menu in Agave's light or dark colors.
+As in Aurora, the menus set `data-skin` and `data-mode` on `<html>`, and the theme paints the page, `.app-slot`, which fills the story's canvas.
+
+To preview another theme, add it to that menu in `aurora/.storybook/preview.tsx`, as Agave is: its `styles/tokens.css` in the `theme` layer, its `styles/content.css` in `plone-content`, and its `styles/publicui.css`, which declares its own layer.

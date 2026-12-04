@@ -1,0 +1,89 @@
+{
+  "name": "@simplesconsultoria/aurora-videos",
+  "version": "1.0.0-alpha.0",
+  "description": "Video content views, blocks, widgets, and providers for Plone Aurora (sc.videos).",
+  "license": "MIT",
+  "type": "module",
+  "main": "index.ts",
+  "keywords": [
+    "aurora",
+    "plone",
+    "video",
+    "react"
+  ],
+  "author": {
+    "name": "Simples Consultoria",
+    "url": "https://simplesconsultoria.com.br/"
+  },
+  "homepage": "https://github.com/simplesconsultoria/sc-videos#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/simplesconsultoria/sc-videos.git",
+    "directory": "packages/aurora-videos"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "index.ts",
+    "vite.extend.ts",
+    "client",
+    "components",
+    "config",
+    "helpers",
+    "locales",
+    "routes",
+    "styles",
+    "!**/*.test.ts",
+    "!**/*.test.tsx",
+    "!**/*.stories.tsx",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "vitest",
+    "check:ts": "tsc --project tsconfig.check.json"
+  },
+  "dependencies": {
+    "@simplesconsultoria/videos-core": "workspace:*"
+  },
+  "peerDependencies": {
+    "@plone/aurora": ">=1.0.0-alpha.24",
+    "@plone/client": ">=2.0.0-alpha.11",
+    "@plone/cmsui": ">=1.0.0-alpha.17",
+    "@plone/helpers": ">=2.0.0-alpha.12",
+    "@plone/layout": ">=1.0.0-alpha.17",
+    "@plone/quanta": ">=1.0.0-alpha.5",
+    "@plone/registry": ">=4.0.0-alpha.8",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-i18next": ">=15.4.1",
+    "react-router": ">=8.5.0"
+  },
+  "devDependencies": {
+    "@plone/aurora": "catalog:",
+    "@plone/client": "catalog:",
+    "@plone/cmsui": "catalog:",
+    "@plone/helpers": "catalog:",
+    "@plone/layout": "catalog:",
+    "@plone/quanta": "catalog:",
+    "@plone/registry": "catalog:",
+    "@plone/types": ">=3.0.0-alpha.10",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.0",
+    "@types/jest-axe": "^3.5.9",
+    "@types/node": "^26",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "i18next": "^26.3.6",
+    "jest-axe": "^8.0.0",
+    "jsdom": "^28.1.0",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-i18next": "catalog:",
+    "react-router": "catalog:",
+    "typescript": "^5.9.2",
+    "vite": "^8.0.8",
+    "vitest": "^4.1.0"
+  }
+}

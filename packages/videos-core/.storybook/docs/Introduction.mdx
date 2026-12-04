@@ -1,0 +1,33 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# sc-videos frontend
+
+This Storybook is for developers who change or style the frontend of sc-videos: in a site's theme, in an add-on of their own, or in sc-videos itself.
+To install sc-videos and learn how it works, read the [sc-videos documentation](https://simplesconsultoria.github.io/sc-videos/).
+
+## Three packages, two Storybooks
+
+| Package | What it holds | In the sidebar |
+| --- | --- | --- |
+| `@simplesconsultoria/videos-core` | The video player, the video providers, and the metadata helpers, shared by both add-ons. | **Core** |
+| `@simplesconsultoria/volto-videos` | The blocks, widgets, and views for Volto. | **Volto add-on** |
+| `@simplesconsultoria/aurora-videos` | The blocks, widgets, and views for Plone Aurora. | **Aurora add-on** |
+
+This Storybook is the Aurora app's, in `aurora/`: it has the guides, the core's stories, and the Aurora add-on's.
+The Volto add-on's stories build in the Volto app's Storybook, in `volto/`, with Volto's tools, and this Storybook shows them in its sidebar.
+Both use the same videos and the same story names, so you can compare a component in Volto and in Aurora.
+
+## Where to make a change
+
+| You want to | Change it in |
+| --- | --- |
+| Restyle the player, in every frontend | The player's custom properties: see [Styling](?path=/docs/guides-styling--docs). |
+| Restyle a block or a widget for one site | The site's theme: see [Styling](?path=/docs/guides-styling--docs). |
+| Replace a block, a widget, or a view for one site | An add-on of the site: see [Customize the add-ons](?path=/docs/guides-customize-the-add-ons--docs). |
+| Play videos from another service | A video provider: see [Video providers](?path=/docs/guides-video-providers--docs). |
+| Change sc-videos itself | The core for what both frontends share, an add-on for the rest: see [Working on this Storybook](?path=/docs/guides-working-on-this-storybook--docs). |
+
+The core knows neither Volto nor Aurora: each add-on passes it what it needs as props, such as its providers, its labels, and, in Volto, its `Image` component.
+A change to the core changes both frontends; check the stories of both add-ons.
