@@ -12,10 +12,10 @@ A site installs the backend and the add-on of its frontend, Volto or Plone Auror
 
 | Package | Registry | Description |
 |---|---|---|
-| [`sc.videos`](./backend) | [PyPI](https://pypi.org/project/sc.videos/) | Backend: content type, behavior, REST API, provider integrations |
-| [`@simplesconsultoria/volto-videos`](./frontend/packages/volto-videos) | [npm](https://www.npmjs.com/package/@simplesconsultoria/volto-videos) | Volto frontend: blocks, widgets, player component |
-| [`@simplesconsultoria/aurora-videos`](./frontend/packages/aurora-videos) | [npm](https://www.npmjs.com/package/@simplesconsultoria/aurora-videos) | Plone Aurora frontend: blocks, widgets, views |
-| [`@simplesconsultoria/videos-core`](./frontend/packages/videos-core) | [npm](https://www.npmjs.com/package/@simplesconsultoria/videos-core) | Player, providers and helpers shared by both frontends |
+| [`sc.videos`](https://github.com/simplesconsultoria/sc-videos/tree/main/packages/sc-videos) | [PyPI](https://pypi.org/project/sc.videos/) | Backend: content type, behavior, REST API, provider integrations |
+| [`@simplesconsultoria/volto-videos`](https://github.com/simplesconsultoria/sc-videos/tree/main/packages/volto-videos) | [npm](https://www.npmjs.com/package/@simplesconsultoria/volto-videos) | Volto frontend: blocks, widgets, player component |
+| [`@simplesconsultoria/aurora-videos`](https://github.com/simplesconsultoria/sc-videos/tree/main/packages/aurora-videos) | [npm](https://www.npmjs.com/package/@simplesconsultoria/aurora-videos) | Plone Aurora frontend: blocks, widgets, views |
+| [`@simplesconsultoria/videos-core`](https://github.com/simplesconsultoria/sc-videos/tree/main/packages/videos-core) | [npm](https://www.npmjs.com/package/@simplesconsultoria/videos-core) | Player, providers and helpers shared by both frontends |
 
 ## ✨ Features
 

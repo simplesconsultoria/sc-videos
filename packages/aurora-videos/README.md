@@ -2,7 +2,7 @@
 
 `@simplesconsultoria/aurora-videos` brings `sc.videos` to [Plone Aurora](https://github.com/plone/aurora): video providers (YouTube and Vimeo), the `VideoURL` and `VideoMetadata` form widgets, the `video` and `playerBlock` blocks, content views for `Video`, `Episode`, and `VideoSeries`, and the `/@video-metadata/*` resource route.
 
-It shares [`@simplesconsultoria/videos-core`](../videos-core) with [`@simplesconsultoria/volto-videos`](../volto-videos).
+It shares [`@simplesconsultoria/videos-core`](https://www.npmjs.com/package/@simplesconsultoria/videos-core) with [`@simplesconsultoria/volto-videos`](https://www.npmjs.com/package/@simplesconsultoria/volto-videos).
 
 ## Install
 
