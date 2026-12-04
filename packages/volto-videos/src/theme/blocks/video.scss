@@ -17,20 +17,39 @@
     }
   }
   figure {
+    // The player keeps its aspect ratio: the placeholder fills it, cropped.
     img.video-player__placeholder {
       display: block;
       max-width: 100%;
-      height: auto;
+      height: 100%;
+      object-fit: cover;
     }
     &.right {
       width: 50%;
       height: auto;
+      margin-bottom: 1em;
+      margin-left: 1em;
       float: right;
     }
     &.left {
       width: 50%;
       height: auto;
+      margin-right: 1em;
+      margin-bottom: 1em;
       float: left;
+    }
+    // Volto gives a floated block's images a margin, for the image block.
+    // Here, the gap belongs to the figure: the player clips its image.
+    &.left,
+    &.right {
+      img.video-player__placeholder {
+        margin: 0 !important;
+      }
+      // Full width on small screens: no gap to keep beside the text.
+      @media only screen and (max-width: 768px) {
+        margin-right: 0;
+        margin-left: 0;
+      }
     }
     &.left,
     &.right {
@@ -72,7 +91,6 @@
       margin-left: auto !important;
       object-fit: cover;
       img.video-player__placeholder {
-        height: auto;
         margin-right: initial;
         margin-left: initial;
       }
