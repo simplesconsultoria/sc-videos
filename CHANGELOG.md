@@ -17,11 +17,11 @@ No significant changes.
 
 #### Internal
 
-- Set `repository.url` in `package.json` to the HTTPS form of the repository, with its `directory`, as npm provenance links the published package to it. @ericof [#27](https://github.com/simplesconsultoria/sc-videos/issue/27)
+- Set `repository.url` in `package.json` to the HTTPS form of the repository, with its `directory`, as npm provenance links the published package to it. @ericof [#27](https://github.com/simplesconsultoria/sc-videos/issues/27)
 
 #### Documentation
 
-- The video block documentation now describes the alignment and width options of sites that use `@kitconcept/volto-light-theme`: the theme removes the `align` field from the sidebar and stores the alignment and width in the block's `styles`. @ericof [#26](https://github.com/simplesconsultoria/sc-videos/issue/26)
+- The video block documentation now describes the alignment and width options of sites that use `@kitconcept/volto-light-theme`: the theme removes the `align` field from the sidebar and stores the alignment and width in the block's `styles`. @ericof [#26](https://github.com/simplesconsultoria/sc-videos/issues/26)
 
 
 
@@ -30,7 +30,7 @@ No significant changes.
 
 #### Internal
 
-- Published `sc.videos` to PyPI and `@simplesconsultoria/volto-videos` to npm from a GitHub Actions workflow with trusted publishing, run when a GitHub release is published, instead of from `repoplone release`. Moved the Dependabot configuration to `.github/dependabot.yml`, where GitHub reads it, and skipped the change log check for Dependabot pull requests and those labeled `skip changelog`. @ericof [#27](https://github.com/simplesconsultoria/sc-videos/pull/27)
+- Published `sc.videos` to PyPI and `@simplesconsultoria/volto-videos` to npm from a GitHub Actions workflow with trusted publishing, run when a GitHub release is published, instead of from `repoplone release`. Moved the Dependabot configuration to `.github/dependabot.yml`, where GitHub reads it, and skipped the change log check for Dependabot pull requests and those labeled `skip changelog`. @ericof [#27](https://github.com/simplesconsultoria/sc-videos/issues/27)
 - Fixed the documentation and Storybook builds failing on branches whose name contains `/`, such as those of Dependabot pull requests: the artifact name now replaces `/` with `-`. @ericof
 
 
@@ -48,11 +48,11 @@ No significant changes.
 
 #### Feature
 
-- Documented the Video and Video Player blocks, so the `@blocks-schema` endpoint describes them: their fields, examples and restrictions. The sidebar forms now read the block schema from the block configuration and pass the same props to the data form as Volto core. @ericof [#24](https://github.com/simplesconsultoria/sc-videos/issue/24)
+- Documented the Video and Video Player blocks, so the `@blocks-schema` endpoint describes them: their fields, examples and restrictions. The sidebar forms now read the block schema from the block configuration and pass the same props to the data form as Volto core. @ericof [#24](https://github.com/simplesconsultoria/sc-videos/issues/24)
 
 #### Bugfix
 
-- Fixed the Video Player block being hidden from the block chooser on Video items, and the Video block being offered on them. The chooser now decides from the serialized `videoUrl` of the item, instead of a catalog-only flag that the content does not serialize. @ericof [#24](https://github.com/simplesconsultoria/sc-videos/issue/24)
+- Fixed the Video Player block being hidden from the block chooser on Video items, and the Video block being offered on them. The chooser now decides from the serialized `videoUrl` of the item, instead of a catalog-only flag that the content does not serialize. @ericof [#24](https://github.com/simplesconsultoria/sc-videos/issues/24)
 
 
 
@@ -61,7 +61,7 @@ No significant changes.
 
 #### Internal
 
-- Upgraded the Volto version recorded in `.cookieplone.json` from 19.0.0-alpha.29 to 19.6.1, matching the frontend. @ericof [#24](https://github.com/simplesconsultoria/sc-videos/pull/24)
+- Upgraded the Volto version recorded in `.cookieplone.json` from 19.0.0-alpha.29 to 19.6.1, matching the frontend. @ericof [#24](https://github.com/simplesconsultoria/sc-videos/issues/24)
 
 
 
@@ -80,11 +80,11 @@ No significant changes.
 
 #### Bugfix
 
-- Fixed the video URL widget getting a 401 from `@video-metadata` for users who can add videos. The widget called the service with a plain `fetch`, which does not send the Volto login token, so the backend saw the request as anonymous. It now uses Volto's `Api` client, which authenticates the request. @ericof [#22](https://github.com/simplesconsultoria/sc-videos/issue/22)
+- Fixed the video URL widget getting a 401 from `@video-metadata` for users who can add videos. The widget called the service with a plain `fetch`, which does not send the Volto login token, so the backend saw the request as anonymous. It now uses Volto's `Api` client, which authenticates the request. @ericof [#22](https://github.com/simplesconsultoria/sc-videos/issues/22)
 
 #### Internal
 
-- Fixed the `@video-metadata` msw handlers, whose `++api++` string pattern made msw answer every request with a 500, and covered `fetchVideoMetadata` with request-level tests. @ericof [#22](https://github.com/simplesconsultoria/sc-videos/issue/22)
+- Fixed the `@video-metadata` msw handlers, whose `++api++` string pattern made msw answer every request with a 500, and covered `fetchVideoMetadata` with request-level tests. @ericof [#22](https://github.com/simplesconsultoria/sc-videos/issues/22)
 
 
 
@@ -108,12 +108,12 @@ No significant changes.
 
 #### Breaking
 
-- Removed the explicit dependency on `@kitconcept/volto-light-theme`. The add-on no longer declares it under `dependencies`, no longer auto-registers it via `addons`, and no longer sets it as the `theme`. Projects using `volto-videos` must now install `@kitconcept/volto-light-theme` themselves and register it in their `volto.config.js`. @ericof [#20](https://github.com/simplesconsultoria/sc-videos/issue/20)
+- Removed the explicit dependency on `@kitconcept/volto-light-theme`. The add-on no longer declares it under `dependencies`, no longer auto-registers it via `addons`, and no longer sets it as the `theme`. Projects using `volto-videos` must now install `@kitconcept/volto-light-theme` themselves and register it in their `volto.config.js`. @ericof [#20](https://github.com/simplesconsultoria/sc-videos/issues/20)
 
 #### Internal
 
-- Added a `files` entry to `package.json` so the development `tsconfig.json` is no longer published. `@plone/registry` turns an installed add-on's tsconfig `paths` into webpack aliases resolved relative to the add-on directory, and spreads them last, so shipping workspace-only paths can break a consumer's build. @ericof [#20](https://github.com/simplesconsultoria/sc-videos/issue/20)
-- Declared the `@kitconcept/volto-light-theme` subpath imports in an ambient `src/types/addons.d.ts` instead of adding `paths` entries to `tsconfig.json`, and resolved the theme in `vitest.config.mjs` through Node's resolution algorithm rather than a nested `node_modules` path. @ericof [#20](https://github.com/simplesconsultoria/sc-videos/issue/20)
+- Added a `files` entry to `package.json` so the development `tsconfig.json` is no longer published. `@plone/registry` turns an installed add-on's tsconfig `paths` into webpack aliases resolved relative to the add-on directory, and spreads them last, so shipping workspace-only paths can break a consumer's build. @ericof [#20](https://github.com/simplesconsultoria/sc-videos/issues/20)
+- Declared the `@kitconcept/volto-light-theme` subpath imports in an ambient `src/types/addons.d.ts` instead of adding `paths` entries to `tsconfig.json`, and resolved the theme in `vitest.config.mjs` through Node's resolution algorithm rather than a nested `node_modules` path. @ericof [#20](https://github.com/simplesconsultoria/sc-videos/issues/20)
 - Updated the pinned Volto core from `19.0.0-alpha.29` to `19.3.1`. @ericof
 
 
@@ -148,16 +148,16 @@ No significant changes.
 
 #### Feature
 
-- Added German (`de`) translations for the `volto-videos` frontend catalog. @ericof [#14](https://github.com/simplesconsultoria/sc-videos/issue/14)
-- Added Italian (`it`) translation catalog to `volto-videos`, including translations for the new caption-related strings. @ericof [#14](https://github.com/simplesconsultoria/sc-videos/issue/14)
-- Added Spanish (`es`) translations for the `volto-videos` frontend catalog. @ericof [#14](https://github.com/simplesconsultoria/sc-videos/issue/14)
-- Added Brazilian Portuguese (`pt_BR`) translations for the `volto-videos` frontend catalog. @ericof [#14](https://github.com/simplesconsultoria/sc-videos/issue/14)
-- Added caption support to the Video block. New schema fields `showCaption` (boolean, default `true`), `title`, and `description` are rendered below the player using the `Caption` component from `@kitconcept/volto-light-theme`. Caption `title` and `description` are prepopulated from the selected Video content item's `Title` and `Description` (both via the in-block picker and the sidebar object browser) when the fields are empty. @ericof [#15](https://github.com/simplesconsultoria/sc-videos/issue/15)
-- Exposed description truncation as configurable settings under `config.settings.voltoVideos.description` (`maxLength` default `150`, `ellipsis` default `"..."`). Integrators can now customize the truncation applied to descriptions auto-populated by `applyVideoMetadataToForm`. @ericof [#16](https://github.com/simplesconsultoria/sc-videos/issue/16)
+- Added German (`de`) translations for the `volto-videos` frontend catalog. @ericof [#14](https://github.com/simplesconsultoria/sc-videos/issues/14)
+- Added Italian (`it`) translation catalog to `volto-videos`, including translations for the new caption-related strings. @ericof [#14](https://github.com/simplesconsultoria/sc-videos/issues/14)
+- Added Spanish (`es`) translations for the `volto-videos` frontend catalog. @ericof [#14](https://github.com/simplesconsultoria/sc-videos/issues/14)
+- Added Brazilian Portuguese (`pt_BR`) translations for the `volto-videos` frontend catalog. @ericof [#14](https://github.com/simplesconsultoria/sc-videos/issues/14)
+- Added caption support to the Video block. New schema fields `showCaption` (boolean, default `true`), `title`, and `description` are rendered below the player using the `Caption` component from `@kitconcept/volto-light-theme`. Caption `title` and `description` are prepopulated from the selected Video content item's `Title` and `Description` (both via the in-block picker and the sidebar object browser) when the fields are empty. @ericof [#15](https://github.com/simplesconsultoria/sc-videos/issues/15)
+- Exposed description truncation as configurable settings under `config.settings.voltoVideos.description` (`maxLength` default `150`, `ellipsis` default `"..."`). Integrators can now customize the truncation applied to descriptions auto-populated by `applyVideoMetadataToForm`. @ericof [#16](https://github.com/simplesconsultoria/sc-videos/issues/16)
 
 #### Internal
 
-- Migrated Edit widget registration to `config.registerWidget`. View widgets still use direct `config.widgets.views.widget` assignment, since Volto does not yet support registering view widgets via the registry API. @ericof [#16](https://github.com/simplesconsultoria/sc-videos/issue/16)
+- Migrated Edit widget registration to `config.registerWidget`. View widgets still use direct `config.widgets.views.widget` assignment, since Volto does not yet support registering view widgets via the registry API. @ericof [#16](https://github.com/simplesconsultoria/sc-videos/issues/16)
 
 
 
@@ -166,8 +166,8 @@ No significant changes.
 
 #### Documentation
 
-- Documented the Video block caption fields (`showCaption`, `title`, `description`) in the Blocks reference. @ericof [#15](https://github.com/simplesconsultoria/sc-videos/pull/15)
-- Documented the new `voltoVideos.description` frontend settings in the Configuration reference and updated the Widgets reference to point at the setting instead of the hardcoded 150-char default. @ericof [#16](https://github.com/simplesconsultoria/sc-videos/pull/16)
+- Documented the Video block caption fields (`showCaption`, `title`, `description`) in the Blocks reference. @ericof [#15](https://github.com/simplesconsultoria/sc-videos/issues/15)
+- Documented the new `voltoVideos.description` frontend settings in the Configuration reference and updated the Widgets reference to point at the setting instead of the hardcoded 150-char default. @ericof [#16](https://github.com/simplesconsultoria/sc-videos/issues/16)
 
 
 
@@ -228,10 +228,10 @@ No significant changes.
 
 #### Feature
 
-- Extensible frontend video provider registry via @plone/registry. @ericof [#4](https://github.com/simplesconsultoria/sc-videos/issue/4)
-- Changed block restriction logic to use `has_video` catalog index instead of checking content type. Renamed `Video` interface to `IRemoteVideo`. @ericof [#6](https://github.com/simplesconsultoria/sc-videos/issue/6)
-- Added default blocks layout for Series and Episode content types. @ericof [#8](https://github.com/simplesconsultoria/sc-videos/issue/8)
-- Renamed initialBlocks.Series to initialBlocks.VideoSeries. @ericof [#10](https://github.com/simplesconsultoria/sc-videos/issue/10)
+- Extensible frontend video provider registry via @plone/registry. @ericof [#4](https://github.com/simplesconsultoria/sc-videos/issues/4)
+- Changed block restriction logic to use `has_video` catalog index instead of checking content type. Renamed `Video` interface to `IRemoteVideo`. @ericof [#6](https://github.com/simplesconsultoria/sc-videos/issues/6)
+- Added default blocks layout for Series and Episode content types. @ericof [#8](https://github.com/simplesconsultoria/sc-videos/issues/8)
+- Renamed initialBlocks.Series to initialBlocks.VideoSeries. @ericof [#10](https://github.com/simplesconsultoria/sc-videos/issues/10)
 - Add Storybook stories for all widgets, blocks, MetadataPreview, and VideoPlayer components, with MSW mocking for the ``@video-metadata`` endpoint.
 - Add VideoMetadataWidget (hidden widget) for storing video metadata in form state.
 - Add VideoPlayer component with YouTube and Vimeo support, preview images, and click-to-play.
@@ -266,11 +266,11 @@ No significant changes.
 
 #### Feature
 
-- Extensible frontend video provider registry via @plone/registry. @ericof [#4](https://github.com/simplesconsultoria/sc-videos/pull/4)
-- Added `duration` and `has_video` catalog indexes with querystring support and duration range filtering. @ericof [#6](https://github.com/simplesconsultoria/sc-videos/pull/6)
-- Added Series and Episode content types with `enable_series` registry setting and `series` catalog index. @ericof [#8](https://github.com/simplesconsultoria/sc-videos/pull/8)
-- Renamed Series type to VideoSeries and series catalog index to videoseries. @ericof [#10](https://github.com/simplesconsultoria/sc-videos/pull/10)
-- Added playlist scraping script to populate VideoSeries and Episodes from YouTube playlists. @ericof [#11](https://github.com/simplesconsultoria/sc-videos/pull/11)
+- Extensible frontend video provider registry via @plone/registry. @ericof [#4](https://github.com/simplesconsultoria/sc-videos/issues/4)
+- Added `duration` and `has_video` catalog indexes with querystring support and duration range filtering. @ericof [#6](https://github.com/simplesconsultoria/sc-videos/issues/6)
+- Added Series and Episode content types with `enable_series` registry setting and `series` catalog index. @ericof [#8](https://github.com/simplesconsultoria/sc-videos/issues/8)
+- Renamed Series type to VideoSeries and series catalog index to videoseries. @ericof [#10](https://github.com/simplesconsultoria/sc-videos/issues/10)
+- Added playlist scraping script to populate VideoSeries and Episodes from YouTube playlists. @ericof [#11](https://github.com/simplesconsultoria/sc-videos/issues/11)
 
 
 #### Documentation
