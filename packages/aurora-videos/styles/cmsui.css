@@ -18,7 +18,8 @@
 
 .aurora-video-url-widget__error {
   margin: 0;
-  color: var(--destructive, #b3261e);
+  /* Quanta's colour for field errors: --destructive fails contrast on white. */
+  color: var(--color-quanta-candy, #d0220b);
   font-size: 0.875rem;
 }
 
@@ -35,7 +36,9 @@
   padding: 1.75rem;
   border: 1px dashed var(--border, #cbd5e1);
   border-radius: var(--radius-md, 0.5rem);
-  background: var(--muted, #f8fafc);
+  /* Quanta's field labels and the muted text need a light background for
+     their contrast: the dashed border marks the empty block. */
+  background: var(--background, #fff);
   color: var(--foreground, inherit);
   gap: 0.75rem;
   text-align: center;

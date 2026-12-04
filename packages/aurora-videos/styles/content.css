@@ -70,23 +70,41 @@
   }
 }
 
-/* Grey band for Video / Episode player blocks (migrated from Volto's theme: 'grey'). */
+/* The `grey` theme of the blocks, from content made in Volto: a band in the
+   page's muted colour. `@plone/layout` paints `--block-background` with the
+   block's gap; the band adds the same room at its top, as a block theme does.
+   A block theme (`data-surface`) paints the block itself, so it wins. */
 :where(
-  .content-area .block-playerBlock[data-slate-theme='grey'],
-  .content-area .block-video[data-slate-theme='grey'],
   .content-area
-    .block-playerBlock:has(> .block-inner-container > [data-theme='grey']),
-  .content-area .block-video:has(> .block-inner-container > [data-theme='grey'])
+    :is(.block-video, .block-playerBlock):not([data-surface]):has(
+      > .block-inner-container > [data-theme='grey']
+    )
 ) {
-  --block-background: var(--muted, #ecebeb);
+  --block-background: var(--muted);
 
-  padding-top: var(--block-spacing, calc(var(--spacing, 0.25rem) * 8));
-  padding-bottom: var(--block-spacing, calc(var(--spacing, 0.25rem) * 8));
+  padding-top: var(
+    --block-spacing-after,
+    var(--block-spacing, calc(var(--spacing, 0.25rem) * 5))
+  );
 }
 
-/* Harmonize player corners and caption with Agave content tokens. */
+/* The block after the band gets room at its top, as after a block theme */
+:where(
+  .content-area
+    .slate-editor
+    > :is(.block-video, .block-playerBlock):not([data-surface]):has(
+      > .block-inner-container > [data-theme='grey']
+    )
+    + :not([data-surface='block'])
+) {
+  padding-top: var(--block-spacing, calc(var(--spacing, 0.25rem) * 5));
+}
+
+/* The player's corners follow Agave's `--card-radius`, as its images do. The
+   caption reads a theme's type and spacing scales, as Agave's image caption
+   does, when the theme has them. */
 :where(.content-area .video-player) {
-  border-radius: var(--radius-lg, 0);
+  border-radius: var(--card-radius, 0);
 }
 
 :where(.content-area .block-video__caption) {

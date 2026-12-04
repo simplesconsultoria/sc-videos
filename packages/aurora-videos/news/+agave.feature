@@ -1,0 +1,1 @@
+Made the video blocks follow Agave and Aurora's block stack: the player's corners use Agave's `--card-radius`, as its images do, and the `grey` theme paints a band with `--block-background`, with room above and after it, and gives way to a block theme. @Humanaice
