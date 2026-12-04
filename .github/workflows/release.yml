@@ -132,8 +132,11 @@ jobs:
           pnpm --filter @simplesconsultoria/videos-core build
           cp ../README.md ../packages/volto-videos/
           mkdir -p dist
+          # Pack from the workspace with --filter: in the package's own
+          # directory, outside volto/, pnpm cannot resolve the catalog:
+          # versions.
           for package in videos-core volto-videos; do
-            (cd "../packages/$package" && pnpm pack --pack-destination ../../volto/dist)
+            pnpm --filter "@simplesconsultoria/$package" pack --pack-destination "$PWD/dist"
           done
           echo "version=$(node -p 'require("../packages/volto-videos/package.json").version')" >> "$GITHUB_OUTPUT"
 
@@ -174,7 +177,10 @@ jobs:
       - name: Pack
         run: |
           mkdir -p dist
-          (cd ../packages/aurora-videos && pnpm pack --pack-destination ../../aurora/dist)
+          # Pack from the workspace with --filter: in the package's own
+          # directory, outside aurora/, pnpm cannot resolve the catalog:
+          # versions, which come from Plone Aurora's catalog.
+          pnpm --filter @simplesconsultoria/aurora-videos pack --pack-destination "$PWD/dist"
 
       - name: Upload tarballs
         uses: actions/upload-artifact@v7

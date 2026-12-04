@@ -1,0 +1,1 @@
+Fixed the release workflow, which could not pack `@simplesconsultoria/volto-videos` and `@simplesconsultoria/aurora-videos`: it now packs them from the workspace of the app that installs them, where their `catalog:` versions resolve. @ericof
