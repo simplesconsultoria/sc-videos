@@ -20,8 +20,11 @@ export interface VideoProvider {
 /** Provider identifier; widened so custom providers can register any id. */
 export type VideoSource = string;
 
+/** A video address, resolved by a provider. */
 export interface VideoInfo {
+  /** The id of the provider that matched the address. */
   source: VideoSource;
+  /** The video's id at the provider. */
   videoId: string;
 }
 
@@ -37,8 +40,11 @@ export interface VideoMetadata {
   subjects: string[];
 }
 
+/** How `applyVideoMetadata` shortens the video's description. */
 export interface DescriptionTruncationSettings {
+  /** The longest description, ellipsis included. */
   maxLength: number;
+  /** The text that ends a shortened description. */
   ellipsis: string;
 }
 
@@ -48,13 +54,19 @@ export interface FetchVideoMetadataResult {
 }
 
 export interface VideoPlayerProps {
+  /** The address of the video. Renders nothing when no provider matches it. */
   url: string;
+  /** The video's title: the alt text of the preview and the player's name. */
   title?: string;
+  /** The image shown before the video plays. Defaults to the provider's thumbnail. */
   previewImage?: string | null;
+  /** Loads the player at once, muted, without the click-to-play preview. */
   autoplay?: boolean;
   /** When true, renders a non-interactive preview so the editor never traps focus or auto-plays. */
   isEditMode?: boolean;
+  /** The class that sets the aspect ratio: `aspect-16-9` (default) or `aspect-4-3`. */
   aspectRatio?: string;
+  /** More classes for the player's element. */
   className?: string;
   /** Providers used to resolve `url`. Defaults to YouTube and Vimeo. */
   providers?: readonly VideoProvider[];

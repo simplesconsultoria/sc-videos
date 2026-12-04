@@ -61,7 +61,26 @@ const YOUTUBE_LIVE_HREF: VideoHref = {
 
 type StoryParams = {
   containerWidth?: number;
+  /** Shows the text that a floated block sits next to on a page. */
+  withText?: boolean;
 };
+
+const SurroundingText = () => (
+  <>
+    <h2>A heading next to the video</h2>
+    <p>
+      A block aligned to the left or right floats, and the text of the next
+      blocks wraps around it. Its top margin matches the heading's, so both
+      start on the same line.
+    </p>
+    <p>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio.
+      Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at
+      nibh elementum imperdiet. Duis sagittis ipsum.
+    </p>
+    <div style={{ clear: 'both' }} />
+  </>
+);
 
 const withWrapper: Decorator = (Story, context) => {
   const params = (context?.parameters || {}) as StoryParams;
@@ -69,8 +88,9 @@ const withWrapper: Decorator = (Story, context) => {
 
   return (
     <Wrapper anonymous>
-      <div style={{ width: containerWidth, padding: 24 }}>
+      <div style={{ width: containerWidth, maxWidth: '100%', padding: 24 }}>
         <Story />
+        {params.withText && <SurroundingText />}
       </div>
     </Wrapper>
   );
@@ -126,25 +146,28 @@ export const YouTubeLive: Story = {
 };
 
 export const MediumSize: Story = {
+  parameters: { withText: true },
   args: {
-    data: { ...baseData, size: 'm' },
+    data: { ...baseData, align: 'left', size: 'm' },
   },
 };
 
 export const SmallSize: Story = {
-  parameters: { containerWidth: 480 },
+  parameters: { withText: true },
   args: {
-    data: { ...baseData, size: 's' },
+    data: { ...baseData, align: 'left', size: 's' },
   },
 };
 
 export const AlignLeft: Story = {
+  parameters: { withText: true },
   args: {
     data: { ...baseData, align: 'left' },
   },
 };
 
 export const AlignRight: Story = {
+  parameters: { withText: true },
   args: {
     data: { ...baseData, align: 'right' },
   },

@@ -1,0 +1,95 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Reference/Helpers" />
+
+# Helpers
+
+Everything the core exports, besides its components.
+Each helper that works with providers takes them as its last argument, and defaults to `DEFAULT_PROVIDERS`.
+
+## Addresses and players
+
+### `resolveVideo(url, providers?)`
+
+Returns `{ source, videoId }` for the first provider whose `urlPattern` matches `url`, or `null`.
+
+```ts
+resolveVideo('https://vimeo.com/110591222');
+// { source: 'vimeo', videoId: '110591222' }
+```
+
+### `getDefaultThumbnail(info, providers?)`
+
+Returns the provider's thumbnail for a resolved video, or `null` when no provider has the id `info.source`.
+
+### `getEmbedUrl(info, autoplay, providers?)`
+
+Returns the address of the provider's embedded player for a resolved video, or `null` when no provider has the id `info.source`.
+
+```ts
+getEmbedUrl({ source: 'youtube', videoId: 'x7QX9tQxEBc' }, false);
+// 'https://www.youtube.com/embed/x7QX9tQxEBc?autohide=true&autoplay=0&mute=0&modestbranding=1&rel=0'
+```
+
+### `DEFAULT_PROVIDERS`, `youtubeProvider`, `vimeoProvider`
+
+The built-in providers: see [Video providers](?path=/docs/guides-video-providers--docs).
+
+## Metadata
+
+### `isVideoMetadataPopulated(value)`
+
+True when `value` is metadata that the backend fetched: an object with a non-empty `video_id`.
+Content without metadata stores `{}` in `_metadata`; this tells the two apart, and narrows the type of `value` to `VideoMetadata`.
+
+### `applyVideoMetadata({ metadata, formData, onChange, descriptionSettings? })`
+
+Sets `_metadata`, then fills each of these fields from the metadata, **only when the form's value is empty**, so it never overwrites what the editor wrote:
+
+| Form field | From |
+| --- | --- |
+| `title` | `title` |
+| `description` | `text`, shortened by `buildDescription` |
+| `duration` | `duration` |
+| `channel` | `channel` |
+| `subjects` | `subjects` |
+| `video_id` | `video_id` |
+| `service` | `service` |
+
+A field stays as is when the metadata has no value for it, such as a duration of `0`.
+
+### `buildDescription(text, settings?)`
+
+Collapses whitespace in `text`, and shortens it to `settings.maxLength` characters, ellipsis included.
+
+```ts
+buildDescription('A long\n\ndescription', { maxLength: 10, ellipsis: '...' });
+// 'A long ...'
+```
+
+### `DEFAULT_DESCRIPTION_TRUNCATION`
+
+`{ maxLength: 150, ellipsis: '...' }`.
+
+### `formatDuration(seconds)`
+
+Formats a duration: `MM:SS`, or `HH:MM:SS` from an hour.
+Returns `''` for `0`.
+
+```ts
+formatDuration(212); // '03:32'
+formatDuration(3720); // '01:02:00'
+```
+
+## Types
+
+| Type | What it describes |
+| --- | --- |
+| `VideoProvider` | A video service: see [Video providers](?path=/docs/guides-video-providers--docs). |
+| `VideoInfo` | A resolved address: `source`, the provider's id, and `videoId`. |
+| `VideoSource` | A provider's id: a `string`. |
+| `VideoMetadata` | What the backend's `@video-metadata` service returns. |
+| `FetchVideoMetadataResult` | `{ data, error }`: what the add-ons' request helpers return, never throwing. One of the two is `null`. |
+| `DescriptionTruncationSettings` | `{ maxLength, ellipsis }`. |
+| `ApplyVideoMetadataOptions` | The options of `applyVideoMetadata`. |
+| `VideoPlayerProps`, `MetadataPreviewProps` | The props of the components. |

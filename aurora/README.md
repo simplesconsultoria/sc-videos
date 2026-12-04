@@ -77,8 +77,9 @@ release-dry-run                  Dry-run the release of the add-on on npmjs.org
 test                             Run unit tests
 ci-test                          Run unit tests in CI
 backend-docker-start             Starts a Docker-based backend for development
-storybook-start                  Start Storybook server on port 6006
+storybook-start                  Start Storybook server on port 6106
 storybook-build                  Build Storybook
+storybook-test                   Test every story of the built Storybook: render, play function, accessibility
 acceptance-frontend-dev-start    Start acceptance frontend in development mode
 acceptance-frontend-prod-start   Start acceptance frontend in production mode
 acceptance-backend-start         Start backend acceptance server
@@ -109,6 +110,18 @@ In a separate terminal session, start the frontend.
 ```shell
 make start
 ```
+
+### Storybook
+
+The app's Storybook has the guides, the stories of the core in `../packages/videos-core`, and those of the add-on.
+
+```shell
+make storybook-start
+```
+
+It runs on http://localhost:6106.
+`make storybook-start` in the repository's root also starts the Volto app's Storybook, and shows it in this one.
+See "Working on this Storybook" in its guides.
 
 ### Develop against an unreleased Plone Aurora
 

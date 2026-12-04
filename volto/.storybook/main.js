@@ -61,9 +61,12 @@ const defaultRazzleOptions = {
 };
 
 module.exports = {
+  // The Volto add-on's stories. The core's stories and the guides are in the
+  // Aurora app's Storybook, which shows this one as a reference: see
+  // "Working on this Storybook" there.
   stories: [
-    '../../packages/{videos-core,volto-videos}/**/*.mdx',
-    '../../packages/{videos-core,volto-videos}/**/*.stories.@(js|jsx|ts|tsx)',
+    '../../packages/volto-videos/**/*.mdx',
+    '../../packages/volto-videos/**/*.stories.@(js|jsx|ts|tsx)',
   ],
   staticDirs: ['../public'],
   addons: [

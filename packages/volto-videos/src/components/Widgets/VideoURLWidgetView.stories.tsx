@@ -31,7 +31,10 @@ const meta: Meta<typeof VideoURLWidgetView> = {
       <Wrapper location={{ pathname: '/folder/doc' }}>
         <div className="ui segment" style={{ width: '480px' }}>
           <h4>VideoURL view widget — renders the URL as a link</h4>
-          <Story />
+          {/* Its own block: on a page, the link is not part of a paragraph. */}
+          <div>
+            <Story />
+          </div>
         </div>
       </Wrapper>
     ),

@@ -6,6 +6,8 @@ node_modules
 .*_cache
 # The Python virtual environment of the backend and the add-on
 /.venv/
+# The Storybooks of both apps, composed by `make storybook-build`
+/.storybook-build/
 
 # Local Claude context (not for sharing)
 .claude/*.local.*

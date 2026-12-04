@@ -92,19 +92,25 @@ export const NoIcon: Story = {
   },
 };
 
-// MSW-driven stories — paste a URL and click the arrow button to exercise
-// the metadata fetch in each scenario.
+// MSW-driven stories — click the arrow button to exercise the metadata fetch
+// in each scenario.
 export const FetchSuccess: Story = {
-  args: { properties: {} },
+  args: {
+    properties: { videoUrl: 'https://www.youtube.com/watch?v=x7QX9tQxEBc' },
+  },
   parameters: { msw: { handlers: videoMetadataSuccessHandlers } },
 };
 
 export const FetchUnsupportedUrl: Story = {
-  args: { properties: {} },
+  args: {
+    properties: { videoUrl: 'https://www.youtube.com/watch?v=x7QX9tQxEBc' },
+  },
   parameters: { msw: { handlers: videoMetadataErrorHandlers } },
 };
 
 export const FetchNetworkError: Story = {
-  args: { properties: {} },
+  args: {
+    properties: { videoUrl: 'https://www.youtube.com/watch?v=x7QX9tQxEBc' },
+  },
   parameters: { msw: { handlers: videoMetadataNetworkErrorHandlers } },
 };

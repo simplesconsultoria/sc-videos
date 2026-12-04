@@ -20,10 +20,12 @@ const addons = [
 
 ## Development
 
-Because Aurora uses React 19, develop this package inside an Aurora worktree:
+Develop the add-on in the Plone Aurora app of this repository, in `../../aurora`, which installs it from this folder: see its `README.md`.
 
-1. Build the core in `sc-videos/frontend`:
-   `pnpm --filter @simplesconsultoria/videos-core build`
-2. Create an Aurora worktree next to `sc-videos`, add `../sc-videos/frontend/packages/aurora-videos` to `pnpm-workspace.yaml` with `linkWorkspacePackages: true`, `preferWorkspacePackages: true`, and override `@simplesconsultoria/videos-core` to `file:../sc-videos/frontend/packages/videos-core`.
-3. Add `@simplesconsultoria/aurora-videos` to `apps/aurora/package.json` and `apps/aurora/registry.config.ts`.
-4. Run `pnpm install && pnpm build:deps` in the worktree, then start Aurora against the `sc.videos` Plone backend (`PLONE_API_PATH=http://localhost:8080/Plone`).
+```shell
+cd ../../aurora
+make install
+make start
+```
+
+To see the add-on's stories, run `make storybook-start` in `aurora/`, or in the repository's root to see them next to the Volto add-on's.

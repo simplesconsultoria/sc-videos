@@ -150,16 +150,28 @@ backend-docker-start:	## Starts a Docker-based backend for development
 	docker run -it --rm --name=backend -p 8080:8080 -e SITE=aurora $(DOCKER_IMAGE)
 
 ## Storybook
+# The guides, the core's stories and the Aurora add-on's. The repository's
+# `make storybook-start` and `make storybook-build` add the Volto app's
+# Storybook to it. The stories use the core's source, so no `build-deps`.
+STORYBOOK_BUILD_DIR ?= $(CURRENT_DIR)/.storybook-build
+# Options of `storybook dev`, such as `--ci --no-open`
+STORYBOOK_ARGS ?=
+
 .PHONY: storybook-start
-storybook-start: ## Start Storybook server on port 6006
+storybook-start: ## Start Storybook server on port 6106
 	@echo "$(GREEN)==> Start Storybook$(RESET)"
-	pnpm run storybook
+	pnpm run storybook $(STORYBOOK_ARGS)
 
 .PHONY: storybook-build
 storybook-build: ## Build Storybook
 	@echo "$(GREEN)==> Build Storybook$(RESET)"
-	mkdir -p $(CURRENT_DIR)/.storybook-build
-	pnpm run storybook-build -o $(CURRENT_DIR)/.storybook-build
+	pnpm run storybook-build -o $(STORYBOOK_BUILD_DIR)
+
+.PHONY: storybook-test
+storybook-test: ## Test every story of the built Storybook: render, play function, accessibility
+	@echo "$(GREEN)==> Test the stories$(RESET)"
+	pnpm exec playwright install chromium
+	pnpm run storybook-test $(STORYBOOK_BUILD_DIR)
 
 ## Acceptance
 .PHONY: acceptance-frontend-dev-start

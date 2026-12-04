@@ -71,6 +71,15 @@ make frontend-start
 
 Your Plone site is live at http://localhost:3000/ 🎉
 
+### Storybook 📖
+
+```shell
+make storybook-start
+```
+
+It starts the Storybooks of both apps, and opens the Aurora app's at http://localhost:6106, which shows the Volto app's too: the guides, the core, and both add-ons.
+`make storybook-build` builds them in `.storybook-build`, and `make storybook-test` tests every story of that build.
+
 ## 🏗️ Project structure
 
 ```text

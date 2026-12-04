@@ -1,0 +1,118 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import * as PlayerStories from '../../src/components/VideoPlayer.stories';
+
+<Meta title="Guides/Video providers" />
+
+# Video providers
+
+A provider teaches sc-videos one video service: which addresses belong to it, where its thumbnails are, and how to embed its player.
+The core ships providers for YouTube and Vimeo, and both add-ons register them.
+
+## Built-in providers
+
+### YouTube
+
+Exported as `youtubeProvider`, with the id `youtube`.
+
+| Address | Example |
+| --- | --- |
+| `youtube.com/watch?v=ID` | `https://www.youtube.com/watch?v=x7QX9tQxEBc` |
+| `youtu.be/ID` | `https://youtu.be/x7QX9tQxEBc` |
+| `youtube.com/embed/ID` | `https://www.youtube.com/embed/x7QX9tQxEBc` |
+| `youtube.com/v/ID` | `https://www.youtube.com/v/x7QX9tQxEBc` |
+| `youtube.com/shorts/ID` | `https://www.youtube.com/shorts/x7QX9tQxEBc` |
+| `youtube.com/live/ID` | `https://www.youtube.com/live/ATy8ALW63rQ` |
+
+- Thumbnail: `https://img.youtube.com/vi/ID/sddefault.jpg`.
+- Player: `https://www.youtube.com/embed/ID`, without related videos from other channels (`rel=0`).
+
+### Vimeo
+
+Exported as `vimeoProvider`, with the id `vimeo`.
+
+| Address | Example |
+| --- | --- |
+| `vimeo.com/ID` | `https://vimeo.com/110591222` |
+| `player.vimeo.com/video/ID` | `https://player.vimeo.com/video/110591222` |
+
+- Thumbnail: `https://vumbnail.com/ID.jpg`, a service outside Vimeo, because Vimeo has no thumbnail address built from the id alone.
+  When the backend fetches the video's metadata, it saves Vimeo's own thumbnail as the content's preview image, and the blocks show that one.
+- Player: `https://player.vimeo.com/video/ID`, without the title, the byline, or the portrait of the author.
+
+Both players start muted when they autoplay: browsers block autoplay with sound.
+
+## How an address finds its provider
+
+`resolveVideo(url, providers)` tests the address against the `urlPattern` of each provider, in order.
+The first that matches wins, and the first group of its pattern is the video's id.
+When none matches, the player renders nothing.
+
+```ts
+import { DEFAULT_PROVIDERS, resolveVideo } from '@simplesconsultoria/videos-core';
+
+resolveVideo('https://youtu.be/x7QX9tQxEBc', DEFAULT_PROVIDERS);
+// { source: 'youtube', videoId: 'x7QX9tQxEBc' }
+```
+
+## The `VideoProvider` type
+
+| Member | Type | What it does |
+| --- | --- | --- |
+| `id` | `string` | Names the provider. It must match the id of the backend's provider, as the backend stores it in the `service` field. |
+| `name` | `string` | The name people read, such as "YouTube". |
+| `urlPattern` | `RegExp` | Matches the provider's addresses. Its first group captures the video's id. |
+| `getDefaultThumbnail(videoId)` | `string` | The thumbnail to show when the content has no preview image. Return `''` when the service has none: the player shows a plain placeholder. |
+| `getEmbedUrl(videoId, autoplay)` | `string` | The address of the service's embedded player. `autoplay` is true when the player must start at once. |
+
+## Add a provider
+
+Write the provider:
+
+```ts
+import type { VideoProvider } from '@simplesconsultoria/videos-core';
+
+export const exampleProvider: VideoProvider = {
+  id: 'example',
+  name: 'Example',
+  urlPattern: /videos\.example\.com\/watch\/(\w+)/,
+  getDefaultThumbnail: (videoId) =>
+    `https://videos.example.com/thumbnails/${videoId}.jpg`,
+  getEmbedUrl: (videoId, autoplay) =>
+    `https://videos.example.com/embed/${videoId}?autoplay=${autoplay ? 1 : 0}&muted=${autoplay ? 1 : 0}`,
+};
+```
+
+Then register it as a `videoProvider` utility, in the configuration of your add-on.
+Volto and Aurora use the same registry, `@plone/registry`, so the code is the same in both:
+
+```ts
+config.registerUtility({
+  name: 'example',
+  type: 'videoProvider',
+  method: () => exampleProvider,
+});
+```
+
+The add-ons ask the registry for every `videoProvider` utility each time they resolve an address: the new provider works in the blocks, the widgets, and the views, with no other change.
+
+The backend needs a provider with the same id, too: it checks the address when the editor saves, and fetches the video's metadata from the service.
+See the [sc-videos documentation](https://simplesconsultoria.github.io/sc-videos/) for the backend's side.
+
+Without a thumbnail, the player shows a plain placeholder:
+
+<Canvas of={PlayerStories.CustomProvider} />
+
+## Use providers without a registry
+
+Outside Plone, pass the providers to the player:
+
+```tsx
+import { DEFAULT_PROVIDERS, VideoPlayer } from '@simplesconsultoria/videos-core';
+
+<VideoPlayer
+  url="https://videos.example.com/watch/abc123"
+  providers={[...DEFAULT_PROVIDERS, exampleProvider]}
+/>;
+```
+
+Without `providers`, the player uses `DEFAULT_PROVIDERS`: YouTube, then Vimeo.

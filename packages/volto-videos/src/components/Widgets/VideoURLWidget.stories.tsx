@@ -23,8 +23,8 @@ export const WithYouTubeValue = (WidgetStory as StoryFn).bind({
     id: 'videoUrl',
     title: 'Video URL',
     description: 'A YouTube video URL pre-filled.',
-    value: 'https://www.youtube.com/watch?v=x7QX9tQxEBc',
   },
+  initialValue: 'https://www.youtube.com/watch?v=x7QX9tQxEBc',
   widget: VideoURLWidget,
 });
 
@@ -33,8 +33,8 @@ export const WithVimeoValue = (WidgetStory as StoryFn).bind({
     id: 'videoUrl',
     title: 'Video URL',
     description: 'A Vimeo video URL pre-filled.',
-    value: 'https://vimeo.com/110591222',
   },
+  initialValue: 'https://vimeo.com/110591222',
   widget: VideoURLWidget,
 });
 
@@ -42,7 +42,6 @@ export const WithExistingMetadata = (WidgetStory as StoryFn).bind({
   props: {
     id: 'videoUrl',
     title: 'Video URL',
-    value: 'https://www.youtube.com/watch?v=x7QX9tQxEBc',
     formData: {
       _metadata: {
         service: 'youtube',
@@ -56,6 +55,7 @@ export const WithExistingMetadata = (WidgetStory as StoryFn).bind({
       },
     },
   },
+  initialValue: 'https://www.youtube.com/watch?v=x7QX9tQxEBc',
   widget: VideoURLWidget,
 });
 
@@ -64,9 +64,9 @@ export const Disabled = (WidgetStory as StoryFn).bind({
     id: 'videoUrl',
     title: 'Video URL',
     description: 'Widget rendered in disabled mode.',
-    value: 'https://www.youtube.com/watch?v=x7QX9tQxEBc',
     isDisabled: true,
   },
+  initialValue: 'https://www.youtube.com/watch?v=x7QX9tQxEBc',
   widget: VideoURLWidget,
 });
 
@@ -76,8 +76,9 @@ export const FetchSuccess = (WidgetStory as StoryFn).bind({
     id: 'videoUrl',
     title: 'Video URL (Success)',
     description:
-      'Paste a YouTube/Vimeo URL and click the arrow — MSW returns canned metadata.',
+      'Click the arrow to fetch the metadata: MSW returns canned metadata.',
   },
+  initialValue: 'https://www.youtube.com/watch?v=x7QX9tQxEBc',
   widget: VideoURLWidget,
 });
 FetchSuccess.parameters = {
@@ -88,8 +89,10 @@ export const FetchUnsupportedUrl = (WidgetStory as StoryFn).bind({
   props: {
     id: 'videoUrl',
     title: 'Video URL (Unsupported)',
-    description: 'MSW always returns a 400 to simulate an unsupported URL.',
+    description:
+      'Click the arrow: MSW returns a 400, as for an unsupported URL.',
   },
+  initialValue: 'https://www.youtube.com/watch?v=x7QX9tQxEBc',
   widget: VideoURLWidget,
 });
 FetchUnsupportedUrl.parameters = {
@@ -100,8 +103,10 @@ export const FetchNetworkError = (WidgetStory as StoryFn).bind({
   props: {
     id: 'videoUrl',
     title: 'Video URL (Network error)',
-    description: 'MSW drops the connection to simulate a network failure.',
+    description:
+      'Click the arrow: MSW drops the connection, as in a network failure.',
   },
+  initialValue: 'https://www.youtube.com/watch?v=x7QX9tQxEBc',
   widget: VideoURLWidget,
 });
 FetchNetworkError.parameters = {

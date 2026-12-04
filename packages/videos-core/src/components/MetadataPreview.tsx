@@ -2,9 +2,14 @@ import { formatDuration } from '../helpers/format';
 import type { VideoMetadata } from '../types';
 
 export interface MetadataPreviewProps {
+  /** The metadata, as the backend's `@video-metadata` service returns it. */
   metadata: VideoMetadata;
 }
 
+/**
+ * Shows the thumbnail, title, channel, and duration that the backend found
+ * for a video. Each part shows only when the backend sends it.
+ */
 export default function MetadataPreview({ metadata }: MetadataPreviewProps) {
   return (
     <div className="video-metadata-preview">

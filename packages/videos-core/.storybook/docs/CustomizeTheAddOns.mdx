@@ -1,0 +1,115 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Customize the add-ons" />
+
+# Customize the add-ons
+
+Change what the add-ons render for one site from the site's own code: its policy add-on in Volto, an add-on of the site in Aurora.
+Both add-ons configure themselves through `@plone/registry`, so a site replaces a block, a widget, or a view by registering its own after them.
+
+To restyle without changing the markup, see [Styling](?path=/docs/guides-styling--docs) instead.
+
+## What the add-ons register
+
+| Registry entry | Volto | Aurora |
+| --- | --- | --- |
+| `config.blocks.blocksConfig.video` | The **Video** block: plays a `Video` or `Episode` of the site. | Same. |
+| `config.blocks.blocksConfig.playerBlock` | The **Video Player** block: plays the video of the page it is on. | Same. |
+| `VideoURL` widget | The **Video URL** field, which fetches the video's metadata. | Same. |
+| `VideoMetadata` widget | Keeps the fetched metadata in the form, hidden. | Same. |
+| `VideoURL`, `VideoMetadata` view widgets | How the fields show on a page. | None: the views render them. |
+| `config.views.contentTypesViews` | Volto's default view, with the blocks. | `Video`, `Episode`: `VideoView`. `VideoSeries`: `VideoSeriesView`. |
+| `videoProvider` utilities | YouTube and Vimeo: see [Video providers](?path=/docs/guides-video-providers--docs). | Same. |
+| `config.settings.voltoVideos` | `description`: how the description is shortened. | Same. |
+
+## In Volto
+
+Customize from the site's policy add-on, in its `applyConfig`.
+Volto applies the policy add-on after the add-ons it depends on, so its registrations win.
+
+Replace a block's view, and keep the rest of the block:
+
+```ts
+import MyVideoBlockView from './components/MyVideoBlockView';
+
+export default function applyConfig(config) {
+  config.blocks.blocksConfig.video.view = MyVideoBlockView;
+  return config;
+}
+```
+
+Replace a widget:
+
+```ts
+config.widgets.widget.VideoURL = MyVideoURLWidget;
+config.widgets.views.widget.VideoURL = MyVideoURLWidgetView;
+```
+
+To change one component inside a block, shadow it: put your version under the policy add-on's `src/customizations/`, at the component's path in the add-on's `src`.
+
+```
+src/customizations/@simplesconsultoria/volto-videos/components/VideoPlayer/VideoPlayer.tsx
+```
+
+Shadowing replaces the file for the whole site, and you must keep it in step with each new version of the add-on.
+Prefer the registry when it can do the change.
+
+## In Aurora
+
+Customize from an add-on of the site, listed after `@simplesconsultoria/aurora-videos` in `registry.config.ts`, so its registrations win:
+
+```ts
+import type { ConfigType } from '@plone/registry';
+import MyVideoBlockView from './components/MyVideoBlockView';
+import MyVideoURLWidget from './components/MyVideoURLWidget';
+import MyVideoView from './components/MyVideoView';
+
+export default function install(config: ConfigType) {
+  config.blocks.blocksConfig.video.view = MyVideoBlockView;
+  config.registerWidget({
+    key: 'widget',
+    definition: { VideoURL: MyVideoURLWidget },
+  });
+  config.views.contentTypesViews.Video = MyVideoView;
+  return config;
+}
+```
+
+Your components can reuse the add-on's parts.
+The add-on's player, for example, passes the providers registered in Aurora and the add-on's translated labels to the core's player:
+
+```ts
+import AuroraVideoPlayer from '@simplesconsultoria/aurora-videos/components/VideoPlayer/AuroraVideoPlayer';
+```
+
+Keep the add-on's rules for Aurora components:
+
+- Blocks and editor components use plain CSS classes, not Tailwind classes.
+- Content styles go in `styles/content.css`, and the editor's in `styles/cmsui.css`: see [Styling](?path=/docs/guides-styling--docs).
+- Text comes from the add-on's translations, with `useTranslation()`.
+
+## Change the player
+
+Both add-ons render the core's [`VideoPlayer`](?path=/docs/core-components-videoplayer--docs).
+To change it everywhere, pass props to it from your own block or view:
+
+| Prop | What it changes |
+| --- | --- |
+| `aspectRatio` | The class that sets the aspect ratio: `aspect-16-9`, `aspect-4-3`, or your own. |
+| `className` | More classes for the player. |
+| `previewImage` | The image before the video plays. |
+| `playIcon` | The icon inside the play button. |
+| `renderImage` | How the image renders, such as with your frontend's image component. |
+| `playLabel`, `iframeTitle` | The accessible names of the play button and the player. |
+| `providers` | The video services the player knows. |
+
+## Change how metadata fills the form
+
+The **Video URL** widget copies the fetched metadata into the empty fields of the form, with the core's `applyVideoMetadata`.
+It shortens the description to 150 characters; change that with the `voltoVideos.description` setting, in both frontends:
+
+```ts
+config.settings.voltoVideos.description = { maxLength: 300, ellipsis: '…' };
+```
+
+For other changes, replace the widget, and call the [helpers](?path=/docs/reference-helpers--docs) from yours.
