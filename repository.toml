@@ -38,8 +38,10 @@ code_path = "src/sc/videos"
 changelog = "packages/sc-videos/CHANGELOG.md"
 towncrier.settings = "packages/sc-videos/pyproject.toml"
 components = ["backend"]
+
+[package.publishing]
 # Use trusted publishing for this package
-publish = false
+mode = "trusted"
 
 [[package]]
 type = "node-volto"
@@ -49,8 +51,10 @@ code_path = "src"
 changelog = "packages/volto-videos/CHANGELOG.md"
 towncrier.settings = "packages/volto-videos/towncrier.toml"
 components = ["volto"]
+
+[package.publishing]
 # Use trusted publishing for this package
-publish = false
+mode = "trusted"
 
 [[package]]
 type = "node-aurora"
@@ -60,8 +64,10 @@ code_path = "."
 changelog = "packages/aurora-videos/CHANGELOG.md"
 towncrier.settings = "packages/aurora-videos/towncrier.toml"
 components = ["aurora"]
+
+[package.publishing]
 # Use trusted publishing for this package
-publish = false
+mode = "trusted"
 
 [[package]]
 type = "node"
@@ -71,8 +77,10 @@ code_path = "src"
 changelog = "packages/videos-core/CHANGELOG.md"
 towncrier.settings = "packages/videos-core/towncrier.toml"
 components = ["volto", "aurora"]
+
+[package.publishing]
 # Use trusted publishing for this package
-publish = false
+mode = "trusted"
 
 [cookieplone]
 template = "monorepo_addon"
