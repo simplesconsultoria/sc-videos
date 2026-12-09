@@ -54,7 +54,7 @@ When a new Video is created, it starts with the following blocks:
 3. **Video Player block**: shows the in-block edit form for entering a video URL; switches to the embedded player after metadata is fetched.
 4. **Slate block**: an empty rich text block for additional content.
 
-This layout is configured in `config/blocks.ts`:
+In Volto, this layout is configured in `config/blocks.ts` of `@simplesconsultoria/volto-videos`:
 
 ```typescript
 config.blocks.initialBlocks.Video = [
@@ -64,6 +64,29 @@ config.blocks.initialBlocks.Video = [
   { '@type': 'slate' },
 ];
 ```
+
+In Plone Aurora, `@simplesconsultoria/aurora-videos` sets the same layout in `config/initialBlocks.ts`, as a Plate document.
+Plone Aurora has no description block, so a new Video starts with the title, the Video Player block, and an empty paragraph:
+
+```typescript
+config.blocks.initialBlocks.Video = [
+  { type: 'title', children: [{ text: '' }] },
+  {
+    type: 'ploneBlock',
+    '@type': 'playerBlock',
+    autoPlay: false,
+    size: 'l',
+    align: 'center',
+    blockWidth: 'layout',
+    children: [{ text: '' }],
+  },
+  { type: 'p', children: [{ text: '' }] },
+];
+```
+
+An Episode starts with the same document.
+Plone Aurora 1.0.0-alpha.35 or later reads it.
+A default of the `blocks` field in the content type's schema, with a `main` region, takes precedence over it.
 
 ## 🔐 Permissions
 
