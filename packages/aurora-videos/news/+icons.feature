@@ -1,0 +1,1 @@
+Added icons: the video and video player blocks show a video and a play icon in the editor's block menu, the `Video` and `Episode` types a video icon and `VideoSeries` a list icon in the toolbar's Add menu, the contents view and the object browser, and the video control panel a video icon in the site setup. @Humanaice
