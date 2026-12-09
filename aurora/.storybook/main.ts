@@ -28,6 +28,8 @@ const config: StorybookConfig = {
       titlePrefix: 'Aurora add-on',
     },
   ],
+  // The logo of `manager.ts`, as in the Volto app's Storybook
+  staticDirs: ['../public'],
   addons: [
     {
       name: '@storybook/addon-docs',
