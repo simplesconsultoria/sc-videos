@@ -54,6 +54,7 @@ type Story = StoryObj<typeof meta>;
 export const Empty: Story = {};
 
 export const WithYouTubeValue: Story = {
+  name: 'With YouTube Value',
   args: { value: YOUTUBE_URL },
 };
 
@@ -92,6 +93,7 @@ export const FetchSuccess: Story = {
 
 /** No provider of the backend matches the address. */
 export const FetchUnsupportedUrl: Story = {
+  name: 'Fetch Unsupported URL',
   args: { value: 'https://example.com/not-a-video' },
   beforeEach: () => mockMetadataRoute(metadataAnswers.unsupported),
   play: async ({ canvas, userEvent }) => {

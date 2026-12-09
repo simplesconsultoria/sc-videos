@@ -1,0 +1,1 @@
+A new `Video` or `Episode` starts with the title, the Video Player block and an empty paragraph, as in Volto, from `config.blocks.initialBlocks`, which Plone Aurora 1.0.0-alpha.35 and later read. @Humanaice

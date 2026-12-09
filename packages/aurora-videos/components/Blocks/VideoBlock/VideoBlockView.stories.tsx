@@ -42,7 +42,7 @@ const withData = (data: VideoBlockData) => ({
 });
 
 /** Without a preview image, the block shows the provider's thumbnail. */
-export const Default: Story = {};
+export const Default: Story = { name: 'YouTube' };
 
 export const WithPreviewImage: Story = {
   args: withData({ href: [YOUTUBE_HREF] }),
@@ -53,6 +53,7 @@ export const Vimeo: Story = {
 };
 
 export const YouTubeLive: Story = {
+  name: 'YouTube Live',
   args: withData({ href: [YOUTUBE_LIVE_HREF] }),
 };
 
@@ -108,6 +109,7 @@ export const NoHref: Story = {
 
 /** A block with an address instead of an item, as from a pasted URL. */
 export const WithUrl: Story = {
+  name: 'With URL',
   args: {
     data: { '@type': 'video', url: YOUTUBE_URL, title: 'Sample YouTube Video' },
   },
