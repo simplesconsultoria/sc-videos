@@ -24,7 +24,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const YouTube: Story = {};
+export const YouTube: Story = { name: 'YouTube' };
 
 export const Vimeo: Story = {
   args: { metadata: VIMEO_METADATA },

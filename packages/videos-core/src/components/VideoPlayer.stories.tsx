@@ -39,14 +39,16 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /** Without a preview image, the player shows the provider's thumbnail. */
-export const YouTube: Story = {};
+export const YouTube: Story = { name: 'YouTube' };
 
 export const YouTubeWithPreview: Story = {
+  name: 'YouTube With Preview',
   args: { previewImage: YOUTUBE_PREVIEW },
 };
 
 /** The YouTube provider also takes the addresses of live streams. */
 export const YouTubeLive: Story = {
+  name: 'YouTube Live',
   args: { url: YOUTUBE_LIVE_URL, title: 'YouTube Live Stream' },
 };
 
@@ -76,6 +78,7 @@ export const Autoplay: Story = {
 };
 
 export const AspectRatio4x3: Story = {
+  name: 'Aspect Ratio 4:3',
   args: { title: '4:3 Aspect Ratio', aspectRatio: 'aspect-4-3' },
 };
 
@@ -101,6 +104,7 @@ export const NoTitle: Story = {
 
 /** No provider matches the address: the player renders nothing. */
 export const InvalidUrl: Story = {
+  name: 'Invalid URL',
   args: { url: 'https://example.com/not-a-video', title: 'Invalid URL' },
   play: async ({ canvasElement }) => {
     await expect(canvasElement.querySelector('.video-player')).toBeNull();

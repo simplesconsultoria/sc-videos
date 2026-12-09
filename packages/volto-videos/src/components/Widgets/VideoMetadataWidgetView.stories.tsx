@@ -3,6 +3,9 @@ import type { Meta } from '@storybook/react';
 import VideoMetadataWidgetView from './VideoMetadataWidgetView';
 
 export const Default = () => <VideoMetadataWidgetView />;
+// The only story, named as the component: Storybook lists it as
+// `Widgets/VideoMetadata/View`, without a `Default` entry below it.
+Default.storyName = 'View';
 
 const meta: Meta<typeof VideoMetadataWidgetView> = {
   title: 'Widgets/VideoMetadata/View',

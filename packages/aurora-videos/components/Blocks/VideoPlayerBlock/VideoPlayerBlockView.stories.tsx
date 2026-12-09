@@ -37,7 +37,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
+export const Default: Story = { name: 'YouTube' };
 
 /** Without a preview image, the block shows the provider's thumbnail. */
 export const NoPreviewImage: Story = {
@@ -53,6 +53,7 @@ export const Vimeo: Story = {
 };
 
 export const YouTubeLive: Story = {
+  name: 'YouTube Live',
   args: {
     videoUrl: YOUTUBE_LIVE_URL,
     title: 'Live Stream',
@@ -104,6 +105,7 @@ export const EditMode: Story = {
 
 /** A page without a video address: the block renders nothing. */
 export const MissingVideoUrl: Story = {
+  name: 'Missing Video URL',
   args: { videoUrl: undefined },
 };
 

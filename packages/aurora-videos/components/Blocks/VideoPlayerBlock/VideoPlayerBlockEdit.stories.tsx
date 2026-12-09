@@ -59,6 +59,7 @@ export const Empty: Story = {};
 
 /** The page has a video: the block shows the player's preview. */
 export const WithYouTubeURL: Story = {
+  name: 'With YouTube URL',
   parameters: { formValues: { videoUrl: YOUTUBE_URL } },
 };
 
@@ -97,6 +98,7 @@ export const FetchSuccess: Story = {
 
 /** No provider of the backend matches the address. */
 export const FetchUnsupportedUrl: Story = {
+  name: 'Fetch Unsupported URL',
   beforeEach: () => mockMetadataRoute(metadataAnswers.unsupported),
   play: async ({ canvas, userEvent }) => {
     await userEvent.type(
