@@ -1,0 +1,1 @@
+Updated `repository.toml` to the repoplone 2.0.0a4 format: `components` became `apps`, and the repository and its packages have listing metadata. @ericof
