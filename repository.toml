@@ -7,24 +7,27 @@ version = "version.txt"
 version_format = "semver"
 container_images_prefix = "ghcr.io/simplesconsultoria/sc-videos"
 compose = ["docker-compose.yml"]
+description = "Adds a Video content type to Plone that plays videos from external sources, with blocks and widgets for Volto and Aurora."
+documentation_url = "https://simplesconsultoria.github.io/sc-videos/"
+keywords = ["plone", "volto", "aurora", "aurora-addon", "video"]
 
 [repository.towncrier]
 section = "Repository"
 settings = "towncrier.toml"
 
-[[component]]
+[[app]]
 name = "backend"
 type = "python-plone"
 path = "backend"
 changelog_package = "sc.videos"
 
-[[component]]
+[[app]]
 name = "volto"
 type = "node-volto"
 path = "volto"
 changelog_package = "@simplesconsultoria/volto-videos"
 
-[[component]]
+[[app]]
 name = "aurora"
 type = "node-aurora"
 path = "aurora"
@@ -37,7 +40,7 @@ path = "packages/sc-videos"
 code_path = "src/sc/videos"
 changelog = "packages/sc-videos/CHANGELOG.md"
 towncrier.settings = "packages/sc-videos/pyproject.toml"
-components = ["backend"]
+apps = ["backend"]
 
 [package.publishing]
 # Use trusted publishing for this package
@@ -50,7 +53,8 @@ path = "packages/volto-videos"
 code_path = "src"
 changelog = "packages/volto-videos/CHANGELOG.md"
 towncrier.settings = "packages/volto-videos/towncrier.toml"
-components = ["volto"]
+apps = ["volto"]
+documentation_url = "https://simplesconsultoria.github.io/sc-videos/"
 
 [package.publishing]
 # Use trusted publishing for this package
@@ -63,7 +67,9 @@ path = "packages/aurora-videos"
 code_path = "."
 changelog = "packages/aurora-videos/CHANGELOG.md"
 towncrier.settings = "packages/aurora-videos/towncrier.toml"
-components = ["aurora"]
+apps = ["aurora"]
+documentation_url = "https://simplesconsultoria.github.io/sc-videos/"
+keywords = ["aurora", "plone", "video", "react", "aurora-addon"]
 
 [package.publishing]
 # Use trusted publishing for this package
@@ -76,7 +82,7 @@ path = "packages/videos-core"
 code_path = "src"
 changelog = "packages/videos-core/CHANGELOG.md"
 towncrier.settings = "packages/videos-core/towncrier.toml"
-components = ["volto", "aurora"]
+apps = ["volto", "aurora"]
 
 [package.publishing]
 # Use trusted publishing for this package
