@@ -9,7 +9,8 @@
     "aurora",
     "plone",
     "video",
-    "react"
+    "react",
+    "aurora-addon"
   ],
   "author": {
     "name": "Simples Consultoria",

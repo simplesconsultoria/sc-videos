@@ -69,7 +69,6 @@ changelog = "packages/aurora-videos/CHANGELOG.md"
 towncrier.settings = "packages/aurora-videos/towncrier.toml"
 apps = ["aurora"]
 documentation_url = "https://simplesconsultoria.github.io/sc-videos/"
-keywords = ["aurora", "plone", "video", "react", "aurora-addon"]
 
 [package.publishing]
 # Use trusted publishing for this package
