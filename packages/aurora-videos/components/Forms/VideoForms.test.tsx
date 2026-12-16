@@ -276,6 +276,25 @@ describe('VideoEditForm', () => {
       videoUrl: 'https://www.youtube.com/watch?v=abc',
       description: 'Typed by hand',
       video_id: 'abc',
+      _metadata: metadataOf('abc'),
+    });
+  });
+
+  it('still follows a new video after a cancelled address step', async () => {
+    mockMetadataRoute();
+    renderAtRoute(<VideoEditForm {...editProps(content)} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Clear' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+
+    fireEvent.click(screen.getByRole('button', { name: 'Clear' }));
+    enterAddress('https://www.youtube.com/watch?v=xyz');
+
+    expect(await screen.findByTestId('default-form')).toBeInTheDocument();
+    expect(shownValues()).toMatchObject({
+      // Both still held the old video's values.
+      title: 'Video xyz',
+      description: 'About xyz',
+      _metadata: metadataOf('xyz'),
     });
   });
 });

@@ -52,8 +52,13 @@ export function useVideoFormSteps(start: () => VideoFormStep) {
                 base: isVideoMetadataPopulated(values._metadata)
                   ? values
                   : { ...values, _metadata: current.values._metadata },
+                // Cancel restores the video the form had, with its metadata.
                 back: current.values.videoUrl
-                  ? { ...values, videoUrl: current.values.videoUrl }
+                  ? {
+                      ...values,
+                      videoUrl: current.values.videoUrl,
+                      _metadata: current.values._metadata,
+                    }
                   : null,
               }
             : current,
