@@ -1,0 +1,1 @@
+Fixed the release workflow, which packed the Node packages from a `frontend/` folder that no longer exists: it pinned repoplone 2.0.0a3, which does not read the `[[app]]` tables of `repository.toml`. It now requires repoplone 2.0.0a4 or later. @ericof
