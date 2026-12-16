@@ -76,6 +76,11 @@ oEmbed
 Plone
     [Plone](https://plone.org/) is an open-source content management system trusted by governments, universities, and businesses worldwide.
 
+Plone Aurora
+Aurora
+    [Plone Aurora](https://github.com/plone/aurora) is the frontend of Plone built with React Router, React 19, and a block editor based on Plate.
+    `@simplesconsultoria/aurora-videos` is its add-on of Video Support for Plone.
+
 Plone Sphinx Theme
 plone-sphinx-theme
     [Plone Sphinx Theme](https://plone-sphinx-theme.readthedocs.io/) is the Sphinx theme used by this documentation.
@@ -84,18 +89,18 @@ Sphinx
     [Sphinx](https://www.sphinx-doc.org/en/master/) is the documentation generator used to build this site from MyST Markdown sources.
 
 Video block
-    A Volto block for embedding an existing Video content item on any page.
+    A block for embedding an existing Video content item on any page, in Volto and in Plone Aurora.
     Uses the object browser to pick a Video.
 
 Video Player block
-    A Volto block restricted to Video content pages.
+    A block restricted to Video content pages, in Volto and in Plone Aurora.
     Reads the video URL from the parent content and renders an embedded player.
 
 VideoURLWidget
-    A Volto edit widget for entering video URLs.
+    An edit widget for entering video URLs, in Volto and in Plone Aurora.
     Includes a fetch button that calls the `@video-metadata` REST API and autopopulates content fields.
 
 Volto
     [Volto](https://github.com/plone/volto) is the React-based frontend for Plone 6.
-    sc-videos' frontend package is a Volto add-on.
+    `@simplesconsultoria/volto-videos` is its add-on of Video Support for Plone.
 ```

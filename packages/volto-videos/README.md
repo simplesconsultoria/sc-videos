@@ -28,7 +28,7 @@ In your Volto project, add `@simplesconsultoria/volto-videos` to the `dependenci
 }
 ```
 
-Then follow the [installation tutorial](https://simplesconsultoria.github.io/sc-videos/tutorials/install.html) to install the backend and activate the add-on.
+Then follow the [installation guide](https://simplesconsultoria.github.io/sc-videos/how-to-guides/install-volto.html), and install the backend add-on as [its guide](https://simplesconsultoria.github.io/sc-videos/how-to-guides/install-backend.html) shows.
 
 ## Documentation
 

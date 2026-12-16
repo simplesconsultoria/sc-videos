@@ -122,7 +122,7 @@ suppress_warnings: list[str] = []
 # a list of builtin themes.
 html_theme = "plone_sphinx_theme"  # This can be configured
 html_logo = "_static/logo.svg"
-html_favicon = "_static/favicon.svg"
+html_favicon = "_static/favicon.ico"
 # The default value includes icon-links, so override it with that one omitted, and add it to html_theme_options[footer_content_items].
 html_sidebars = {
     "**": [
@@ -259,7 +259,7 @@ mermaid_version = "11.2.0"
 # -- OpenGraph configuration ----------------------------------
 ogp_site_url = "simplesconsultoria.github.io/sc-videos/"
 ogp_description_length = 200
-ogp_image = "simplesconsultoria.github.io/sc-videos/_static/MY_LOGO.svg"
+ogp_image = "https://simplesconsultoria.github.io/sc-videos/_static/logo.svg"
 ogp_site_name = "Video Support for Plone (Docs)"
 ogp_type = "website"
 ogp_custom_meta_tags = [
@@ -279,7 +279,11 @@ notfound_template = "404.html"
 
 # -- sphinx-reredirects configuration ----------------------------------
 # https://documatt.com/sphinx-reredirects/usage.html
-redirects: dict = {}
+redirects: dict = {
+    # The installation tutorial became one guide per package: the backend
+    # first, then the add-on of the site's frontend.
+    "tutorials/install": "../how-to-guides/install-backend.html",
+}
 
 
 # -- sphinx-tippy configuration ----------------------------------

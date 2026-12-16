@@ -14,35 +14,37 @@ It consists of four packages that are developed, versioned, and released togethe
 
 | Package | Registry | Language | Path |
 |---|---|---|---|
-| `sc.videos` | PyPI | Python | `backend/` |
-| `@simplesconsultoria/volto-videos` | npm | TypeScript/React | `frontend/packages/volto-videos/` |
-| `@simplesconsultoria/aurora-videos` | npm | TypeScript/React | `frontend/packages/aurora-videos/` |
-| `@simplesconsultoria/videos-core` | npm | TypeScript/React | `frontend/packages/videos-core/` |
+| `sc.videos` | PyPI | Python | `packages/sc-videos/` |
+| `@simplesconsultoria/volto-videos` | npm | TypeScript/React | `packages/volto-videos/` |
+| `@simplesconsultoria/aurora-videos` | npm | TypeScript/React | `packages/aurora-videos/` |
+| `@simplesconsultoria/videos-core` | npm | TypeScript/React | `packages/videos-core/` |
 
 A Plone project installs the backend and the add-on of its frontend, Volto or Plone Aurora.
 Both add-ons depend on the core, which holds the player, the providers and the helpers they share.
 
 ## 📁 Repository layout
 
+The packages live in `packages/`.
+The apps that develop and demonstrate them, a Plone backend and a project for each frontend, install them from there.
+
 ```text
 sc-videos/
-├── backend/                 # Python / Plone backend
-│   ├── src/sc/videos/       # Package source
-│   ├── tests/               # pytest test suite
-│   └── pyproject.toml       # Python project metadata
-├── frontend/                # Volto / React frontend
-│   ├── packages/
-│   │   └── volto-videos/    # Volto add-on source
-│   ├── .storybook/          # Storybook configuration
-│   └── package.json         # Workspace root
-├── devops/                  # Docker Compose, Traefik
+├── packages/
+│   ├── sc-videos/           # sc.videos: the backend add-on, with its tests
+│   ├── volto-videos/        # The Volto add-on
+│   ├── aurora-videos/       # The Plone Aurora add-on
+│   └── videos-core/         # The player, providers, and helpers of both
+├── backend/                 # The Plone backend app: the demo sites
+├── volto/                   # The Volto app, with its Storybook
+├── aurora/                  # The Plone Aurora app, with its Storybook
 ├── docs/                    # Sphinx documentation (this site)
+├── repository.toml          # The packages and apps, for the release
 └── Makefile                 # Top-level commands
 ```
 
 ## 🔄 Data flow
 
-The following diagram shows how data flows through the system when an editor creates a Video content item:
+The following diagram shows how data flows through the system when an editor creates a Video content item in Volto:
 
 ```{mermaid}
 sequenceDiagram
@@ -82,7 +84,8 @@ See the {doc}`/reference/index` section for detailed specifications.
 
 ## 🎨 Frontend components
 
-The frontend is a Volto add-on that registers content type configuration, blocks, and widgets:
+Each frontend has an add-on, Volto's and Plone Aurora's, and both use the player, the providers, and the helpers of `@simplesconsultoria/videos-core`.
+The add-ons register the same blocks and widgets:
 
 - **Two blocks**:
   - **Video Player block**: restricted to Video content; reads `videoUrl` from the parent content and renders an embedded player.
@@ -93,6 +96,7 @@ The frontend is a Volto add-on that registers content type configuration, blocks
   - **VideoInput**: in-block placeholder that opens the object browser filtered to Video content.
 - **VideoPlayer component**: click-to-play player with preview image, YouTube and Vimeo embed support.
 - **EditForm**: in-block edit placeholder that embeds `VideoURLWidget` directly in the block area.
+- **Add and edit forms**, in Plone Aurora only: the forms of `Video` and `Episode` start from the address of the video, as {doc}`/reference/content-type` describes.
 
 ## 🔗 How backend and frontend connect
 
@@ -100,6 +104,7 @@ The two packages communicate through Plone's standard REST API:
 
 1. **Content CRUD**: Volto reads and writes Video content via `plone.restapi`'s standard endpoints. The `VideoURL` field's JSON schema provider tells Volto to render the `VideoURLWidget`.
 2. **Metadata fetching**: the `@video-metadata` service is a custom REST endpoint the frontend calls when an editor clicks the "fetch" button in the `VideoURLWidget`.
+   In Plone Aurora, the browser calls the `/@video-metadata` resource route of the app instead, which calls the service with the credentials of the user.
 3. **Catalog metadata**: the `videoUrl` catalog column is included in search results, allowing the Video block to display the URL without fetching the full content object.
 
 :::{seealso}

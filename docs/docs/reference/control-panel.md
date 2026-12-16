@@ -20,8 +20,9 @@ The Video Settings control panel configures global options for the sc-videos add
 
 | Field | Type | Default | Description |
 |---|---|---|---|
+| `enable_series` | Boolean | `False` | Enables the `VideoSeries` and `Episode` content types: a Series becomes addable anywhere. The example content profile turns it on. |
 | `youtube_api_enabled` | Boolean | `False` | When enabled, sc-videos uses the YouTube Data API v3 for metadata fetching. When disabled, it uses the public oEmbed endpoint (limited data). |
-| `youtube_api_key` | Text | `"default"` | The Google API key for the YouTube Data API v3. Only used when `youtube_api_enabled` is `True`. |
+| `youtube_api_key` | Text | empty | The Google API key for the YouTube Data API v3. Only used when `youtube_api_enabled` is `True`. |
 
 ## 🌐 Accessing via REST API
 
@@ -40,13 +41,14 @@ Accept: application/json
       {
         "id": "default",
         "title": "Default",
-        "fields": ["youtube_api_enabled", "youtube_api_key"]
+        "fields": ["enable_series", "youtube_api_enabled", "youtube_api_key"]
       }
     ]
   },
   "data": {
+    "enable_series": false,
     "youtube_api_enabled": false,
-    "youtube_api_key": "default"
+    "youtube_api_key": null
   }
 }
 ```

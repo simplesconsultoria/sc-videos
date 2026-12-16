@@ -1,15 +1,16 @@
 ---
 myst:
   html_meta:
-    "description": "Reference for Volto widgets. VideoURLWidget, VideoMetadataWidget, VideoInput"
-    "property=og:description": "Reference for Volto widgets. VideoURLWidget, VideoMetadataWidget, VideoInput"
-    "property=og:title": "🔧 Volto widgets"
+    "description": "Reference for the widgets of Volto and Plone Aurora: VideoURLWidget, VideoMetadataWidget, VideoInput"
+    "property=og:description": "Reference for the widgets of Volto and Plone Aurora: VideoURLWidget, VideoMetadataWidget, VideoInput"
+    "property=og:title": "🔧 Widgets"
     "keywords": "Plone, Volto, widgets, VideoURLWidget, VideoInput, sc-videos"
 ---
 
-# 🔧 Volto widgets
+# 🔧 Widgets
 
-sc-videos registers several Volto widgets for editing and displaying video-related fields.
+sc-videos registers widgets for editing and displaying video-related fields, in Volto and in Plone Aurora.
+This page describes them in Volto, then {ref}`what differs in Plone Aurora <widgets-aurora-label>`.
 
 ## ✏️ VideoURLWidget (edit)
 
@@ -122,6 +123,16 @@ Used by the Video block when no video is selected.
 4. The hosting block's `dataAdapter` is responsible for committing the selection to block data.
 
 Wrapped with the `withObjectBrowser` HOC so it manages its own object browser popup state.
+
+(widgets-aurora-label)=
+
+## 🌅 In Plone Aurora
+
+`@simplesconsultoria/aurora-videos` registers the `VideoURL` and `VideoMetadata` widgets with the same names, for the same fields.
+
+-   `VideoURL` fetches the metadata through the `/@video-metadata` resource route of the app, which calls the REST service with the credentials of the user.
+-   In the add and edit forms of `Video` and `Episode`, removing the address in `VideoURL` takes the form back to its address step, as {doc}`content-type` describes.
+-   `VideoInput` has no counterpart: the Video block shows its own placeholder, with the object browser of Plone Aurora.
 
 :::{seealso}
 - {doc}`blocks`. How these widgets are used within the blocks.

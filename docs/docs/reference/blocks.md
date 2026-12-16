@@ -1,15 +1,16 @@
 ---
 myst:
   html_meta:
-    "description": "Reference for the Volto blocks. Video Player block and Video block"
-    "property=og:description": "Reference for the Volto blocks. Video Player block and Video block"
-    "property=og:title": "🧱 Volto blocks"
+    "description": "Reference for the blocks of Volto and Plone Aurora: Video Player block and Video block"
+    "property=og:description": "Reference for the blocks of Volto and Plone Aurora: Video Player block and Video block"
+    "property=og:title": "🧱 Blocks"
     "keywords": "Plone, Volto, blocks, Video Player, Video block, sc-videos"
 ---
 
-# 🧱 Volto blocks
+# 🧱 Blocks
 
-sc-videos registers two Volto blocks.
+sc-videos registers two blocks, in Volto and in Plone Aurora.
+This page describes them in Volto, then {ref}`what differs in Plone Aurora <blocks-aurora-label>`.
 They serve different purposes and appear in different contexts.
 
 ## 🎬 Video Player block
@@ -125,6 +126,20 @@ Both blocks share a `videoSchemaEnhancer` that adds the alignment schema to the 
 The available alignment options are: `left`, `right`, `center`, `wide`, `full`.
 
 The `defaultStylingSchema` from `@kitconcept/volto-light-theme` is also composed in, providing theme selection support.
+
+(blocks-aurora-label)=
+
+## 🌅 In Plone Aurora
+
+`@simplesconsultoria/aurora-videos` registers both blocks with the same ids, `playerBlock` and `video`.
+In the Plate document of a page, each is a `ploneBlock` node with the block's `@type`.
+
+Their settings differ from Volto's in these ways:
+
+-   Both blocks have a {guilabel}`Block width` setting, `blockWidth`, the width of the block on the page.
+-   The Video block picks its Video with the object browser of Plone Aurora, which lists only `Video` and `Episode` items.
+    It reads the address and the preview image of the selected item through the `/@video-item` resource route of the app.
+-   A new Video or Episode starts with a document that has the Video Player block, as {doc}`content-type` shows.
 
 :::{seealso}
 - {doc}`widgets`. The widgets used by these blocks (VideoURLWidget, VideoInput).

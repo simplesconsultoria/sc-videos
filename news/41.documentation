@@ -1,0 +1,1 @@
+The README describes the `packages/`, `volto/` and `aurora/` layout, starts the frontends with `make volto-start` and `make aurora-start`, and lists the Plone Aurora add-on; the installation guides add the add-ons from npm with a version, instead of `workspace:*`. @ericof
