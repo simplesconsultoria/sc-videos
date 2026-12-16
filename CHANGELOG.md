@@ -7,6 +7,76 @@
 -->
 
 <!-- towncrier release notes start -->
+## 1.0.0b2 (2026-12-16)
+
+### sc.videos
+
+No significant changes.
+
+### @simplesconsultoria/volto-videos
+
+
+#### Internal
+
+- The only story of the video metadata view widget is named after it, so the Storybook lists it without a `Default` entry. @Humanaice 
+
+
+#### Documentation
+
+- Added a README for the Volto add-on, which its npm page shows, instead of the repository's README. @ericof [#40](https://github.com/simplesconsultoria/sc-videos/issues/40)
+- The README links to the new installation guides of the Volto add-on and of the backend add-on. @ericof [#51](https://github.com/simplesconsultoria/sc-videos/issues/51)
+
+### @simplesconsultoria/aurora-videos
+
+
+#### Feature
+
+- Adding a `Video` or an `Episode` starts with a single field for the address of the video and a button that fetches its metadata; the default add form then opens with the title, description, subjects and details of the video filled in. In the edit form, removing the address goes back to that field, and the new video's metadata replaces the old one's values, keeping what the editor wrote. Requires `@plone/cmsui` 1.0.0-alpha.25 or later. @ericof [#49](https://github.com/simplesconsultoria/sc-videos/issues/49)
+- A new `Video` or `Episode` starts with the title, the Video Player block and an empty paragraph, as in Volto, from `config.blocks.initialBlocks`, which Plone Aurora 1.0.0-alpha.35 and later read. @Humanaice 
+- Added icons: the video and video player blocks show a video and a play icon in the editor's block menu, the `Video` and `Episode` types a video icon and `VideoSeries` a list icon in the toolbar's Add menu, the contents view and the object browser, and the video control panel a video icon in the site setup. @Humanaice 
+
+
+#### Internal
+
+- Added the `aurora-addon` keyword to the package, so that the Aurora listing finds it. @ericof 
+- Named the first stories of the video blocks after their video, `YouTube`, instead of `Default`, and spelled `YouTube` and `URL` as such in the story names. @Humanaice 
+
+
+#### Documentation
+
+- The README registers the add-on in `registry.config.ts` as the Plone Aurora app of the repository does, names its requirements, and links to the new installation guides. @ericof [#51](https://github.com/simplesconsultoria/sc-videos/issues/51)
+
+### @simplesconsultoria/videos-core
+
+
+#### Internal
+
+- Spelled `YouTube`, `URL` and `4:3` as such in the names of the player's stories. @Humanaice
+
+### Repository
+
+
+#### Bugfix
+
+- Fixed the release workflow, which could not pack `@simplesconsultoria/volto-videos` and `@simplesconsultoria/aurora-videos`: it now packs them from the workspace of the app that installs them, where their `catalog:` versions resolve. @ericof 
+
+
+#### Internal
+
+- The release no longer copies the repository's README into `@simplesconsultoria/volto-videos`, which now has its own. @ericof [#40](https://github.com/simplesconsultoria/sc-videos/issues/40)
+- The release workflow publishes the packages that `repository.toml` marks with `mode = "trusted"`, read with `repoplone packages`, so a new package needs no change to it. A Python package is built by the reusable workflow `release-build-python.yml`; a Node package is packed and published by `release-npm.yml`, one at a time, after the packages of the release it depends on. `repository.toml` uses the `[package.publishing]` table of repoplone 2.0.0a3 instead of `publish = false`. @ericof [#43](https://github.com/simplesconsultoria/sc-videos/issues/43)
+- Upgraded the Aurora app to Plone Aurora 1.0.0-alpha.38. @ericof [#49](https://github.com/simplesconsultoria/sc-videos/issues/49)
+- The documentation builds with the virtual environment at the root of the repository: its requirements are the `docs` extra of the backend app, which `make install` in `docs/` installs outside of mxdev, under the same Plone constraints. `docs/pyproject.toml` and its lock file are gone. @ericof [#50](https://github.com/simplesconsultoria/sc-videos/issues/50)
+- Updated `repository.toml` to the repoplone 2.0.0a4 format: `components` became `apps`, and the repository and its packages have listing metadata. @ericof 
+- Upgraded the Aurora app to Plone Aurora 1.0.0-alpha.36, and gave its Storybook the logo and colors of the Volto app's. @Humanaice 
+
+
+#### Documentation
+
+- The README describes the `packages/`, `volto/` and `aurora/` layout, starts the frontends with `make volto-start` and `make aurora-start`, and lists the Plone Aurora add-on; the installation guides add the add-ons from npm with a version, instead of `workspace:*`. @ericof [#41](https://github.com/simplesconsultoria/sc-videos/issues/41)
+- Documented the add and edit forms of Video and Episode in Plone Aurora, which start from the address of the video. @ericof [#49](https://github.com/simplesconsultoria/sc-videos/issues/49)
+- Rewrote the documentation for both frontends: the home page lets the reader choose Volto or Plone Aurora, every section index is a set of cards, the installation is one guide for the backend add-on and one per frontend, and the tutorials have synchronized Volto and Plone Aurora tabs. Screenshots of both frontends come from `make docs-screenshots`, which captures the demo sites without changing them. The Plone logo and favicon replace the placeholder ones, and the old installation tutorial redirects to the backend guide. @ericof [#51](https://github.com/simplesconsultoria/sc-videos/issues/51)
+- Documented the blocks that a new Video starts with in Plone Aurora. @Humanaice
 ## 1.0.0b1 (2026-12-04)
 
 ### sc.videos

@@ -8,6 +8,13 @@
 
 <!-- towncrier release notes start -->
 
+## 1.0.0-beta.2 (2026-12-16)
+
+
+### Internal
+
+- Spelled `YouTube`, `URL` and `4:3` as such in the names of the player's stories. @Humanaice 
+
 ## 1.0.0-beta.1 (2026-12-04)
 
 

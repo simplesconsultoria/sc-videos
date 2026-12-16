@@ -8,6 +8,26 @@
 
 <!-- towncrier release notes start -->
 
+## 1.0.0-beta.2 (2026-12-16)
+
+
+### Feature
+
+- Adding a `Video` or an `Episode` starts with a single field for the address of the video and a button that fetches its metadata; the default add form then opens with the title, description, subjects and details of the video filled in. In the edit form, removing the address goes back to that field, and the new video's metadata replaces the old one's values, keeping what the editor wrote. Requires `@plone/cmsui` 1.0.0-alpha.25 or later. @ericof [#49](https://github.com/simplesconsultoria/sc-videos/issues/49)
+- A new `Video` or `Episode` starts with the title, the Video Player block and an empty paragraph, as in Volto, from `config.blocks.initialBlocks`, which Plone Aurora 1.0.0-alpha.35 and later read. @Humanaice 
+- Added icons: the video and video player blocks show a video and a play icon in the editor's block menu, the `Video` and `Episode` types a video icon and `VideoSeries` a list icon in the toolbar's Add menu, the contents view and the object browser, and the video control panel a video icon in the site setup. @Humanaice 
+
+
+### Internal
+
+- Added the `aurora-addon` keyword to the package, so that the Aurora listing finds it. @ericof 
+- Named the first stories of the video blocks after their video, `YouTube`, instead of `Default`, and spelled `YouTube` and `URL` as such in the story names. @Humanaice 
+
+
+### Documentation
+
+- The README registers the add-on in `registry.config.ts` as the Plone Aurora app of the repository does, names its requirements, and links to the new installation guides. @ericof [#51](https://github.com/simplesconsultoria/sc-videos/issues/51)
+
 ## 1.0.0-beta.1 (2026-12-04)
 
 

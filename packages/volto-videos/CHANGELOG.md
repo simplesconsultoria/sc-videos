@@ -8,6 +8,19 @@
 
 <!-- towncrier release notes start -->
 
+## 1.0.0-beta.2 (2026-12-16)
+
+
+### Internal
+
+- The only story of the video metadata view widget is named after it, so the Storybook lists it without a `Default` entry. @Humanaice 
+
+
+### Documentation
+
+- Added a README for the Volto add-on, which its npm page shows, instead of the repository's README. @ericof [#40](https://github.com/simplesconsultoria/sc-videos/issues/40)
+- The README links to the new installation guides of the Volto add-on and of the backend add-on. @ericof [#51](https://github.com/simplesconsultoria/sc-videos/issues/51)
+
 ## 1.0.0-beta.1 (2026-12-04)
 
 
