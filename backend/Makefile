@@ -104,6 +104,13 @@ sync: $(VENV_FOLDER) ## Sync project dependencies
 	@echo "$(GREEN)==> Sync project dependencies$(RESET)"
 	@uv pip install -r requirements-mxdev.txt
 
+# The docs extra stays out of mxdev: on Plone 6.1, the constraints pin a
+# markdown-it-py that no myst-parser accepts.
+.PHONY: install-docs
+install-docs: $(VENV_FOLDER) ## Install what ../docs needs to build, in the same virtual environment
+	@echo "$(GREEN)==> Install the documentation requirements$(RESET)"
+	@uv pip install -c constraints-mxdev.txt -e '.[docs]'
+
 instance/etc/zope.ini instance/etc/zope.conf: instance.yaml ## Create instance configuration
 	@echo "$(GREEN)==> Create instance configuration$(RESET)"
 	@uvx cookiecutter -f --no-input -c 3.1.0 --config-file instance.yaml gh:plone/cookiecutter-zope-instance

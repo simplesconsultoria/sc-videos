@@ -81,7 +81,7 @@ class DailymotionMetadataProvider(MetadataProvider):
 ```
 
 That's it for the backend.
-The URL will now be recognized by `resolve_url()`, the vocabulary will include "dailymotion", and the `@video-metadata` service will fetch Dailymotion metadata.
+The URL will now be recognized by `resolve_url()`, the vocabulary will include `dailymotion`, and the `@video-metadata` service will fetch Dailymotion metadata.
 
 ## 🎨 Frontend: Register the provider
 

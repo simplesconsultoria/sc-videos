@@ -42,6 +42,31 @@ test = [
     "pytest-cov",
     "pytest-plone>=1.1.0",
 ]
+# The documentation in ../docs builds with the virtual environment of this app
+docs = [
+    "graphviz",
+    "linkify-it-py",
+    "myst-parser",
+    "plone-sphinx-theme>=1.4.1",
+    # required by sphinxcontrib.httpexample, remove when it migrates to
+    # importlib. See https://github.com/collective/sphinxcontrib-httpexample/issues/106
+    "setuptools",
+    "sphinx-autobuild",
+    "sphinx-copybutton",
+    "sphinx-design",
+    "sphinx-examples",
+    "sphinx-notfound-page",
+    "sphinx-reredirects",
+    "sphinx-sitemap",
+    "sphinx-tippy",
+    "sphinxcontrib-httpdomain",
+    "sphinxcontrib-httpexample",
+    "sphinxcontrib-mermaid",
+    "sphinxcontrib-video",
+    "sphinxcontrib-youtube",
+    "sphinxext-opengraph",
+    "vale",
+]
 
 [project.urls]
 Homepage = "https://github.com/simplesconsultoria/sc-videos"

@@ -1,0 +1,1 @@
+The documentation builds with the virtual environment at the root of the repository: its requirements are the `docs` extra of the backend app, which `make install` in `docs/` installs outside of mxdev, under the same Plone constraints. `docs/pyproject.toml` and its lock file are gone. @ericof
