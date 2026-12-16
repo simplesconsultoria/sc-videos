@@ -10,6 +10,7 @@ myst:
 # 🧩 Use the Video block in a Grid
 
 The **Video block** is registered as an allowed block inside Volto's Grid block, so you can place videos alongside other content in multi-column layouts.
+This guide is for sites with Volto.
 
 ## 1️⃣ Add a Grid block
 

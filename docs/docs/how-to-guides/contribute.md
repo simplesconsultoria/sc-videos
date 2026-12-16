@@ -1,148 +1,152 @@
 ---
 myst:
   html_meta:
-    "description": "How to contribute to sc-videos. development setup, testing, pull requests"
-    "property=og:description": "How to contribute to sc-videos. development setup, testing, pull requests"
-    "property=og:title": "🤝 Contribute to sc-videos"
+    "description": "How to contribute to Video Support for Plone: development setup, tests, news fragments, and pull requests."
+    "property=og:description": "How to contribute to Video Support for Plone: development setup, tests, news fragments, and pull requests."
+    "property=og:title": "Contribute to Video Support for Plone"
     "keywords": "Plone, contribute, development, testing, sc-videos"
 ---
 
-# 🤝 Contribute to sc-videos
+# 🤝 Contribute to Video Support for Plone
 
 This guide covers the development workflow for contributors.
+{doc}`/concepts/architecture` describes the packages and the apps of the repository.
+
+(contribute-setup-label)=
 
 ## 🔧 Development setup
 
 ### Prerequisites
 
-- Python 3.12+
-- Node.js 20+
-- pnpm 10+
-- Docker and Docker Compose (for the backend stack)
-- `make` available on your system
+-   [uv](https://docs.astral.sh/uv/), for Python.
+-   Node.js and pnpm, for the frontends.
+-   GNU Make, and [jq](https://jqlang.org/).
+-   Docker, optional, to run the stack in containers.
 
 ### Clone and install
 
-```console
+```shell
 git clone git@github.com:simplesconsultoria/sc-videos.git
 cd sc-videos
 make install
 ```
 
-This installs both the backend and frontend dependencies.
+`make install` installs the backend app, `backend/`, and both frontend apps, `volto/` and `aurora/`.
+Each app installs the packages of `packages/` from the repository.
 
-### Start the development servers
+### Start the servers
 
-```console
-make start
+Create the demo sites, `volto` and `aurora`, with their example content, then start the backend.
+
+```shell
+make backend-create-site
+make backend-start
 ```
 
-This starts:
-- The Plone backend on `http://localhost:8080`
-- The Volto frontend on `http://localhost:3000`
+In another terminal, start the frontend you work on.
 
-## 🧪 Testing
+```shell
+make volto-start    # Volto, at http://localhost:3000
+make aurora-start   # Plone Aurora, at http://localhost:3100
+```
 
-### Run all tests
+(contribute-test-label)=
 
-```console
+## 🧪 Test
+
+```shell
 make test
 ```
 
-### Backend tests only
+`make test` runs the tests of the backend and of both frontends.
+Run the tests of one app with `make backend-test`, `make volto-test`, or `make aurora-test`.
 
-```console
-cd backend
-make test
-```
+-   The backend uses pytest.
+    The tests of the add-on live in `packages/sc-videos/tests/`, and the tests of the demo in `backend/tests/`.
+-   The frontends use `vitest`.
+    The tests live next to the source code, as `*.test.ts` and `*.test.tsx` files.
 
-The backend uses pytest.
-Tests live under `backend/tests/`.
+### Lint and format
 
-### Frontend tests only
-
-```console
-cd frontend
-make test
-```
-
-The frontend uses vitest.
-Tests live alongside the source code as `*.test.ts` files.
-
-### Linting
-
-```console
+```shell
 make lint
-```
-
-This runs:
-- **Backend**: `ruff` (linting + formatting check)
-- **Frontend**: `eslint`, `prettier`, `stylelint`
-
-### Formatting
-
-```console
 make format
 ```
 
-Applies automatic fixes for both backend and frontend.
+`make lint` checks the backend with Ruff, and the frontends with ESLint, Prettier, and `stylelint`.
+`make format` applies the automatic fixes.
+
+(contribute-storybook-label)=
 
 ## 📖 Storybook
 
-Run the Storybook development server:
-
-```console
-cd frontend
+```shell
 make storybook-start
 ```
 
-Opens on `http://localhost:6006`.
+It starts the Storybooks of both apps, and opens the one of the Plone Aurora app at `http://localhost:6106`, which shows the stories of the Volto app too.
+`make storybook-build` builds them, and `make storybook-test` tests every story of the build.
 
-Build a static Storybook:
+(contribute-docs-label)=
 
-```console
-cd frontend
-make storybook-build
+## 📚 Documentation
+
+```shell
+make docs-install
+make docs-livehtml
 ```
+
+The documentation builds with the virtual environment of the backend app.
+`make docs-livehtml` serves it at `http://localhost:8050`, and rebuilds it on changes.
+`make docs-vale` checks its style.
+
+The screenshots in `docs/docs/_static/screenshots/` come from `make docs-screenshots`, never from a manual capture.
+It needs the backend, Volto, and Plone Aurora running with the demo sites, and changes nothing on them.
+A new screenshot is a new step of `docs/scripts/capture_screenshots.py`.
+
+(contribute-changelog-label)=
 
 ## 📝 Changelog
 
-sc-videos uses [towncrier](https://towncrier.readthedocs.io/) for changelog management.
-Both backend and frontend have their own `news/` directories.
+The repository uses [towncrier](https://towncrier.readthedocs.io/) for its change logs.
+Each package in `packages/` has its own `news/` folder, and the repository has one at its root, for the apps, the documentation, and the tooling.
 
-When you make a change, create a news fragment:
+When you make a change, add a news fragment to the folder of what you changed.
 
-```console
-# For changes tracked by a GitHub issue:
-echo "Added support for Dailymotion videos." > backend/news/42.feature
+```shell
+# For a change tracked by a GitHub issue:
+echo "Added support for Dailymotion videos." > packages/sc-videos/news/42.feature
 
-# For changes without an issue:
-echo "Fixed metadata preview alignment." > frontend/packages/volto-videos/news/+1.bugfix
+# For a change without an issue:
+echo "Fixed the alignment of the metadata preview." > packages/volto-videos/news/+preview.bugfix
 ```
 
-Fragment types: `feature`, `bugfix`, `breaking`, `internal`, `documentation`, `tests`.
+The fragment types are `breaking`, `feature`, `bugfix`, `internal`, and `documentation`.
 
-:::{note}
-Unnumbered fragments must be prefixed with `+` (for example, `+1.feature`, not `1.feature`).
-:::
+```{note}
+A fragment without an issue starts with `+`, for example `+preview.bugfix`.
+```
+
+(contribute-branches-label)=
 
 ## 🌿 Branch naming
 
-Feature branches that address a GitHub issue must start with `issue-`:
+Feature branches that address a GitHub issue are named after it:
 
 ```text
 issue-42
-issue-42-add-dailymotion-support
 ```
+
+(contribute-pull-requests-label)=
 
 ## 📤 Pull requests
 
-1. Create your branch from `main`.
-2. Make your changes, add tests, add a news fragment.
-3. Run `make test` and `make lint` to verify.
-4. Push and open a pull request against `main`.
+1.  Create your branch from `main`.
+1.  Make your changes, add tests, and add a news fragment.
+1.  Run `make test` and `make lint`.
+1.  Push, and open a pull request against `main`.
 
-:::{seealso}
-- {doc}`/concepts/architecture`. Repository structure and component overview.
-- {doc}`/how-to-guides/add-a-video-provider`. Example of a substantial contribution.
-:::
+```{seealso}
+-   {doc}`/concepts/architecture`: the structure of the repository.
+-   {doc}`/how-to-guides/add-a-video-provider`: an example of a substantial contribution.
+```

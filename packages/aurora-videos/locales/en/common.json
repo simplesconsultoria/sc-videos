@@ -17,6 +17,10 @@
     "loadVideoError": "Could not load the selected video.",
     "noVideoUrlError": "The selected item does not have a video URL. Pick a Video or Episode item.",
     "editBlockSettings": "Edit video block settings",
-    "editPlayerSettings": "Edit video player settings"
+    "editPlayerSettings": "Edit video player settings",
+    "newItem": "New {{type}}",
+    "changeVideo": "Change the video of {{title}}",
+    "urlStepHelp": "Paste the address of a YouTube or Vimeo video. Its title, description and other details fill in the form.",
+    "cancel": "Cancel"
   }
 }

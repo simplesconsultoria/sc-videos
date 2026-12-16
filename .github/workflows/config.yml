@@ -106,8 +106,12 @@ jobs:
               - 'repository.toml'
             devops:
               - 'devops/**'
+            # The docs build with the backend app's environment and read the
+            # version of the add-on.
             docs:
               - 'docs/**'
+              - 'backend/**'
+              - 'packages/sc-videos/**'
               - '.github/workflows/docs.yml'
               - '.github/workflows/docs-build.yml'
             deploy-docs:

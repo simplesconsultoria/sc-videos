@@ -350,6 +350,14 @@ storybook-test: ## Test every story of both Storybooks, built in .storybook-buil
 # Documentation
 ############################################
 
+.PHONY: docs-install
+docs-install: ## Install the documentation's requirements, in the backend's virtual environment
+	@make -C ./docs install
+
+.PHONY: docs-screenshots
+docs-screenshots: ## Capture the documentation's screenshots; needs the backend, Volto and Aurora running
+	uv run --script docs/scripts/capture_screenshots.py
+
 .PHONY: docs-html
 docs-html: ## Build HTML documentation
 	@make -C ./docs html

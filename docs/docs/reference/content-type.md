@@ -88,6 +88,32 @@ An Episode starts with the same document.
 Plone Aurora 1.0.0-alpha.35 or later reads it.
 A default of the `blocks` field in the content type's schema, with a `main` region, takes precedence over it.
 
+## 📝 Add and edit forms in Plone Aurora
+
+In Plone Aurora, `@simplesconsultoria/aurora-videos` replaces the add and edit forms of Video and Episode, in `config/forms.ts`.
+It needs `@plone/cmsui` 1.0.0-alpha.25 or later.
+
+Adding a Video or an Episode starts with a single field for the address of the video, and a {guilabel}`Fetch metadata` button.
+The button asks the `@video-metadata` service for the video's metadata.
+When it comes back, the default add form opens, with these fields filled in:
+
+| Field | From the metadata |
+|---|---|
+| `videoUrl` | The address the editor entered. |
+| `title` | The video's title. It goes into the document's title too. |
+| `description` | The video's description, shortened as {doc}`configuration` describes. |
+| `subjects` | The video's tags. |
+| `duration`, `channel`, `video_id`, `service`, `_metadata` | The video's details. |
+
+The edit form is the default one.
+When the editor removes the address of the video, with {guilabel}`Clear` or by deleting it, the form goes back to the address field.
+The metadata of the new video then replaces the video's details.
+It replaces the title, the description and the subjects only when they're empty, or still hold the previous video's values: what the editor wrote stays.
+The other changes the editor made in the form stay too.
+{guilabel}`Cancel` goes back to the form with the previous video.
+
+An item without a video address opens its edit form at the address field.
+
 ## 🔐 Permissions
 
 | Permission | Title | Default roles |

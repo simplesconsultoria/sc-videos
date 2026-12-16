@@ -22,9 +22,10 @@ A site installs the backend and the add-on of its frontend, Volto or Plone Auror
 - 📄 **Video content type** — a Dexterity container for external videos with automatic metadata fetching, preview images, and categorization.
 - 🔌 **Extensible provider system** — YouTube (API + public oEmbed) and Vimeo out of the box; add your own with a single named utility.
 - 🌐 **`@video-metadata` REST API** — paste a URL, get structured metadata (title, description, duration, thumbnail, channel, tags).
-- 🧱 **Two Volto blocks**:
+- 🧱 **Two blocks, in Volto and in Plone Aurora**:
   - **Video Player block** — for Video content pages; embeds the player with an in-block URL entry form.
   - **Video block** — for any page; pick an existing Video from the site via the object browser.
+- 🌅 **Plone Aurora forms** — adding a Video or an Episode starts with the address of the video, and the metadata fills in the default add form.
 - 🎨 **Themeable player** — click-to-play with preview images, CSS custom properties for easy restyling.
 - 📖 **Storybook** — interactive component demos for all widgets and blocks.
 
@@ -32,7 +33,9 @@ A site installs the backend and the add-on of its frontend, Volto or Plone Auror
 
 Full documentation is available at **[simplesconsultoria.github.io/sc-videos](https://simplesconsultoria.github.io/sc-videos/)**.
 
-- [📦 Installation tutorial](https://simplesconsultoria.github.io/sc-videos/tutorials/install.html)
+- [🐍 Install the backend add-on](https://simplesconsultoria.github.io/sc-videos/how-to-guides/install-backend.html)
+- [🌋 Install the add-on in a Volto project](https://simplesconsultoria.github.io/sc-videos/how-to-guides/install-volto.html)
+- [🌅 Install the add-on in a Plone Aurora project](https://simplesconsultoria.github.io/sc-videos/how-to-guides/install-aurora.html)
 - [🎬 Create your first Video](https://simplesconsultoria.github.io/sc-videos/tutorials/create-a-video.html)
 - [🔑 Configure YouTube API](https://simplesconsultoria.github.io/sc-videos/how-to-guides/configure-youtube-api.html)
 - [🔌 Add a new video provider](https://simplesconsultoria.github.io/sc-videos/how-to-guides/add-a-video-provider.html)
@@ -63,13 +66,16 @@ make backend-create-site
 make backend-start
 ```
 
-In a new terminal:
+`make backend-create-site` creates two demo sites with example content: `volto` and `aurora`, one for each frontend.
+
+In a new terminal, start a frontend:
 
 ```shell
-make frontend-start
+make volto-start    # Volto, at http://localhost:3000/
+make aurora-start   # Plone Aurora, at http://localhost:3100/
 ```
 
-Your Plone site is live at http://localhost:3000/ 🎉
+Your Plone site is live 🎉
 
 ### Storybook 📖
 
@@ -84,9 +90,14 @@ It starts the Storybooks of both apps, and opens the Aurora app's at http://loca
 
 ```text
 sc-videos/
-├── backend/      # Python / Plone backend (sc.videos)
-├── frontend/     # Volto / React frontend (@simplesconsultoria/volto-videos)
-├── devops/       # Docker Compose, Traefik
+├── packages/
+│   ├── sc-videos/       # sc.videos: the backend add-on
+│   ├── volto-videos/    # @simplesconsultoria/volto-videos
+│   ├── aurora-videos/   # @simplesconsultoria/aurora-videos
+│   └── videos-core/     # @simplesconsultoria/videos-core
+├── backend/      # Plone backend app, with the demo sites
+├── volto/        # Volto app, which installs the Volto add-on
+├── aurora/       # Plone Aurora app, which installs the Aurora add-on
 └── docs/         # Sphinx documentation
 ```
 
@@ -97,6 +108,7 @@ make format    # Auto-fix formatting (backend + frontend)
 make lint      # Check code quality (backend + frontend)
 make test      # Run all tests (backend + frontend)
 make i18n      # Generate translation files
+make docs-livehtml  # Build the documentation, and serve it at http://localhost:8050
 ```
 
 ## 🙏 Credits

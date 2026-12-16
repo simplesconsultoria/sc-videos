@@ -10,6 +10,12 @@ It's generated using the `documentation_starter` template from [Cookieplone](htt
 ## Prerequisites
 
 -   [uv](https://docs.astral.sh/uv/) is the recommended tool for managing Python versions and project dependencies.
+-   GNU Make and [jq](https://jqlang.org/), as for the rest of the repository.
+
+The documentation has no virtual environment of its own.
+It builds with `.venv`, at the root of the repository, which the backend app in `../backend` installs, with the `docs` extra of `../backend/pyproject.toml`.
+`conf.py` reads the version of `sc.videos` from it.
+`make install` creates the environment, or adds the documentation requirements to it.
 
 To install uv, use the following command, or visit the [uv installation page](https://docs.astral.sh/uv/getting-started/installation/) for alternative methods.
 
@@ -45,8 +51,8 @@ You should pay attention to errors and warnings, and suggestions may get noisy.
 make vale
 ```
 
-To delete the `docs` build directory and Python virtual environment, and reinitialize Python virtual environment, issue the following command.
-This is useful to force reinstall dependencies and purge cached files in Sphinx builds.
+To delete the `docs` build directory and install the documentation requirements again, issue the following command.
+This is useful to purge cached files in Sphinx builds.
 
 ```shell
 make init
@@ -71,22 +77,14 @@ The following sections describe customization not addressed in `docs/conf.py`.
 
 ### Manage dependencies
 
-You can configure which dependencies or requirements you want to use in your documentation using uv.
-Requirements are stored in the `dev` dependency group in the `pyproject.toml` file.
-
-To add a requirement, use the following command.
+The requirements of the documentation are the `docs` extra in `../backend/pyproject.toml`.
+To add or remove one, edit that list, then install it with the following command.
 
 ```shell
-uv add --dev my-requirement
+make install
 ```
 
-To remove a requirement, use the following command.
-
-```shell
-uv remove --dev my-requirement
-```
-
-See also uv's documentation [Development dependencies](https://docs.astral.sh/uv/concepts/projects/dependencies/#development-dependencies).
+The backend installs the extra outside of mxdev, under the same Plone constraints: on Plone 6.1, the constraints pin a `markdown-it-py` that no `myst-parser` accepts, so the extra can't be part of `backend/mx.ini`.
 
 After installing a dependency, you might need to add it to your documentation's configuration file, `conf.py`, under the `extensions` key.
 
@@ -102,7 +100,7 @@ If you rename `logo.svg`, you must update `conf.py`, under the `html_logo`, `ogp
 ## Publishing
 
 Documentation and Storybook are published to **GitHub Pages** via the CI pipeline.
-Every push to `main` that touches `docs/` or `frontend/` rebuilds and deploys the combined site at:
+Every push to `main` that touches `docs/`, `volto/`, `aurora/` or the JavaScript packages in `packages/` rebuilds and deploys the combined site at:
 
 - **Docs**: [simplesconsultoria.github.io/sc-videos](https://simplesconsultoria.github.io/sc-videos/)
 - **Storybook**: [simplesconsultoria.github.io/sc-videos/storybook](https://simplesconsultoria.github.io/sc-videos/storybook/)

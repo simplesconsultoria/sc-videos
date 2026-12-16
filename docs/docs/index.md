@@ -1,166 +1,148 @@
 ---
 myst:
   html_meta:
-    "description": "sc-videos: A Plone add-on providing a Video content type with YouTube and Vimeo support"
-    "property=og:description": "sc-videos: A Plone add-on providing a Video content type with YouTube and Vimeo support"
+    "description": "Video Support for Plone adds video content types, blocks, and a metadata service for YouTube and Vimeo to Plone sites with Volto or Plone Aurora."
+    "property=og:description": "Video Support for Plone adds video content types, blocks, and a metadata service for YouTube and Vimeo to Plone sites with Volto or Plone Aurora."
     "property=og:title": "Video Support for Plone"
-    "keywords": "Plone, Volto, video, YouTube, Vimeo, content type, add-on, sc-videos"
+    "keywords": "Plone, Volto, Plone Aurora, video, YouTube, Vimeo, content type, add-on, sc.videos"
 ---
 
 # 🎬 Video Support for Plone
 
-**sc-videos** is a monorepo Plone add-on that brings first-class video support to your Plone 6.1+ site.
-It ships two packages, a backend Python add-on (`sc.videos`) and a frontend Volto add-on (`@simplesconsultoria/volto-videos`), that are always released and installed together.
+Video Support for Plone adds videos from YouTube and Vimeo to Plone sites.
+Editors paste the address of a video, and the add-on fills in its title, description, duration, channel, and tags.
 
-## ✨ Key features
-
-- 📄 **Video content type**: a dedicated Dexterity container for external videos, with automatic metadata fetching, preview images, and categorization.
-- 🔌 **Extensible provider system**: YouTube (API + public oEmbed) and Vimeo supported out of the box; add your own with a single named utility.
-- 🌐 **`@video-metadata` REST API**: paste a URL, get structured metadata (title, description, duration, thumbnail, channel, tags).
-- 🧱 **Two Volto blocks**:
-  - **Video Player block**: for Video content pages; embeds the player with an in-block URL entry form.
-  - **Video block**: for any page; pick an existing Video from the site via the object browser.
-- 🎨 **Themeable player**: click-to-play with preview images, CSS custom properties for easy restyling.
-- 📖 **Storybook coverage**: interactive component demos published alongside this documentation.
-
-## 🚀 Quick start
-
-Install both packages in your Plone project:
-
-### Backend
-
-Add `sc.videos` to your project's policy package's `project.toml` :
-
-```toml
-[project]
-dependencies = [
-    "Products.CMFPlone",
-    "sc.videos",
+```{image} /_static/screenshots/volto-video-view.png
+:alt: A Video in Volto, with its title, its description, and the player showing the preview image of the video.
 ```
 
-To make this package available to a Plone installation, you need to load its ZCML configuration.
+With the add-on, you can:
 
-If your project has a Python package with custom code, add the following line to your package’s `dependencies.zcml` or `configure.zcml`:
+-   📄 Add videos to the site as content, with the `Video` type, and group them in series of episodes, with the `VideoSeries` and `Episode` types.
+-   🌐 Read the details of a video from its address, through the `@video-metadata` REST service.
+-   🧱 Show a video on its own page, with the Video Player block, and embed it in any other page, with the Video block.
+-   ▶️ Play videos on click, after a preview image, so the page loads no player until the visitor asks for it.
+-   🎨 Restyle the player with CSS custom properties.
+-   🔌 Support another video service, by registering a provider.
 
-```xml
-   <include package="sc.videos" />
-```
+(index-frontend-label)=
 
-### Frontend
+## 🧭 Choose your frontend
 
-Add the Volto add-on to your policy package's `package.json`:
+A Plone site runs one frontend: Volto or Plone Aurora.
+Video Support for Plone has an add-on for each.
+Install the backend add-on, `sc.videos`, and the add-on of the frontend your site runs.
 
-```json
-{
-  "dependencies": {
-    "@simplesconsultoria/volto-videos": "workspace:*"
-  },
-  "addons": [
-    "@simplesconsultoria/volto-videos"
-  ]
-}
-```
-
-
-### Installation
-
-Run:
-
-```console
-make install
-```
-
-See {doc}`tutorials/install` for the full step-by-step guide.
-
-## 📚 Where to start
-
-:::::{grid} 2
+````{grid} 1 1 2 2
 :gutter: 3
 
-::::{grid-item-card} 🎓 Tutorials
+```{grid-item-card} 🌋 Volto
+:link: how-to-guides/install-volto
+:link-type: doc
+:img-top: /_static/screenshots/volto-add-video.png
+:img-alt: The add form of a Video in Volto, with the Video Player block asking for the address of the video.
+
+Install `@simplesconsultoria/volto-videos`, for sites on Volto 18 or 19.
+```
+
+```{grid-item-card} 🌅 Plone Aurora
+:link: how-to-guides/install-aurora
+:link-type: doc
+:img-top: /_static/screenshots/aurora-add-video.png
+:img-alt: The first step of adding a Video in Plone Aurora, with a single field for the address of the video.
+
+Install `@simplesconsultoria/aurora-videos`, for sites on Plone Aurora 1.0, in alpha.
+```
+````
+
+{doc}`how-to-guides/install-backend` shows how to install the backend add-on, which every site needs.
+
+(index-packages-label)=
+
+## 📦 Packages
+
+The project publishes four packages, released together with the same version.
+
+| Package | What it is | License |
+| --- | --- | --- |
+| `sc.videos` | The backend add-on: content types, behavior, REST service, and providers | GPL version 2 |
+| `@simplesconsultoria/volto-videos` | The add-on for sites with Volto | MIT |
+| `@simplesconsultoria/aurora-videos` | The add-on for sites with Plone Aurora | MIT |
+| `@simplesconsultoria/videos-core` | The player, providers, and helpers, shared by both frontend add-ons | MIT |
+
+The core comes with either frontend add-on.
+You do not install it yourself.
+
+(index-docs-label)=
+
+## 📚 Documentation
+
+````{grid} 1 1 2 2
+:gutter: 3
+
+```{grid-item-card} 🎓 Tutorials
 :link: tutorials/index
 :link-type: doc
 
-Step-by-step lessons to get you up and running: install the add-on, create your first Video, and embed it in a page.
-::::
+Create your first Video, and embed it in a page.
+```
 
-::::{grid-item-card} 📖 How-to guides
+```{grid-item-card} 🛠️ How-to guides
 :link: how-to-guides/index
 :link-type: doc
 
-Goal-oriented recipes for common tasks: configure the YouTube API, add a new video provider, customize the player.
-::::
+Install the add-ons, configure the YouTube API, add a provider, and customize the player.
+```
 
-::::{grid-item-card} 💡 Concepts
-:link: concepts/index
-:link-type: doc
-
-Explanations of the architecture, the metadata pipeline, and how blocks and widgets fit together.
-::::
-
-::::{grid-item-card} 📋 Reference
+```{grid-item-card} 📖 Reference
 :link: reference/index
 :link-type: doc
 
-Technical details: behavior fields, REST API, block schemas, widget props, CSS variables, and configuration.
-::::
+The content types, the REST API, the settings, the blocks, the widgets, and the CSS variables.
+```
 
-:::::
+```{grid-item-card} 💡 Concepts
+:link: concepts/index
+:link-type: doc
+
+How the packages fit together, and how the address of a video becomes its metadata.
+```
+````
+
+(index-links-label)=
 
 ## 🔗 Links
 
-- [GitHub repository](https://github.com/simplesconsultoria/sc-videos)
-- <a href="https://simplesconsultoria.github.io/sc-videos/">Storybook (component demos)</a>
-- [PyPI: sc.videos](https://pypi.org/project/sc.videos/)
-- [npm: `@simplesconsultoria/volto-videos`](https://www.npmjs.com/package/@simplesconsultoria/volto-videos)
-- [npm: `@simplesconsultoria/aurora-videos`](https://www.npmjs.com/package/@simplesconsultoria/aurora-videos)
-- [npm: `@simplesconsultoria/videos-core`](https://www.npmjs.com/package/@simplesconsultoria/videos-core)
+-   [GitHub repository](https://github.com/simplesconsultoria/sc-videos)
+-   [Storybook, with the components of both frontend add-ons](https://simplesconsultoria.github.io/sc-videos/storybook/)
+-   [PyPI: `sc.videos`](https://pypi.org/project/sc.videos/)
+-   [npm: `@simplesconsultoria/volto-videos`](https://www.npmjs.com/package/@simplesconsultoria/volto-videos)
+-   [npm: `@simplesconsultoria/aurora-videos`](https://www.npmjs.com/package/@simplesconsultoria/aurora-videos)
+-   [npm: `@simplesconsultoria/videos-core`](https://www.npmjs.com/package/@simplesconsultoria/videos-core)
 
+(index-credits-label)=
 
 ## 🙏 Credits
 
 The development of this add-on was supported by the following entities:
 
-- [Simples Consultoria](https://www.simplesconsultoria.com.br/)
-- [IFPB - Instituto Federal da Paraíba](https://www.ifpb.edu.br/)
-- [Openlegis](https://www.openlegis.com.br/)
-
+-   [Simples Consultoria](https://www.simplesconsultoria.com.br/)
+-   [IFPB - Instituto Federal da Paraíba](https://www.ifpb.edu.br/)
+-   [Openlegis](https://www.openlegis.com.br/)
 
 ```{toctree}
-:caption: Tutorials
 :maxdepth: 2
 :hidden: true
 
 tutorials/index
-```
-
-```{toctree}
-:caption: How-to guides
-:maxdepth: 2
-:hidden: true
-
 how-to-guides/index
-```
-
-```{toctree}
-:caption: Concepts
-:maxdepth: 2
-:hidden: true
-
+reference/index
 concepts/index
 ```
 
 ```{toctree}
-:caption: Reference
-:maxdepth: 2
-:hidden: true
-
-reference/index
-```
-
-```{toctree}
 :caption: Appendices
-:maxdepth: 2
+:maxdepth: 1
 :hidden: true
 
 glossary
