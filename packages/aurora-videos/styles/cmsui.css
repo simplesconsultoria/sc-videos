@@ -23,6 +23,20 @@
   font-size: 0.875rem;
 }
 
+/* The address step of the add and edit forms of the video types. */
+.aurora-video-url-step {
+  display: flex;
+  justify-content: center;
+  padding: 6rem 1rem 2rem;
+}
+
+/* Two classes: it outweighs `.aurora-video-edit-form`, further down. */
+.aurora-video-url-step .aurora-video-url-step__form {
+  width: min(100%, 42rem);
+  align-items: stretch;
+  text-align: left;
+}
+
 .aurora-video-block__editor {
   position: relative;
 }

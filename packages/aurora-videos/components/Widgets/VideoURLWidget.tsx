@@ -19,6 +19,7 @@ import {
 } from '@simplesconsultoria/videos-core';
 import type { VideoMetadata } from '@simplesconsultoria/videos-core';
 import { fetchVideoMetadata } from '../../helpers/backend';
+import { useVideoFormContext } from '../Forms/VideoFormContext';
 
 export type VideoURLWidgetProps = FormWidgetProps<string> & {
   /** Optional explicit metadata override (used in standalone/embedded tests). */
@@ -47,6 +48,7 @@ export function VideoURLWidget({
   const { t } = useTranslation();
   const form = useOptionalFormContext();
   const { path } = useWidgetContext();
+  const videoForm = useVideoFormContext();
 
   const containerRef = useRef<HTMLDivElement>(null);
   const [localValue, setLocalValue] = useState<string>(value ?? '');
@@ -79,12 +81,19 @@ export function VideoURLWidget({
     [form, onMetadataChange],
   );
 
+  // In the add and edit forms of a video type, removing the address takes the
+  // form back to its address step.
+  const notifyRemoved = () => {
+    if (videoForm && form) videoForm.onVideoUrlRemoved(form.getValues());
+  };
+
   const handleChange = (next: string) => {
     setLocalValue(next);
     setFetchError(null);
     setStatusMessage('');
     setMetadata(undefined);
     onChange(next);
+    if (!next.trim()) notifyRemoved();
   };
 
   const handleClear = () => {
@@ -95,6 +104,10 @@ export function VideoURLWidget({
     );
     setMetadata(undefined);
     onChange('');
+    if (videoForm && form) {
+      notifyRemoved();
+      return;
+    }
     containerRef.current?.querySelector<HTMLInputElement>('input')?.focus();
   };
 

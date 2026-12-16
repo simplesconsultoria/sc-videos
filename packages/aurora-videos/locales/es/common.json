@@ -17,6 +17,10 @@
     "loadVideoError": "No se pudo cargar el vídeo seleccionado.",
     "noVideoUrlError": "El elemento seleccionado no tiene una URL de vídeo. Seleccione un Vídeo o Episodio.",
     "editBlockSettings": "Editar configuración del bloque de vídeo",
-    "editPlayerSettings": "Editar configuración del reproductor de vídeo"
+    "editPlayerSettings": "Editar configuración del reproductor de vídeo",
+    "newItem": "Nuevo {{type}}",
+    "changeVideo": "Cambiar el vídeo de {{title}}",
+    "urlStepHelp": "Pegue la dirección de un vídeo de YouTube o Vimeo. Su título, descripción y otros detalles completan el formulario.",
+    "cancel": "Cancelar"
   }
 }

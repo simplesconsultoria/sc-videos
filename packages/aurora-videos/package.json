@@ -51,7 +51,7 @@
   "peerDependencies": {
     "@plone/aurora": ">=1.0.0-alpha.24",
     "@plone/client": ">=2.0.0-alpha.11",
-    "@plone/cmsui": ">=1.0.0-alpha.17",
+    "@plone/cmsui": ">=1.0.0-alpha.25",
     "@plone/helpers": ">=2.0.0-alpha.12",
     "@plone/icons": ">=1.0.0-alpha.6",
     "@plone/layout": ">=1.0.0-alpha.17",
