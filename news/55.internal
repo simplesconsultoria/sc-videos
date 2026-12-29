@@ -1,0 +1,1 @@
+Asks for the release approval only once: the Node packages are built in parallel, and one job in the release workflow publishes every package after all the builds pass. @ericof
