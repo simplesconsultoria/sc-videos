@@ -1,0 +1,1 @@
+Use `myst-parser[linkify]` instead of a bare `linkify-it-py`, so the documentation builds with a `linkify-it-py` version that `markdown-it-py` supports: version 3 breaks the build. @ericof
